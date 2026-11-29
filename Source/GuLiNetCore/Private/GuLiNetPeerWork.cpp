@@ -15,7 +15,7 @@ std::map<std::string,std::size_t> ClientWorld::WorkCounts() const
         {"publication_messages",PublicationIdentities.size()},{"publication_bytes",PublicationBytes},
         {"command_outbox",CommandOutbox.size()},{"incoming_commands",IncomingCommands.size()},
         {"freeze_requested",FreezeRequested.size()},{"numeric_objects",Numbers.Objects().size()},{"live_objects",Numbers.LiveObjectCount()},
-        {"spawn_sources",SpawnWorkOrder.size()}};
+        {"spawn_sources",SpawnWorkOrder.size()},{"pipelined_flight_births",FlightBirthsBehindHead}};
 }
 std::vector<WorkDiagnostic> ClientWorld::WorkDiagnostics() const
 {
@@ -43,13 +43,13 @@ std::vector<WorkDiagnostic> ClientWorld::WorkDiagnostics() const
         if (Order.empty()) continue;
         const auto E=Order.begin()->second;const auto R=RetryWork.find(E);
         if (R==RetryWork.end()) continue;
-        if (N++==8) break;auto& D=Add(E,"spawn_head",R->second.second);
-        if (const auto Reason=PlanWaitReasons.find(E);Reason!=PlanWaitReasons.end()) D.WaitReason=Reason->second;
+        if (N++==8) break;
+        Add(E,"spawn_head",R->second.Request).WaitReason=R->second.WaitReason;
     }
     N=0;for (const auto& [E,R]:RetryWork)
     {
-        if (N++==8) break;auto& D=Add(E,"plan_retry",R.second);
-        if (const auto Reason=PlanWaitReasons.find(E);Reason!=PlanWaitReasons.end()) D.WaitReason=Reason->second;
+        if (N++==8) break;
+        Add(E,"plan_retry",R.Request).WaitReason=R.WaitReason;
     }
     N=0;for (const auto& [E,F]:WorkFlows)
     {
@@ -92,6 +92,36 @@ bool ReadAcknowledgment(std::span<const std::uint8_t> Data,Id& Event,Id& Proposa
     if (!Parts.Done()) return false;Accepted=Status!=0;return true;
 }
 }
+Id ClientWorld::NextSpawnToPlan(ObjectKey Source) const
+{
+    const auto Order=SpawnWorkOrder.find(Source);
+    if (Order==SpawnWorkOrder.end()) return {};
+    // Bound the number of numerically committed local flights awaiting adapters.
+    // Their receipts stay at the front of the existing ordered source queue.
+    constexpr std::size_t MaxPreparingFlights=8;
+    std::size_t Preparing=0;
+    for (const auto& [At,Event]:Order->second)
+    {
+        const auto Flow=WorkFlows.find(Event);
+        if (Flow==WorkFlows.end() || !Flow->second.FlightBirthCommitted) return Event;
+        if (++Preparing>=MaxPreparingFlights) break;
+    }
+    return {};
+}
+bool ClientWorld::WaitingForEarlierSpawn(const TransactionRequest& R) const
+{
+    if (R.Kind!=TransactionKind::Spawn) return false;
+    const auto Order=SpawnWorkOrder.find(R.Header.Object);
+    if (Order==SpawnWorkOrder.end() || Order->second.empty() || Order->second.begin()->second==R.Header.Event) return false;
+    return !R.RuleId.starts_with("admit/linear/") || NextSpawnToPlan(R.Header.Object)!=R.Header.Event;
+}
+void ClientWorld::WakeNextSpawn(ObjectKey Source)
+{
+    const auto E=NextSpawnToPlan(Source);
+    const auto Retry=RetryWork.find(E);
+    if (Retry!=RetryWork.end() && !WaitingForEarlierSpawn(Retry->second.Request) && ReadyPeerWorkIdentities.insert(E).second)
+    {ReadyPeerWork.push_back(E);RetryBatchPending=true;}
+}
 void ClientWorld::FinishSpawnWork(const TransactionRequest& R)
 {
     NextWorkRetry=NetworkTime;
@@ -99,9 +129,9 @@ void ClientWorld::FinishSpawnWork(const TransactionRequest& R)
     const auto I=SpawnWorkOrder.find(R.Header.Object);if (I==SpawnWorkOrder.end()) return;
     I->second.erase({R.StartedAt,R.Header.Event});
     if (I->second.empty()) {SpawnWorkOrder.erase(I);return;}
-    const auto Next=I->second.begin()->second;
-    if (RetryWork.contains(Next) && ReadyPeerWorkIdentities.insert(Next).second)
-    {ReadyPeerWork.push_back(Next);RetryBatchPending=true;}
+    const auto Head=WorkFlows.find(I->second.begin()->second);
+    if (Head!=WorkFlows.end() && Head->second.FlightBirthCommitted) Head->second.RetryAt=NetworkTime;
+    WakeNextSpawn(R.Header.Object);
 }
 bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
 {
@@ -112,10 +142,9 @@ bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
     if (R.Kind==TransactionKind::Spawn)
     {
         auto& Order=SpawnWorkOrder[R.Header.Object];Order.insert({R.StartedAt,R.Header.Event});
-        if (Order.begin()->second!=R.Header.Event)
+        if (WaitingForEarlierSpawn(R))
         {
-            PlanWaitReasons[R.Header.Event]="earlier_source_spawn";
-            RetryWork[R.Header.Event]={Sender,R};return true;
+            RetryWork[R.Header.Event]={Sender,R,"earlier_source_spawn"};return true;
         }
     }
     if (Defer)
@@ -123,7 +152,9 @@ bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
         // Retain the validated request in the existing recoverable retry set.
         // Receive bursts must not execute every transaction before a queued
         // local command or simulation input can reach the owner thread.
-        const bool New=RetryWork.insert_or_assign(R.Header.Event,std::pair{Sender,R}).second;
+        auto [Entry,New]=RetryWork.try_emplace(R.Header.Event);
+        Entry->second.Sender=Sender;
+        Entry->second.Request=R;
         if (New)
         {
             ReadyPeerWork.push_back(R.Header.Event);ReadyPeerWorkIdentities.insert(R.Header.Event);
@@ -136,15 +167,17 @@ bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
     const auto Domain=Numbers.ExecutionDomain(R);
     if (MembershipPaused || Frozen.contains(Domain) || Numbers.Busy(Domain))
     {
-        PlanWaitReasons[R.Header.Event]=MembershipPaused?"membership_pause":Frozen.contains(Domain)?"execution_domain_frozen":"execution_domain_busy";
-        RetryWork[R.Header.Event]={Sender,R};return true;
+        const char* Reason=MembershipPaused?"membership_pause":Frozen.contains(Domain)?"execution_domain_frozen":"execution_domain_busy";
+        RetryWork[R.Header.Event]={Sender,R,Reason};return true;
     }
     OwnerWork W;std::string WaitReason;
     if (!Numbers.Plan(Sender,R,W,&WaitReason))
-    {PlanWaitReasons[R.Header.Event]=std::move(WaitReason);RetryWork[R.Header.Event]={Sender,R};return true;}
-    PlanWaitReasons.erase(R.Header.Event);
+    {RetryWork[R.Header.Event]={Sender,R,std::move(WaitReason)};return true;}
+    if (auto Entry=RetryWork.find(R.Header.Event);Entry!=RetryWork.end()) Entry->second.WaitReason.clear();
     if (W.Changes.empty())
     {
+        if (R.Kind==TransactionKind::Spawn && SpawnWorkOrder.at(R.Header.Object).begin()->second!=R.Header.Event)
+        {RetryWork[R.Header.Event]={Sender,R,"earlier_source_spawn"};return true;}
         if (W.Result.Status==CommitStatus::Deferred || W.Result.Status==CommitStatus::Paused) {RetryWork[R.Header.Event]={Sender,R};return true;}
         if (Sender==Player) ApplyCommit(W.Result);
         else SendMessage(Sender,MessageKind::TransactionResult,W.Event,W.Result.StateDomain,EncodeCommit(W.Result));
@@ -152,7 +185,7 @@ bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
         return true;
     }
     if (ReserveApplicationResult && !ReserveApplicationResult(W))
-    {PlanWaitReasons[R.Header.Event]="application_output_backpressure";RetryWork[R.Header.Event]={Sender,R};return true;}
+    {RetryWork[R.Header.Event]={Sender,R,"application_output_backpressure"};return true;}
     WorkFlow Flow;Flow.Work=std::move(W);Flow.Requester=Sender;Flow.RetryAt=NetworkTime+.5;
     for (const auto& M:Flow.Work.Changes)
     {
@@ -172,7 +205,7 @@ bool ClientWorld::StartWork(Id Sender,const TransactionRequest& R,bool Defer)
     {
         Numbers.Cancel(Player,Event,Current.Work.Proposal);
         if (ReleaseApplicationResult) ReleaseApplicationResult(Event);
-        WorkFlows.erase(Event);PlanWaitReasons[Event]="local_prepare_rejected";RetryWork[Event]={Sender,R};return true;
+        WorkFlows.erase(Event);RetryWork[Event]={Sender,R,"local_prepare_rejected"};return true;
     }
     KnownWork[Event]={Current.Work,false};
     for (const auto P:Current.Participants) if (P!=Player)
@@ -207,12 +240,31 @@ void ClientWorld::AdvanceWork(Id Event)
     }
     if (F.Decision && F.Committed==F.Participants)
     {
+        const auto& Request=F.Work.Request;
+        if (Request.Kind==TransactionKind::Spawn)
+        {
+            const auto Order=SpawnWorkOrder.find(Request.Header.Object);
+            if (Order!=SpawnWorkOrder.end() && !Order->second.empty())
+            {
+                const auto& Births=F.Work.Result.Births;
+                if (!F.FlightBirthCommitted && F.Participants.size()==1 && F.Participants.contains(Player)
+                    && Request.RuleId.starts_with("admit/linear/") && Births.size()==1 && Births.front().Grant.Object.Kind==ObjectKind::Flight)
+                {
+                    // The source ordinal and the new flight have already committed and been published.
+                    // Prepare the next flight while this one waits for its game-thread adapter.
+                    F.FlightBirthCommitted=true;
+                    if (Order->second.begin()->second!=Event) ++FlightBirthsBehindHead;
+                    WakeNextSpawn(Request.Header.Object);
+                }
+                if (Order->second.begin()->second!=Event) {F.RetryAt=NetworkTime+.01;return;}
+            }
+        }
         if (AwaitingApplications(F.Work.Result)) {F.RetryAt=NetworkTime+.01;return;}
-        const auto Result=F.Work.Result;const auto Request=F.Work.Request;
+        const auto Result=F.Work.Result;const auto CompletedRequest=F.Work.Request;
         WorkFlows.erase(I);RetryWork.erase(Event);KnownWork.erase(Event);
         ApplyCommit(Result);Broadcast(MessageKind::TransactionResult,Event,Result.StateDomain,EncodeCommit(Result));
         if (ReleaseApplicationResult) ReleaseApplicationResult(Event);
-        FinishSpawnWork(Request);
+        FinishSpawnWork(CompletedRequest);
     }
 }
 bool ClientWorld::ReceiveWork(Id Sender,const Message& V)
@@ -420,7 +472,11 @@ void ClientWorld::PollNetwork(double Now,std::size_t RetryBatchLimit,double Retr
         P.RetryAt=Now+.5;
         const auto Domain=Numbers.ExecutionDomain(P.Request);const auto Peer=Numbers.Owner(Domain);
         if (!Peer.Valid()) return;
-        if (Peer==Player) StartWork(Player,P.Request);
+        if (Peer==Player)
+        {
+            const auto Retry=RetryWork.find(E);
+            if (Retry==RetryWork.end() || !WaitingForEarlierSpawn(Retry->second.Request)) StartWork(Player,P.Request);
+        }
         else Transmit(Peer,{P.Request.Header,EncodeTransaction(P.Request)});
     });
     if (Now>=NextWorkRetry || !WorkRetryRound.empty())
@@ -432,9 +488,9 @@ void ClientWorld::PollNetwork(double Now,std::size_t RetryBatchLimit,double Retr
             // Freeze identities once per retry round. Failed starts can requeue
             // themselves, but cannot monopolize later slices of this round.
             if (NewRound) for (const auto& [E,R]:RetryWork)
-                if (!ReadyPeerWorkIdentities.contains(E)) WorkRetryRound.push_back(E);
+                if (!ReadyPeerWorkIdentities.contains(E) && !WaitingForEarlierSpawn(R.Request)) WorkRetryRound.push_back(E);
             if (NewRound) std::stable_sort(WorkRetryRound.begin(),WorkRetryRound.end(),[&](Id A,Id B)
-                {return RetryWork.at(A).second.StartedAt<RetryWork.at(B).second.StartedAt;});
+                {return RetryWork.at(A).Request.StartedAt<RetryWork.at(B).Request.StartedAt;});
             const auto Count=RetryBatchLimit?RetryBatchLimit:WorkRetryRound.size();
             RetrySlice Slice(RetryPhaseSeconds);
             for (std::size_t N=0;N<Count && !WorkRetryRound.empty() && Slice.CanVisit(N);++N)
@@ -442,7 +498,7 @@ void ClientWorld::PollNetwork(double Now,std::size_t RetryBatchLimit,double Retr
                 const auto E=WorkRetryRound.front();WorkRetryRound.pop_front();
                 const auto I=RetryWork.find(E);if (I==RetryWork.end()) continue;
                 auto Request=std::move(I->second);RetryWork.erase(I);
-                if (!WorkFlows.contains(E)) StartWork(Request.first,Request.second);
+                if (!WorkFlows.contains(E)) StartWork(Request.Sender,Request.Request);
             }
         }
         RetryBatchPending|=!WorkRetryRound.empty();
@@ -471,7 +527,7 @@ void ClientWorld::PollNetwork(double Now,std::size_t RetryBatchLimit,double Retr
         const auto E=ReadyPeerWork.front();ReadyPeerWork.pop_front();ReadyPeerWorkIdentities.erase(E);
         const auto I=RetryWork.find(E);if (I==RetryWork.end()) continue;
         auto Request=std::move(I->second);RetryWork.erase(I);
-        if (!WorkFlows.contains(E)) StartWork(Request.first,Request.second);
+        if (!WorkFlows.contains(E)) StartWork(Request.Sender,Request.Request);
     }
     RetryBatchPending|=!ReadyPeerWork.empty();
     RetryBatchPending|=VisitRetryBatch(WorkFlowRetryRound,RetryBatchLimit,RetryPhaseSeconds,
@@ -512,8 +568,6 @@ void ClientWorld::PollNetwork(double Now,std::size_t RetryBatchLimit,double Retr
         }
         AdvanceWork(E);
     });
-    for (auto I=PlanWaitReasons.begin();I!=PlanWaitReasons.end();)
-        if (!RetryWork.contains(I->first)) I=PlanWaitReasons.erase(I);else ++I;
     // Keep blocked results in place. Rebuilding this entire map on every poll
     // repeatedly copies birth records and capability payloads during combat.
     // Freeze identities once per round; dependency checks belong inside the

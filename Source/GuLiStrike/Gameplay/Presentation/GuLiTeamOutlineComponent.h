@@ -30,6 +30,8 @@ protected:
 		FActorComponentTickFunction* ThisTickFunction) override;
 
 private:
+	void ApplyTeamStencil();
+
 	UPROPERTY(EditAnywhere, Category="Presentation|Outline")
 	EGuLiTeam OutlineTeam = EGuLiTeam::Unassigned;
 	UPROPERTY(Transient)

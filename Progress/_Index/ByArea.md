@@ -508,6 +508,12 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天防空炮组](../RequirementDocument/20261128-巡天防空炮组.md) | requirement | approved | 2026-11-29 |
+| [巡天防空炮组接入](../DevelopmentDocumentation/20261128-巡天防空炮组.md) | development | done | 2026-11-29 |
+| [巡天近防炮按住续射与弹体尺寸](../Archive/20261129-巡天近防炮按住续射.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮调参编译与实装](../Archive/20261129-巡天防空炮调参编译与实装.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮弹宽与单管炮调参](../Archive/20261129-巡天防空炮弹宽与单管炮调参.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮持续开火性能修复](../Archive/20261129-巡天防空炮持续开火性能修复.md) | archive | recorded | 2026-11-29 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../RequirementDocument/20261127-分格血条与飞船爆炸反馈.md) | requirement | approved | 2026-11-28 |
 | [巡天舰腹火炮](../RequirementDocument/20261126-巡天舰腹火炮.md) | requirement | approved | 2026-11-28 |
 | [巡天飞船 HUD 与 3C](../RequirementDocument/20261126-巡天飞船HUD与3C.md) | requirement | approved | 2026-11-28 |
@@ -515,6 +521,8 @@
 | [分格血条、飞船爆炸反馈与战斗表现性能](../DevelopmentDocumentation/20261127-分格血条与飞船爆炸反馈.md) | development | done | 2026-11-28 |
 | [巡天舰腹火炮接入](../DevelopmentDocumentation/20261126-巡天舰腹火炮.md) | development | done | 2026-11-28 |
 | [巡天飞船 HUD 与 3C 正式接入](../DevelopmentDocumentation/20261126-巡天飞船HUD与3C.md) | development | done | 2026-11-28 |
+| [巡天防空炮转向与松键残射修复](../Archive/20261128-巡天防空炮转向与松键残射修复.md) | archive | recorded | 2026-11-28 |
+| [巡天防空炮组分炮射击与靶场交付](../Archive/20261128-巡天防空炮组.md) | archive | recorded | 2026-11-28 |
 | [世界血条按模型和镜头透视缩放](../Archive/20261128-世界血条透视缩放.md) | archive | recorded | 2026-11-28 |
 | [先驱号与扫荡者召唤](../Gameplay/先驱号.md) | gameplay | current | 2026-11-27 |
 | [生命护盾共用圆角框](../Archive/20261127-生命护盾共用圆角框.md) | archive | recorded | 2026-11-27 |
@@ -875,8 +883,9 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天对空射击性能分析](../Evidence/20261128-巡天防空炮性能采集分析/性能分析.md) | reference | reference | 2026-11-29 |
+| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-29 |
 | [默认对局特效 LOD 审计](../Evidence/20261127-默认对局特效LOD审计.md) | reference | reference | 2026-11-28 |
-| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-28 |
 | [先驱号与扫荡者召唤](../Gameplay/先驱号.md) | gameplay | current | 2026-11-27 |
 | [战斗](../Gameplay/战斗.md) | gameplay | current | 2026-11-27 |
 | [彼之矛](../Gameplay/彼之矛.md) | gameplay | current | 2026-11-27 |
@@ -1280,6 +1289,9 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天近防炮按住续射与弹体尺寸](../Archive/20261129-巡天近防炮按住续射.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮调参编译与实装](../Archive/20261129-巡天防空炮调参编译与实装.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮弹宽与单管炮调参](../Archive/20261129-巡天防空炮弹宽与单管炮调参.md) | archive | recorded | 2026-11-29 |
 | [先驱号与扫荡者召唤](../Gameplay/先驱号.md) | gameplay | current | 2026-11-27 |
 | [已开发肉鸽牌与关系图对齐](../RequirementDocument/20261123-已开发肉鸽牌与关系图对齐.md) | requirement | approved | 2026-11-23 |
 | [游骑兵范围与持续增伤](../RequirementDocument/20261123-游骑兵范围与持续增伤.md) | requirement | approved | 2026-11-23 |
@@ -1330,6 +1342,9 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天对空射击性能分析](../Evidence/20261128-巡天防空炮性能采集分析/性能分析.md) | reference | reference | 2026-11-29 |
+| [巡天对空射击优化实施计划](../Evidence/20261128-巡天防空炮性能采集分析/优化实施计划.md) | reference | reference | 2026-11-29 |
+| [巡天防空炮的弹丸查询、后台重试与 GPU 等待](../Evidence/20261128-巡天防空炮性能采集分析/深度分析.md) | reference | reference | 2026-11-29 |
 | [默认对局特效 LOD 审计](../Evidence/20261127-默认对局特效LOD审计.md) | reference | reference | 2026-11-28 |
 | [开局网络优化会话结项证据](../Evidence/20261109-NetworkBudgetCloseout/README.md) | reference | reference | 2026-11-09 |
 | [游骑兵战斗会话结项证据](../Evidence/20261109-RangerCombatCloseout/README.md) | reference | reference | 2026-11-09 |
@@ -1689,7 +1704,9 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
-| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-28 |
+| [巡天防空炮的弹丸查询、后台重试与 GPU 等待](../Evidence/20261128-巡天防空炮性能采集分析/深度分析.md) | reference | reference | 2026-11-29 |
+| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-29 |
+| [巡天防空炮持续开火性能修复](../Archive/20261129-巡天防空炮持续开火性能修复.md) | archive | recorded | 2026-11-29 |
 | [先驱号与扫荡者召唤](../Gameplay/先驱号.md) | gameplay | current | 2026-11-27 |
 | [战斗](../Gameplay/战斗.md) | gameplay | current | 2026-11-27 |
 | [巡天 PIE 周期卡顿与转向地面射界优化](../Archive/20261126-巡天PIE周期卡顿与转向射界优化.md) | archive | recorded | 2026-11-26 |
@@ -2019,6 +2036,7 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天防空炮持续开火性能修复](../Archive/20261129-巡天防空炮持续开火性能修复.md) | archive | recorded | 2026-11-29 |
 | [游骑兵世界UI分档与敌方变化提示](../RequirementDocument/20261106-游骑兵世界UI分档与敌方变化提示.md) | requirement | approved | 2026-11-25 |
 | [游骑兵世界UI分档与敌方变化提示 — 实施与验收](../DevelopmentDocumentation/20261106-游骑兵世界UI分档与敌方变化提示.md) | development | verification | 2026-11-25 |
 | [单位血条仅数值变化时全量显示](../Archive/20261125-单位血条仅数值变化时全量显示.md) | archive | recorded | 2026-11-25 |
@@ -2225,12 +2243,20 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天防空炮组](../RequirementDocument/20261128-巡天防空炮组.md) | requirement | approved | 2026-11-29 |
+| [巡天防空炮组接入](../DevelopmentDocumentation/20261128-巡天防空炮组.md) | development | done | 2026-11-29 |
+| [巡天近防炮按住续射与弹体尺寸](../Archive/20261129-巡天近防炮按住续射.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮调参编译与实装](../Archive/20261129-巡天防空炮调参编译与实装.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮弹宽与单管炮调参](../Archive/20261129-巡天防空炮弹宽与单管炮调参.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮持续开火性能修复](../Archive/20261129-巡天防空炮持续开火性能修复.md) | archive | recorded | 2026-11-29 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../RequirementDocument/20261127-分格血条与飞船爆炸反馈.md) | requirement | approved | 2026-11-28 |
 | [巡天舰腹火炮](../RequirementDocument/20261126-巡天舰腹火炮.md) | requirement | approved | 2026-11-28 |
 | [巡天飞船 HUD 与 3C](../RequirementDocument/20261126-巡天飞船HUD与3C.md) | requirement | approved | 2026-11-28 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../DevelopmentDocumentation/20261127-分格血条与飞船爆炸反馈.md) | development | done | 2026-11-28 |
 | [巡天舰腹火炮接入](../DevelopmentDocumentation/20261126-巡天舰腹火炮.md) | development | done | 2026-11-28 |
 | [巡天飞船 HUD 与 3C 正式接入](../DevelopmentDocumentation/20261126-巡天飞船HUD与3C.md) | development | done | 2026-11-28 |
+| [巡天防空炮转向与松键残射修复](../Archive/20261128-巡天防空炮转向与松键残射修复.md) | archive | recorded | 2026-11-28 |
+| [巡天防空炮组分炮射击与靶场交付](../Archive/20261128-巡天防空炮组.md) | archive | recorded | 2026-11-28 |
 | [巡天标记材质回退与升级点击复核](../Archive/20261128-巡天标记材质回退与升级点击复核.md) | archive | recorded | 2026-11-28 |
 | [巡天敌机图标抗锯齿与腹炮升级](../Archive/20261128-巡天图标抗锯齿与腹炮升级.md) | archive | superseded | 2026-11-28 |
 | [巡天敌机图标频闪修复](../Archive/20261128-巡天敌机图标频闪修复.md) | archive | recorded | 2026-11-28 |
@@ -2524,13 +2550,23 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天防空炮组](../RequirementDocument/20261128-巡天防空炮组.md) | requirement | approved | 2026-11-29 |
+| [巡天对空射击性能分析](../Evidence/20261128-巡天防空炮性能采集分析/性能分析.md) | reference | reference | 2026-11-29 |
+| [巡天对空射击优化实施计划](../Evidence/20261128-巡天防空炮性能采集分析/优化实施计划.md) | reference | reference | 2026-11-29 |
+| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-29 |
+| [巡天防空炮组接入](../DevelopmentDocumentation/20261128-巡天防空炮组.md) | development | done | 2026-11-29 |
+| [巡天近防炮按住续射与弹体尺寸](../Archive/20261129-巡天近防炮按住续射.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮调参编译与实装](../Archive/20261129-巡天防空炮调参编译与实装.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮弹宽与单管炮调参](../Archive/20261129-巡天防空炮弹宽与单管炮调参.md) | archive | recorded | 2026-11-29 |
+| [巡天防空炮持续开火性能修复](../Archive/20261129-巡天防空炮持续开火性能修复.md) | archive | recorded | 2026-11-29 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../RequirementDocument/20261127-分格血条与飞船爆炸反馈.md) | requirement | approved | 2026-11-28 |
 | [巡天舰腹火炮](../RequirementDocument/20261126-巡天舰腹火炮.md) | requirement | approved | 2026-11-28 |
 | [巡天飞船 HUD 与 3C](../RequirementDocument/20261126-巡天飞船HUD与3C.md) | requirement | approved | 2026-11-28 |
-| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-28 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../DevelopmentDocumentation/20261127-分格血条与飞船爆炸反馈.md) | development | done | 2026-11-28 |
 | [巡天舰腹火炮接入](../DevelopmentDocumentation/20261126-巡天舰腹火炮.md) | development | done | 2026-11-28 |
 | [巡天飞船 HUD 与 3C 正式接入](../DevelopmentDocumentation/20261126-巡天飞船HUD与3C.md) | development | done | 2026-11-28 |
+| [巡天防空炮转向与松键残射修复](../Archive/20261128-巡天防空炮转向与松键残射修复.md) | archive | recorded | 2026-11-28 |
+| [巡天防空炮组分炮射击与靶场交付](../Archive/20261128-巡天防空炮组.md) | archive | recorded | 2026-11-28 |
 | [巡天标记材质回退与升级点击复核](../Archive/20261128-巡天标记材质回退与升级点击复核.md) | archive | recorded | 2026-11-28 |
 | [巡天敌机图标抗锯齿与腹炮升级](../Archive/20261128-巡天图标抗锯齿与腹炮升级.md) | archive | superseded | 2026-11-28 |
 | [巡天敌机图标频闪修复](../Archive/20261128-巡天敌机图标频闪修复.md) | archive | recorded | 2026-11-28 |
@@ -2681,10 +2717,12 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天对空射击性能分析](../Evidence/20261128-巡天防空炮性能采集分析/性能分析.md) | reference | reference | 2026-11-29 |
+| [巡天对空射击优化实施计划](../Evidence/20261128-巡天防空炮性能采集分析/优化实施计划.md) | reference | reference | 2026-11-29 |
+| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-29 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../RequirementDocument/20261127-分格血条与飞船爆炸反馈.md) | requirement | approved | 2026-11-28 |
 | [巡天舰腹火炮](../RequirementDocument/20261126-巡天舰腹火炮.md) | requirement | approved | 2026-11-28 |
 | [巡天飞船 HUD 与 3C](../RequirementDocument/20261126-巡天飞船HUD与3C.md) | requirement | approved | 2026-11-28 |
-| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-28 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../DevelopmentDocumentation/20261127-分格血条与飞船爆炸反馈.md) | development | done | 2026-11-28 |
 | [巡天舰腹火炮接入](../DevelopmentDocumentation/20261126-巡天舰腹火炮.md) | development | done | 2026-11-28 |
 | [巡天飞船 HUD 与 3C 正式接入](../DevelopmentDocumentation/20261126-巡天飞船HUD与3C.md) | development | done | 2026-11-28 |
@@ -3124,8 +3162,10 @@
 
 | 文档 | 类型 | 状态 | 更新 |
 |---|---|---|---|
+| [巡天对空射击性能分析](../Evidence/20261128-巡天防空炮性能采集分析/性能分析.md) | reference | reference | 2026-11-29 |
+| [巡天对空射击优化实施计划](../Evidence/20261128-巡天防空炮性能采集分析/优化实施计划.md) | reference | reference | 2026-11-29 |
+| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-29 |
 | [默认对局特效 LOD 审计](../Evidence/20261127-默认对局特效LOD审计.md) | reference | reference | 2026-11-28 |
-| [飞船（DIY 模块化装配）](../Gameplay/飞船.md) | gameplay | current | 2026-11-28 |
 | [战斗](../Gameplay/战斗.md) | gameplay | current | 2026-11-27 |
 | [僚机预测飞控与碰撞](../RequirementDocument/20261124-僚机预测飞控与碰撞.md) | requirement | approved | 2026-11-25 |
 | [单位受击白光与摧毁爆炸](../RequirementDocument/20260913-单位受击白光与摧毁爆炸.md) | requirement | approved | 2026-11-25 |

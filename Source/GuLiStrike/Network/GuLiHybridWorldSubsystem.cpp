@@ -767,11 +767,12 @@ bool UGuLiHybridWorldSubsystem::GetObjectView(const FGuLiHybridObjectKey& Key,FG
     const auto* Record=State->Client->FindObject(ToCore(Key));if (!Record) return false;
     Out=ToUEView(*Record);return true;
 }
-bool UGuLiHybridWorldSubsystem::GetObjectLifecycle(const FGuLiHybridObjectKey& Key,FGuid& SimulationOwner,uint8& LifeState,GuLiNet::ObjectReadCursor* Lookup) const
+bool UGuLiHybridWorldSubsystem::GetObjectLifecycle(const FGuLiHybridObjectKey& Key,FGuid& SimulationOwner,uint8& LifeState,
+    GuLiNet::ObjectReadCursor* Lookup,GuLiNet::ObjectLookupCounts* Counts) const
 {
     if (!State->Client) return false;
     const ObjectRecord* Record=nullptr;
-    if (Lookup) Record=State->Client->FindObject(ToCore(Key),*Lookup);
+    if (Lookup) Record=State->Client->FindObject(ToCore(Key),*Lookup,Counts);
     else Record=State->Client->FindObject(ToCore(Key));
     if (!Record) return false;
     SimulationOwner=ToUE(Record->Grant.SimOwner);

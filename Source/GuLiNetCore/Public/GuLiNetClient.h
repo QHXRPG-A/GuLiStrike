@@ -352,6 +352,9 @@ private:
     void CompleteCommandReceipt(const CommandReceipt& Receipt);
     void QueueHandoffCommand(ObjectKey Object,Message Value);
     bool StartWork(Id Sender,const TransactionRequest& Request,bool Defer=false);
+    Id NextSpawnToPlan(ObjectKey Source) const;
+    bool WaitingForEarlierSpawn(const TransactionRequest& Request) const;
+    void WakeNextSpawn(ObjectKey Source);
     void FinishSpawnWork(const TransactionRequest& Request);
     void AdvanceWork(Id Event);
     bool ReceiveWork(Id Sender,const Message& Value);
@@ -461,15 +464,23 @@ private:
         Id Requester;
         std::set<Id> Participants,Prepared,Committed;
         bool Decision=false;
+        bool FlightBirthCommitted=false;
         double RetryAt=0;
     };
     std::map<Id,WorkFlow> WorkFlows;
+    std::size_t FlightBirthsBehindHead=0;
     struct WorkEvidence {OwnerWork Work;bool Decided=false;};
     std::map<Id,WorkEvidence> KnownWork;
     double NextWorkRetry=0;
     double NextStateRepair=0;
     std::string LastStateImportFailure;
-    std::map<Id,std::pair<Id,TransactionRequest>> RetryWork;
+    struct RetryRequest
+    {
+        Id Sender;
+        TransactionRequest Request;
+        std::string WaitReason{};
+    };
+    std::map<Id,RetryRequest> RetryWork;
     // Shared spawn admission order, independent of event GUID ordering and
     // network receipt timing. The next birth wakes when its predecessor ends.
     std::map<ObjectKey,std::set<std::pair<Tick,Id>>> SpawnWorkOrder;
@@ -479,7 +490,6 @@ private:
     bool DeferPeerTransactions=false;
     std::deque<Id> ReadyPeerWork;
     std::set<Id> ReadyPeerWorkIdentities;
-    std::map<Id,std::string> PlanWaitReasons;
     std::map<ObjectKey,ObjectHandoff> Transfers;
     bool CommittingOwnershipGroup=false;
     // A bounded group cut is stored once even though every member retains its

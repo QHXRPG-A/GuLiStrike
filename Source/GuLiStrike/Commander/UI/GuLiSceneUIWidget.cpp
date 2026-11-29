@@ -145,6 +145,13 @@ struct FGuLiSceneUIWidgetData
 	TArray<FGuLiSceneUILine> Routes;
 	TArray<FGuLiSceneUIWorldWidget> WorldWidgets;
 	TSharedPtr<FSlateMaterialBrush> OutlineBrush;
+	TArray<FGuLiSceneUISourceChange> SourceChanges;
+	TArray<TWeakObjectPtr<AGuLiCommanderPresentationActor>> PresentationSources;
+	TSet<TWeakObjectPtr<UObject>> OutlineActors, DirtyOutlineActors;
+	TMap<TWeakObjectPtr<UObject>,TWeakObjectPtr<UGuLiCombatHealthComponent>> HealthByActor;
+	TMap<TWeakObjectPtr<UObject>,TArray<TWeakObjectPtr<UPrimitiveComponent>>> OutlineMeshes;
+	EGuLiTeam OutlineTeam=EGuLiTeam::Unassigned;
+	TWeakObjectPtr<AActor> OutlineViewTarget;
 	uint32 WorldUIDetailed = 0, WorldUICulled = 0;
 	float OutlineMaximumDistance = 0;
 	TSharedPtr<FSlateMaterialBrush> PlacementBrush;
@@ -489,6 +496,12 @@ UGuLiSceneUIWidget::UGuLiSceneUIWidget(const FObjectInitializer& Initializer) : 
 
 void UGuLiSceneUIWidget::InitializeForController(APlayerController* Controller)
 {
+	if (LocalController.Get()!=Controller)
+	{
+		SourceMembershipRevision=0;
+		OutlineMembershipRevision=0;
+		if (RouteData) { RouteData->DestroyComponent(); RouteData=nullptr; }
+	}
 	LocalController = Controller;
 	RefreshSources();
 }
@@ -553,10 +566,132 @@ void UGuLiSceneUIWidget::HandleIdentityChanged()
         if(GuLiGroundSceneUI::IsView(LocalController.Get()))GroundState->Bind(LocalController.Get());
         else {GroundState->Unbind();GroundState=nullptr;Data->GroundBars.Reset();Data->Bars.Reset();DestroyOutlineCapture();}
     }
-	OutlineMembershipRevision = 0; RingContentRevision = 0; Data->HasTickView=false;
+	RingContentRevision = MAX_uint64; Data->HasTickView=false;
 	Data->HUDShapes.Reset(); Data->PendingHUDShapes.Reset(); Data->RingPositions.Reset(); Data->UnitRingPositions.Reset(); ++Data->ContentRevision;
 	++Data->HUDRevision; ++Data->WorldRevision; ++Data->SurfaceRevision; ++Data->BackgroundRevision;
 	for (auto Part : {EGuLiSceneUIPaintPart::Background,EGuLiSceneUIPaintPart::World,EGuLiSceneUIPaintPart::HUD,EGuLiSceneUIPaintPart::Panels}) InvalidatePaintPart(Part);
+}
+
+namespace
+{
+template<class T>
+void ApplySourceMembership(TArray<TWeakObjectPtr<T>>& Entries,const FGuLiSceneUISourceChange& Change)
+{
+	if (Change.Action==EGuLiSceneUISourceAction::Removed)
+		Entries.RemoveAll([&](const auto& Entry){return Entry.HasSameIndexAndSerialNumber(Change.Object);});
+	else if (Change.Action==EGuLiSceneUISourceAction::Added)
+		if (auto* Object=Cast<T>(Change.Object.Get())) Entries.Add(Object);
+}
+
+void UpdateOutlineActor(FGuLiSceneUIWidgetData& Data,USceneCaptureComponent2D& Capture,
+	const TWeakObjectPtr<UObject>& Key,AGuLiCommanderPresentationActor* Presentation,EGuLiTeam Team)
+{
+	using FMeshList=TArray<TWeakObjectPtr<UPrimitiveComponent>>;
+	FMeshList Desired;
+	auto* Actor=Cast<AActor>(Key.Get());
+	if (Actor && Data.OutlineActors.Contains(Key) && GuLiLocalTeamColors::IsEnemy(GuLiLocalTeamColors::GetActorTeam(Actor),Team))
+	{
+		TInlineComponentArray<UMeshComponent*> Meshes(Actor);
+		for (auto* Mesh:Meshes) if (Mesh->IsRegistered()) Desired.Add(Mesh);
+	}
+	// The presentation actor can contribute both regular enemy meshes and team-specific ISMs.
+	if (Presentation && Actor==Presentation)
+	{
+		TArray<UInstancedStaticMeshComponent*> Batches;
+		Presentation->GetUnitInstanceComponents(Batches);
+		for (auto* Batch:Batches)
+			if (GuLiLocalTeamColors::IsEnemy(EGuLiTeam(Batch->CustomDepthStencilValue),Team)) Desired.AddUnique(Batch);
+	}
+	const FMeshList* Previous=Data.OutlineMeshes.Find(Key);
+	if (Previous)
+	{
+		if (*Previous==Desired) return;
+		for (const auto& Mesh:*Previous)
+			if (!Desired.Contains(Mesh)) Capture.ShowOnlyComponents.RemoveSingleSwap(Mesh,EAllowShrinking::No);
+	}
+	for (const auto& Mesh:Desired)
+		if (!Previous || !Previous->Contains(Mesh)) Capture.ShowOnlyComponent(Mesh.Get());
+	if (!Desired.IsEmpty()) Data.OutlineMeshes.Add(Key,MoveTemp(Desired));
+	else if (Previous) Data.OutlineMeshes.Remove(Key);
+}
+}
+
+FString UGuLiSceneUIWidget::GetOutlineMembershipStatsJson(AActor* TrackedActor) const
+{
+	const auto* Registry = GetWorld() ? GetWorld()->GetSubsystem<UGuLiSceneUISourceRegistry>() : nullptr;
+	const auto* Capture = IsValid(OutlineCapture) ? OutlineCapture->GetCaptureComponent2D() : nullptr;
+	if (!Registry || !Capture || GroundState) return TEXT("{\"ready\":false}");
+
+	// Run the full reference query only when a developer explicitly inspects the view.
+	const EGuLiTeam Team = GuLiLocalTeamColors::GetViewTeam(LocalController.Get());
+	TArray<FGuLiSceneUISource> Sources;
+	Registry->GetSnapshot(Sources);
+	TSet<TWeakObjectPtr<UPrimitiveComponent>> Expected;
+	const AGuLiCommanderPresentationActor* Units = nullptr;
+	for (const auto& Source : Sources)
+	{
+		if (Source.Kind == EGuLiSceneUISourceKind::Presentation && !Units)
+			Units = Cast<AGuLiCommanderPresentationActor>(Source.Object.Get());
+		if (Source.Kind != EGuLiSceneUISourceKind::OutlineActor) continue;
+		const auto* Actor = Cast<AActor>(Source.Object.Get());
+		if (!Actor || !GuLiLocalTeamColors::IsEnemy(GuLiLocalTeamColors::GetActorTeam(Actor),Team)) continue;
+		TInlineComponentArray<UMeshComponent*> Meshes(Actor);
+		for (auto* Mesh : Meshes) if (Mesh->IsRegistered()) Expected.Add(Mesh);
+	}
+	if (Units)
+	{
+		TArray<UInstancedStaticMeshComponent*> Batches;
+		Units->GetUnitInstanceComponents(Batches);
+		for (auto* Batch : Batches)
+			if (GuLiLocalTeamColors::IsEnemy(EGuLiTeam(Batch->CustomDepthStencilValue),Team)) Expected.Add(Batch);
+	}
+	TSet<TWeakObjectPtr<UPrimitiveComponent>> Actual(Capture->ShowOnlyComponents);
+	int32 Missing = 0, Extra = 0, Tracked = 0;
+	for (const auto& Mesh : Expected) if (!Actual.Contains(Mesh)) ++Missing;
+	for (const auto& Mesh : Actual)
+	{
+		if (!Expected.Contains(Mesh)) ++Extra;
+		if (TrackedActor && Mesh.IsValid() && Mesh->GetOwner() == TrackedActor) ++Tracked;
+	}
+	return FString::Printf(TEXT("{\"ready\":true,\"applied_revision\":%llu,\"registry_revision\":%llu,")
+		TEXT("\"expected\":%d,\"actual\":%d,\"missing\":%d,\"extra\":%d,\"duplicates\":%d,\"tracked\":%d}"),
+		SourceMembershipRevision,Registry->GetMembershipRevision(),Expected.Num(),Actual.Num(),Missing,Extra,
+		Capture->ShowOnlyComponents.Num()-Actual.Num(),Tracked);
+}
+
+void UGuLiSceneUIWidget::ApplySourceChange(const FGuLiSceneUISourceChange& Change)
+{
+	switch (Change.Kind)
+	{
+	case EGuLiSceneUISourceKind::PawnRing: ApplySourceMembership(ActorRingSources,Change); break;
+	case EGuLiSceneUISourceKind::OutpostHalo: ApplySourceMembership(OutpostHaloSources,Change); break;
+	case EGuLiSceneUISourceKind::Presentation:
+		ApplySourceMembership(Data->PresentationSources,Change);
+		if (OutlineMembershipRevision && Presentation.HasSameIndexAndSerialNumber(Change.Object)) Data->DirtyOutlineActors.Add(Change.Object);
+		break;
+	case EGuLiSceneUISourceKind::OutlineActor:
+	{
+		if (Change.Action==EGuLiSceneUISourceAction::Added) Data->OutlineActors.Add(Change.Object);
+		else if (Change.Action==EGuLiSceneUISourceAction::Removed) Data->OutlineActors.Remove(Change.Object);
+		else if (!Data->OutlineActors.Contains(Change.Object)) break;
+		if (OutlineMembershipRevision) Data->DirtyOutlineActors.Add(Change.Object);
+
+		auto* Actor=Change.Action==EGuLiSceneUISourceAction::Removed ? nullptr : Cast<AActor>(Change.Object.Get());
+		const TWeakObjectPtr<UGuLiCombatHealthComponent> Health=Actor ? Actor->FindComponentByClass<UGuLiCombatHealthComponent>() : nullptr;
+		if (const auto* Old=Data->HealthByActor.Find(Change.Object))
+		{
+			if (Old->HasSameIndexAndSerialNumber(Health)) break;
+			Data->WorldBars.ActorHealthSources.RemoveSingle(*Old);
+			Data->HealthByActor.Remove(Change.Object);
+		}
+		if (Health.IsValid())
+		{
+			Data->HealthByActor.Add(Change.Object,Health);
+			Data->WorldBars.ActorHealthSources.Add(Health);
+		}
+		break;
+	}
+	}
 }
 
 void UGuLiSceneUIWidget::RefreshSources()
@@ -566,27 +701,34 @@ void UGuLiSceneUIWidget::RefreshSources()
 	auto* Registry = GetWorld()->GetSubsystem<UGuLiSceneUISourceRegistry>();
 	if (Registry && (SourceMembershipRevision != Registry->GetMembershipRevision()))
 	{
-		TRACE_CPUPROFILER_EVENT_SCOPE(GuLiSceneUI_SourceSnapshot);
-		TArray<FGuLiSceneUISource> Sources; Registry->GetSnapshot(Sources);
-		ActorRingSources.Reset(); OutpostHaloSources.Reset(); OutlineActorSources.Reset();
-		Data->WorldBars.ActorHealthSources.Reset();
-		for (const auto& Source : Sources)
+		const uint64 ConsumedRevision=Registry->GetMembershipRevision();
+		if (Registry->GetMembershipChanges(SourceMembershipRevision,Data->SourceChanges))
 		{
-			switch (Source.Kind)
-			{
-			case EGuLiSceneUISourceKind::PawnRing: if (auto* Actor = Cast<AActor>(Source.Object.Get())) ActorRingSources.Add(Actor); break;
-			case EGuLiSceneUISourceKind::OutpostHalo: if (auto* Halo = Cast<UGuLiOutpostPresentationComponent>(Source.Object.Get())) OutpostHaloSources.Add(Halo); break;
-			case EGuLiSceneUISourceKind::Presentation: if (!Presentation.IsValid()) Presentation = Cast<AGuLiCommanderPresentationActor>(Source.Object.Get()); break;
-			case EGuLiSceneUISourceKind::OutlineActor:
-				if (auto* Actor = Cast<AActor>(Source.Object.Get()))
-				{
-					OutlineActorSources.Add(Actor);
-					if (auto* Health = Actor->FindComponentByClass<UGuLiCombatHealthComponent>()) Data->WorldBars.ActorHealthSources.Add(Health);
-				}
-				break;
-			}
+			TRACE_CPUPROFILER_EVENT_SCOPE(GuLiSceneUI_SourceChanges);
+			for (const auto& Change:Data->SourceChanges) ApplySourceChange(Change);
 		}
-		SourceMembershipRevision = Registry->GetMembershipRevision();
+		else
+		{
+			TRACE_CPUPROFILER_EVENT_SCOPE(GuLiSceneUI_SourceSnapshot);
+			OutlineMembershipRevision=0;
+			RingContentRevision=MAX_uint64;
+			ActorRingSources.Reset(); OutpostHaloSources.Reset(); Data->PresentationSources.Reset();
+			Data->OutlineActors.Reset(); Data->DirtyOutlineActors.Reset(); Data->HealthByActor.Reset();
+			Data->WorldBars.ActorHealthSources.Reset();
+			TArray<FGuLiSceneUISource> Sources;
+			Registry->GetSnapshot(Sources);
+			for (const auto& Source:Sources) ApplySourceChange({Source.Object,Source.Kind,EGuLiSceneUISourceAction::Added});
+		}
+		const auto* Preferred=Data->PresentationSources.FindByPredicate([](const auto& Actor){return Actor.IsValid();});
+		const auto* Previous=Presentation.Get();
+		Presentation=Preferred ? Preferred->Get() : nullptr;
+		if (Previous!=Presentation.Get())
+		{
+			OutlineMembershipRevision=0;
+			RingContentRevision=MAX_uint64;
+			if (RouteData) { RouteData->DestroyComponent(); RouteData=nullptr; }
+		}
+		SourceMembershipRevision = ConsumedRevision;
 		++Data->ContentRevision;
 	}
 	if (Presentation.IsValid() && !RouteData && Cast<AGuLiCommanderPlayerController>(LocalController.Get()))
@@ -604,7 +746,7 @@ void UGuLiSceneUIWidget::RefreshSources()
 	else if(GroundState)
 	{
 		GroundState->Unbind();GroundState=nullptr;Data->GroundBars.Reset();DestroyOutlineCapture();
-		RingContentRevision=0;RingMembershipRevision=0;
+		RingContentRevision=MAX_uint64;
 	}
 	auto* Identity = LocalController->GetPlayerState<AGuLiBattlePlayerState>();
 	if (BoundIdentity.Get() != Identity)
@@ -641,7 +783,9 @@ void UGuLiSceneUIWidget::NativeTick(const FGeometry& Geometry, float DeltaSecond
     const double PositionTime=FPlatformTime::Seconds();
     uint64 PresentationContent=0,PresentationPose=0;
     if (Registry) Registry->GetSourceRevisions(Presentation.Get(),PresentationContent,PresentationPose);
-    const bool ContentChanged=RingContentRevision!=PresentationContent || RingMembershipRevision!=SourceMembershipRevision;
+    const auto* SelectionSync=LocalController.IsValid() ? LocalController->FindComponentByClass<UGuLiCommanderNetSyncComponent>() : nullptr;
+    const uint64 SelectionRevision=SelectionSync ? SelectionSync->GetSelectionState().SelectionRevision : 0;
+    const bool ContentChanged=RingContentRevision!=PresentationContent || RingSelectionRevision!=SelectionRevision;
     const bool PoseChanged=RingPoseRevision!=PresentationPose;
     const bool Selected=LimitPositions && Data->Rings.ContainsByPredicate([](const auto& R){return R.bSelected;});
     const bool Due=PositionTime-Data->LastRingSample>=.1;
@@ -663,7 +807,7 @@ void UGuLiSceneUIWidget::NativeTick(const FGeometry& Geometry, float DeltaSecond
         Data->UnitRingPositions.End();
         if (!bCachePaint || Rings!=Data->Rings)
         {Data->Rings=MoveTemp(Rings);++Data->ContentRevision;WorldChanged=true;}
-        RingContentRevision=PresentationContent;RingPoseRevision=PresentationPose;RingMembershipRevision=SourceMembershipRevision;
+        RingContentRevision=PresentationContent;RingPoseRevision=PresentationPose;RingSelectionRevision=SelectionRevision;
         if (Due) Data->LastRingSample=PositionTime;
 	}
 	RefreshOutline(DeltaSeconds); RefreshPlacement(); RefreshWorldWidgets();
@@ -807,6 +951,7 @@ void UGuLiSceneUIWidget::NativeTick(const FGeometry& Geometry, float DeltaSecond
 
 void UGuLiSceneUIWidget::DestroyOutlineCapture()
 {
+	Data->OutlineMeshes.Reset(); Data->DirtyOutlineActors.Reset(); OutlineMembershipRevision=0;
 	if (IsValid(OutlineCapture)) OutlineCapture->Destroy();
 	OutlineCapture = nullptr;
     if (Data->OutlineBrush) BackgroundChanged();
@@ -833,10 +978,11 @@ void UGuLiSceneUIWidget::NativeDestruct()
 	Data->HUDFrame = MAX_uint64; Data->bPendingHUD = false;
 	// A reused Widget must consume the registry snapshot even when the World
 	// membership has not changed while its Slate resources were detached.
-	SourceMembershipRevision = 0; RingContentRevision = 0; RingPoseRevision = 0;
+	SourceMembershipRevision = 0; RingContentRevision = MAX_uint64; RingPoseRevision = 0; RingSelectionRevision=0;
 	OutlineMembershipRevision = 0; ++Data->ContentRevision;
 	ActorRingSources.Reset();
 	OutpostHaloSources.Reset();
+	Data->OutlineActors.Reset(); Data->HealthByActor.Reset(); Data->PresentationSources.Reset(); Data->SourceChanges.Reset();
 	Data->SurfaceBrushes.Reset(); Data->WorldWidgets.Reset(); SurfaceInstances.Reset();
 	Super::NativeDestruct();
 }
@@ -880,26 +1026,28 @@ void UGuLiSceneUIWidget::RefreshOutline(float DeltaSeconds)
 	if (OutlineTarget->SizeX != Rect.Width() || OutlineTarget->SizeY != Rect.Height())
 		OutlineTarget->ResizeTarget(Rect.Width(), Rect.Height());
 	auto* Capture = OutlineCapture->GetCaptureComponent2D();
-	const auto* SourceRegistry = GetWorld()->GetSubsystem<UGuLiSceneUISourceRegistry>();
-	const uint64 Membership = SourceRegistry ? SourceRegistry->GetMembershipRevision() : 0;
-	if (!GroundState && (OutlineMembershipRevision != Membership || OutlineMembershipRevision == 0))
+	const bool FullOutline=!OutlineMembershipRevision || Data->OutlineTeam!=Team || Data->OutlineViewTarget!=PC->GetViewTarget();
+	if (!GroundState && (FullOutline || !Data->DirtyOutlineActors.IsEmpty()))
 	{
 		FGuLiPerformanceScope ListTiming(GetWorld(), TEXT("SceneUI.OutlineListMs"), PC->GetLocalPlayer());
-		Capture->ClearShowOnlyComponents();
-		if (Presentation.IsValid())
+		const auto& Actors=FullOutline ? Data->OutlineActors : Data->DirtyOutlineActors;
+		if (FullOutline)
 		{
-			TArray<UInstancedStaticMeshComponent*> Batches; Presentation->GetUnitInstanceComponents(Batches);
-			for (auto* Batch : Batches)
-				if (GuLiLocalTeamColors::IsEnemy(EGuLiTeam(Batch->CustomDepthStencilValue), Team)) Capture->ShowOnlyComponent(Batch);
+			Capture->ClearShowOnlyComponents();
+			Data->OutlineMeshes.Reset();
 		}
-		for (const auto& Weak : OutlineActorSources)
-			{
-				auto* Actor = Weak.Get();
-				if (!Actor || !GuLiLocalTeamColors::IsEnemy(GuLiLocalTeamColors::GetActorTeam(Actor), Team)) continue;
-				TInlineComponentArray<UMeshComponent*> Meshes(Actor);
-				for (auto* Mesh : Meshes) if (Mesh->IsRegistered()) Capture->ShowOnlyComponent(Mesh);
-			}
-		OutlineMembershipRevision = Membership;
+		for (const auto& Key:Actors) UpdateOutlineActor(*Data,*Capture,Key,Presentation.Get(),Team);
+		if (FullOutline && Presentation.IsValid() && !Actors.Contains(Presentation))
+			UpdateOutlineActor(*Data,*Capture,Presentation,Presentation.Get(),Team);
+		if (auto* Perf=GetWorld()->GetSubsystem<UGuLiPerformanceSubsystem>();Perf && Perf->IsCapturing())
+		{
+			Perf->Record(TEXT("SceneUI.OutlineActorsChecked"),Actors.Num(),Player);
+			Perf->Record(TEXT("SceneUI.OutlineFullRebuilds"),FullOutline ? 1 : 0,Player);
+		}
+		Data->DirtyOutlineActors.Reset();
+		Data->OutlineTeam=Team;
+		Data->OutlineViewTarget=PC->GetViewTarget();
+		OutlineMembershipRevision=FMath::Max<uint64>(1,SourceMembershipRevision);
 	}
 	const auto& POV = PC->PlayerCameraManager->GetCameraCacheView();
 	OutlineCapture->SetActorLocationAndRotation(POV.Location, POV.Rotation);

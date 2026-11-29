@@ -199,6 +199,38 @@ struct FGuLiStrikeShipPartsRow : public FTableRowBase
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
 	int32 ModelId = 0;
 
+	/** AirFireRateHz (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirFireRateHz = 0.0f;
+
+	/** AirShotDamage (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirShotDamage = 0.0f;
+
+	/** AirBurstMinSeconds (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirBurstMinSeconds = 0.0f;
+
+	/** AirBurstMaxSeconds (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirBurstMaxSeconds = 0.0f;
+
+	/** AirStartDelayMinSeconds (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirStartDelayMinSeconds = 0.0f;
+
+	/** AirStartDelayMaxSeconds (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirStartDelayMaxSeconds = 0.0f;
+
+	/** AirTracerLengthScale (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirTracerLengthScale = 0.0f;
+
+	/** AirTracerWidthScale (float, Optional) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Parts")
+	float AirTracerWidthScale = 0.0f;
+
 };
 
 /** DataTable DT_GuLiStrikeShip_Tuning 的行结构（源: GuLiStrikeShip.xlsx / Tuning）。 */

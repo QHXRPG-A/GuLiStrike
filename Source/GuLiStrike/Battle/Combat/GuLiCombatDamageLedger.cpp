@@ -1,4 +1,5 @@
 #include "Battle/Combat/GuLiCombatDamageLedger.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "Network/GuLiNetworkSettings.h"
 #include "Network/GuLiHybridWorldSubsystem.h"
 #include "Network/GuLiHybridActorComponent.h"
@@ -495,7 +496,11 @@ void UGuLiDamageLedgerSubsystem::GetTargetSnapshots(
 	}
 	else
 	{
-		PruneInvalidTargets();
+		{
+			TRACE_CPUPROFILER_EVENT_SCOPE(GuLiTargetSnapshot_Prune);
+			PruneInvalidTargets();
+		}
+		TRACE_CPUPROFILER_EVENT_SCOPE(GuLiTargetSnapshot_ReadAdapters);
 		OutSnapshots.Reserve(TargetAdapters.Num());
 		for (const TPair<FGuLiTargetHandle, FGuLiCombatTargetAdapter>& Pair : TargetAdapters)
 		{
@@ -505,6 +510,7 @@ void UGuLiDamageLedgerSubsystem::GetTargetSnapshots(
 				&& !Snapshot.Location.ContainsNaN()) OutSnapshots.Add(MoveTemp(Snapshot));
 		}
 	}
+	TRACE_CPUPROFILER_EVENT_SCOPE(GuLiTargetSnapshot_Sort);
 	OutSnapshots.Sort([](const FGuLiCombatTargetSnapshot& Lhs, const FGuLiCombatTargetSnapshot& Rhs)
 	{
 		if (Lhs.Handle.Kind != Rhs.Handle.Kind)

@@ -11,7 +11,7 @@
 
 struct FGuLiHybridComponentBindingContext;
 class FJsonObject;
-namespace GuLiNet {struct PreparedCommit;struct ClientQueryDelta;class IGameplayCalculation;class IObjectMotionCodec;struct IObjectMotionOutput;class ObjectReadCursor;class Writer;}
+namespace GuLiNet {struct PreparedCommit;struct ClientQueryDelta;class IGameplayCalculation;class IObjectMotionCodec;struct IObjectMotionOutput;class ObjectReadCursor;struct ObjectLookupCounts;class Writer;}
 
 struct FGuLiHybridOwnershipMetrics
 {
@@ -363,7 +363,8 @@ public:
     /** Copies only the requested capability, never the object's upgrade/work collections. */
     bool GetObjectCapability(const FGuLiHybridObjectKey& Key,FName Name,FGuLiHybridCapabilityState& Out) const;
     /** Exact applied lifetime and owner, without materializing reflected object fields. */
-    bool GetObjectLifecycle(const FGuLiHybridObjectKey& Key,FGuid& SimulationOwner,uint8& LifeState,GuLiNet::ObjectReadCursor* Lookup=nullptr) const;
+    bool GetObjectLifecycle(const FGuLiHybridObjectKey& Key,FGuid& SimulationOwner,uint8& LifeState,
+        GuLiNet::ObjectReadCursor* Lookup=nullptr,GuLiNet::ObjectLookupCounts* Counts=nullptr) const;
     bool GetTeamCapabilityObject(EGuLiTeam Team,FName Capability,FGuLiHybridObjectState& Out) const;
     FGuLiHybridObjectKey GetTeamCapabilityKey(EGuLiTeam Team,FName Capability) const;
     void BeginHUDQueryScope();

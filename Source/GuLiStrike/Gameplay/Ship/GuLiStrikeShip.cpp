@@ -218,12 +218,11 @@ void AGuLiStrikeShip::BeginPlay()
 	ApplyCameraRow();
 	if (IsXuntian() && ShipAssembly->Catalog)
 	{
-		for (const auto& Group : ShipAssembly->Catalog->Groups)
+		if (const auto* Group = ShipAssembly->Catalog->FindGroup(GetStartingAirGunGroup()))
 		{
-			if (Group.ConfigurationId != TEXT("Group_05")) continue;
-			for (const auto& Mount : Group.Mounts)
+			DefaultParts.RemoveAll([](const auto& P) { return P.SocketName.ToString().StartsWith(TEXT("air_")); });
+			for (const auto& Mount : Group->Mounts)
 			{
-				if (DefaultParts.ContainsByPredicate([&](const auto& P){ return P.SocketName == Mount.SocketName; })) continue;
 				if (auto* Class = Mount.PartClass.LoadSynchronous()) DefaultParts.Add({Mount.SocketName, Class});
 			}
 		}
@@ -593,8 +592,8 @@ void AGuLiStrikeShip::Tick(float DeltaTime)
                 NextBellyAimSend = GetWorld()->GetTimeSeconds()+.075;
                 ServerUpdateBellyAim(XuntianGunnery->AimPoint,XuntianGunnery->bGround,XuntianGunnery->bAimingAtSurface,GetLoadoutRevision());
             }
-            const bool bRemoteBelly = HasAuthority() && !IsLocallyControlled() && XuntianGunnery->bGround && CanAcceptServerIntent();
-            XuntianGunnery->Advance(DeltaTime, HasAuthority() && (bPilot || bRemoteBelly));
+            const bool bRemotePilot = HasAuthority() && !IsLocallyControlled() && CanAcceptServerIntent();
+            XuntianGunnery->Advance(DeltaTime, HasAuthority() && (bPilot || bRemotePilot));
         }
         else if (!UGuLiHybridActorComponent::HasSimulation(this)) XuntianGunnery->Advance(DeltaTime, false);
     }
@@ -1484,12 +1483,18 @@ bool AGuLiStrikeShip::IntersectHull(const FVector& Start,const FVector& End,floa
     return FMath::LineExtentBoxIntersection(Box,A,B,Extent,Point,Normal,HitTime);
 }
 
+FName AGuLiStrikeShip::GetStartingAirGunGroup() const
+{
+    static const FName CloseDefence(TEXT("Group_04")), MixedBattery(TEXT("Group_05"));
+    return StartingAirGunLevel == 1 ? CloseDefence : MixedBattery;
+}
+
 bool AGuLiStrikeShip::IsBaseBatteryPart(FName Socket,const UGuLiStrikeShipPartComponent* Part) const
 {
     if (!IsXuntian() || !Part || !ShipAssembly || !ShipAssembly->Catalog) return false;
     return ShipAssembly->Catalog->Groups.ContainsByPredicate([&](const auto& Group)
     {
-        return Group.ConfigurationId == TEXT("Group_05") &&
+        return Group.ConfigurationId == GetStartingAirGunGroup() &&
             Group.Mounts.ContainsByPredicate([&](const auto& M){return M.SocketName==Socket && M.PartClass.Get()==Part->GetClass();});
     });
 }

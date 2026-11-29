@@ -204,6 +204,33 @@ bool UGuLiProjectilePoolSubsystem::Release(const FGuLiProjectilePoolHandle Handl
     return Retire(Handle,Reason,Slots[Handle.Slot].State.Location,Now);
 }
 
+void UGuLiProjectilePoolSubsystem::RemoveActiveSlot(const FGuLiProjectilePoolHandle Handle)
+{
+	const FSlot& Slot = Slots[Handle.Slot];
+	const int32 ActiveIndex = Slot.ActiveIndex;
+	ById.Remove(Slot.State.EffectId);
+	auto& RemovedDomain = DomainSlots[Slot.State.Source.Kind == EGuLiTargetKind::CommanderSoldier ? 1 : 0];
+	// Each domain is ordered by ActiveIndex. Preserve that order for hit dispatch.
+	const auto ActiveIndexOf = [this](int32 Index) { return Slots[Index].ActiveIndex; };
+	const int32 RemovedAt = Algo::LowerBoundBy(RemovedDomain, ActiveIndex, ActiveIndexOf);
+	checkSlow(RemovedDomain.IsValidIndex(RemovedAt) && RemovedDomain[RemovedAt] == Handle.Slot);
+	RemovedDomain.RemoveAt(RemovedAt, 1, EAllowShrinking::No);
+	ActiveSlots.RemoveAtSwap(ActiveIndex, 1, EAllowShrinking::No);
+	if (ActiveSlots.IsValidIndex(ActiveIndex))
+	{
+		const int32 Moved = ActiveSlots[ActiveIndex];
+		auto& MovedDomain = DomainSlots[Slots[Moved].State.Source.Kind == EGuLiTargetKind::CommanderSoldier ? 1 : 0];
+		// The swapped slot was last globally, hence also last in its domain.
+		checkSlow(MovedDomain.Last() == Moved);
+		MovedDomain.Pop(EAllowShrinking::No);
+		const int32 At = &MovedDomain == &RemovedDomain ? RemovedAt : Algo::LowerBoundBy(MovedDomain, ActiveIndex, ActiveIndexOf);
+		Slots[Moved].ActiveIndex = ActiveIndex;
+		MovedDomain.Insert(Moved, At);
+	}
+	Slots[Handle.Slot] = {}; Slots[Handle.Slot].Generation = Handle.Generation; FreeSlots.Add(Handle.Slot);
+	Stats.Active = ActiveSlots.Num(); ++Stats.Recycled;
+}
+
 bool UGuLiProjectilePoolSubsystem::Retire(const FGuLiProjectilePoolHandle Handle, EGuLiCombatEffectEndReason Reason,
 	const FVector& Position, const float Time, const FGuLiTargetHandle* HitTarget)
 {
@@ -212,27 +239,7 @@ bool UGuLiProjectilePoolSubsystem::Retire(const FGuLiProjectilePoolHandle Handle
 	FGuLiPerformanceScope Timing(GetWorld(), TEXT("Projectile.SettleMs"));
 	const FSlot Copy = Slots[Handle.Slot];
 	// Detach before any damage/event callback. Re-entrant allocation cannot reuse this generation.
-	ById.Remove(Copy.State.EffectId);
-	auto& RemovedDomain = DomainSlots[Copy.State.Source.Kind == EGuLiTargetKind::CommanderSoldier ? 1 : 0];
-	// Each domain is ordered by ActiveIndex. Preserve that order for hit dispatch.
-	const auto ActiveIndexOf = [this](int32 Index) { return Slots[Index].ActiveIndex; };
-	const int32 RemovedAt = Algo::LowerBoundBy(RemovedDomain, Copy.ActiveIndex, ActiveIndexOf);
-	checkSlow(RemovedDomain.IsValidIndex(RemovedAt) && RemovedDomain[RemovedAt] == Handle.Slot);
-	RemovedDomain.RemoveAt(RemovedAt, 1, EAllowShrinking::No);
-	ActiveSlots.RemoveAtSwap(Copy.ActiveIndex, 1, EAllowShrinking::No);
-	if (ActiveSlots.IsValidIndex(Copy.ActiveIndex))
-	{
-		const int32 Moved = ActiveSlots[Copy.ActiveIndex];
-		auto& MovedDomain = DomainSlots[Slots[Moved].State.Source.Kind == EGuLiTargetKind::CommanderSoldier ? 1 : 0];
-		// The swapped slot was last globally, hence also last in its domain.
-		checkSlow(MovedDomain.Last() == Moved);
-		MovedDomain.Pop(EAllowShrinking::No);
-		const int32 At = &MovedDomain == &RemovedDomain ? RemovedAt : Algo::LowerBoundBy(MovedDomain, Copy.ActiveIndex, ActiveIndexOf);
-		Slots[Moved].ActiveIndex = Copy.ActiveIndex;
-		MovedDomain.Insert(Moved, At);
-	}
-	Slots[Handle.Slot] = {}; Slots[Handle.Slot].Generation = Copy.Generation; FreeSlots.Add(Handle.Slot);
-	Stats.Active = ActiveSlots.Num(); ++Stats.Recycled;
+	RemoveActiveSlot(Handle);
 	if (HybridState)
 	{
 		RetireHybrid(Copy.State,Copy.Context,Reason,Position,Time,HitTarget);

@@ -1,4 +1,5 @@
 #include "Commander/Presentation/GuLiCommanderLODSubsystem.h"
+#include "Commander/UI/GuLiSceneUISourceRegistry.h"
 
 #include "Commander/Presentation/GuLiCommanderOverviewSubsystem.h"
 #include "Commander/Presentation/GuLiCommanderPresentationActor.h"
@@ -73,6 +74,7 @@ void UGuLiCommanderLODSubsystem::NotifyActorChanged(AActor* Actor)
 void UGuLiCommanderLODSubsystem::NotifyMeshChanged(UMeshComponent* Component)
 {
 	if (!IsValid(Component) || !Component->GetWorld()) return;
+	UGuLiSceneUISourceRegistry::NotifyOutlineMeshesChanged(Component->GetOwner());
 	if (auto* Policy = Component->GetWorld()->GetSubsystem<UGuLiCommanderLODSubsystem>())
 		Policy->RegisterMesh(Component);
 }
@@ -87,8 +89,11 @@ void UGuLiCommanderLODSubsystem::ForgetActor(AActor* Actor)
 void UGuLiCommanderLODSubsystem::ForgetMesh(UMeshComponent* Component)
 {
 	if (Component && Component->GetWorld())
+	{
+		UGuLiSceneUISourceRegistry::NotifyOutlineMeshesChanged(Component->GetOwner());
 		if (auto* Policy = Component->GetWorld()->GetSubsystem<UGuLiCommanderLODSubsystem>())
 			Policy->UnregisterMesh(Component);
+	}
 }
 
 UMaterialInterface* UGuLiCommanderLODSubsystem::GetMaterialForPresentationCopy(

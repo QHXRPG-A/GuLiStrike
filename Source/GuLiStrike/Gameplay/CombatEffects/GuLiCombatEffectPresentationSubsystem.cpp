@@ -1,5 +1,8 @@
 #include "Gameplay/CombatEffects/GuLiCombatEffectPresentationSubsystem.h"
 #include "Gameplay/Ship/UI/GuLiShipBlastComponent.h"
+#include "Gameplay/Ship/Aiming/GuLiXuntianAirGun.h"
+#include "Gameplay/Ship/GuLiStrikeShip.h"
+#include "Battle/Framework/GuLiBattleGameMode.h"
 #include "Network/GuLiNetworkSettings.h"
 #include "Network/GuLiHybridWorldSubsystem.h"
 #include "Gameplay/Performance/GuLiPerformanceSubsystem.h"
@@ -76,6 +79,9 @@ void UGuLiCombatEffectPresentationSubsystem::Initialize(FSubsystemCollectionBase
 	Collection.InitializeDependency<UGuLiCommanderDataSubsystem>();
 	Collection.InitializeDependency<UGuLiCommanderLODSubsystem>();
 	Collection.InitializeDependency<UGuLiVfxRegistrySubsystem>();
+	FGuLiStrikeVfxEffectsRow Violet;
+	if (UGuLiVfxRegistrySubsystem::Query(this, GuLiVfxIds::GroundEnhancedViolet, Violet) && !Violet.TrailTintSRGB.IsEmpty())
+		SingleBarrelLaserTint = FLinearColor(FColor::FromHex(Violet.TrailTintSRGB));
 	CommanderData = GetWorld()->GetSubsystem<UGuLiCommanderDataSubsystem>();
 	MissileClusters = NewObject<UGuLiMissileClusterPresentation>(this);
 	ImpactBatches = NewObject<UGuLiImpactBatchPresentation>(this);
@@ -94,6 +100,20 @@ void UGuLiCombatEffectPresentationSubsystem::Initialize(FSubsystemCollectionBase
 }
 
 bool UGuLiCombatEffectPresentationSubsystem::IsTickable() const { return !IsTemplate() && GetWorld() && GetWorld()->IsGameWorld() && UGuLiNetworkSettings::CanPresent(GetWorld()); }
+
+void UGuLiCombatEffectPresentationSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+	Super::OnWorldBeginPlay(InWorld);
+	const UClass* ShipClass = AGuLiBattleGameMode::GetMapRolePawnClass(InWorld, EGuLiCommanderRole::Air);
+	const auto* Ship = ShipClass ? Cast<AGuLiStrikeShip>(ShipClass->GetDefaultObject()) : nullptr;
+	if (!Ship) return;
+	// The gun slot is already in the flight and snapshot payload. Resolve its style once per world.
+	for (FName PartId : {GuLiXuntianAirGun::CIWSPart, GuLiXuntianAirGun::SingleBarrelPart})
+	{
+		GuLiXuntianAirGun::FProfile Profile;
+		if (Profile.Read(Ship->GetPartDataTable(), PartId)) XuntianTracerScales.Add(Profile.Slot, Profile.TracerScale);
+	}
+}
 TStatId UGuLiCombatEffectPresentationSubsystem::GetStatId() const { RETURN_QUICK_DECLARE_CYCLE_STAT(UGuLiCombatEffectPresentationSubsystem, STATGROUP_Tickables); }
 
 void UGuLiCombatEffectPresentationSubsystem::Deinitialize()
@@ -595,10 +615,17 @@ void UGuLiCombatEffectPresentationSubsystem::ApplyState(const FGuLiCombatEffectS
 		Visual.bLaunchVisualOffsetResolved = bFromSnapshot;
 		if (State.Kind == EGuLiCombatEffectKind::LinearProjectile)
 		{
-			if (State.Source.Kind != EGuLiTargetKind::GroundActor && State.Source.Kind != EGuLiTargetKind::Ship
-				&& State.Source.Kind != EGuLiTargetKind::CommanderSoldier && Catalog)
+			using namespace GuLiXuntianAirGun;
+			const FVector2f* GunScale = State.Source.Kind == EGuLiTargetKind::Ship ? XuntianTracerScales.Find(State.SlotId) : nullptr;
+			if (GunScale)
+			{
+				Visual.LaserScale = *GunScale;
+				if (State.SlotId == SingleBarrelSlot) Visual.LaserTintOverride = SingleBarrelLaserTint;
+			}
+			if ((State.Source.Kind != EGuLiTargetKind::Ship || GunScale)
+				&& State.Source.Kind != EGuLiTargetKind::GroundActor && State.Source.Kind != EGuLiTargetKind::CommanderSoldier && Catalog)
 				Visual.LaserSlot = AllocateLaserSlot(Catalog->WingmanLaserVfxId);
-			if (State.Source.Kind == EGuLiTargetKind::Wingman && !bFromSnapshot && ServerTime() - State.StartTime < 0.35f)
+			if ((State.Source.Kind == EGuLiTargetKind::Wingman || GunScale) && !bFromSnapshot && ServerTime() - State.StartTime < 0.35f)
 				Visual.LaserMuzzleUntil = GetWorld()->GetTimeSeconds() + (Catalog ? Catalog->LaserMuzzleSeconds : 0.05f);
 		}
 		if (bFromSnapshot && State.Kind == EGuLiCombatEffectKind::SustainedHitscan)

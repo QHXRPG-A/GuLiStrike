@@ -18,6 +18,7 @@ class UGuLiCommanderRouteLineComponent;
 class UGuLiOutpostPresentationComponent;
 class UGuLiGroundSceneUIState;
 struct FGuLiSceneUIWidgetData;
+struct FGuLiSceneUISourceChange;
 struct FGuLiSceneUIHealthBar;
 struct FGuLiHealthBarView;
 struct FGuLiPilotHealthFrame;
@@ -38,6 +39,7 @@ public:
 	void EndHUDFrame();
 	void AddOverviewHealthBar(const FGuLiSceneUIHealthBar& Bar);
 	UFUNCTION(BlueprintPure, Category="Scene UI|Diagnostics") FString GetFrameStatsJson() const;
+	UFUNCTION(BlueprintPure, Category="Scene UI|Diagnostics", meta=(DevelopmentOnly)) FString GetOutlineMembershipStatsJson(AActor* TrackedActor = nullptr) const;
 	UFUNCTION(BlueprintPure, Category="Scene UI|Diagnostics", meta=(DevelopmentOnly)) FString GetHealthBarLayoutJson(bool bIncludeCandidates = false) const;
 	const FGuLiPilotHealthFrame& GetPilotHealthFrame(const UGuLiXuntianGunnery& Gun, const FGuLiHealthBarView& View,
 		const GuLiHealthGrid::FCanvas& Canvas, FVector Hull) const;
@@ -62,6 +64,7 @@ protected:
 private:
 	UFUNCTION() void HandleIdentityChanged();
 	void RefreshSources();
+	void ApplySourceChange(const FGuLiSceneUISourceChange& Change);
 	void RefreshOutline(float DeltaSeconds);
 	void RefreshPlacement();
 	void RefreshWorldWidgets();
@@ -90,8 +93,7 @@ private:
 	TSharedPtr<FGuLiSceneUIWidgetData> Data;
 	uint64 SourceMembershipRevision = 0;
 	uint64 OutlineMembershipRevision = 0;
-	uint64 RingContentRevision = 0, RingPoseRevision = 0, RingMembershipRevision = 0;
-	TArray<TWeakObjectPtr<AActor>> OutlineActorSources;
+	uint64 RingContentRevision = 0, RingPoseRevision = 0, RingSelectionRevision = 0;
 	TWeakObjectPtr<AActor> PlacementListSource;
 	TArray<TWeakObjectPtr<class UMeshComponent>> PlacementMeshes;
 	float OutlineListRefreshRemaining = 0;

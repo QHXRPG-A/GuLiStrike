@@ -1,0 +1,251 @@
+{
+  "schema": "guli-xuntian-air-gun-build-validation/v1",
+  "date": "2026-11-29",
+  "source_sheet": "data/Excel/GuLiStrikeShip.xlsx / Parts",
+  "source_and_export_sha256": {
+    "data/Excel/GuLiStrikeShip.xlsx": "4e86e90da8e03939f572bf90fb02d28243b785554a5e204edc22a797a95c01e8",
+    "data/Json/DT_GuLiStrikeShip_Parts.json": "1294c5cbdce0651b37e9ca82d76fa26b26edfaa9648961ed7d18cf938dd78338",
+    "data/Json/DT_GuLiStrikeShip_Parts.csv": "654c434578b4bf6dfc4f76f06c407455f92116faaba1c4354157a56ca12cf071",
+    "Source/GuLiStrike/Gameplay/Data/Generated/GuLiStrikeShipTableRows.h": "ed0d90fe3d3aea3c1f092e297807fcf7f1ef9c80f075c050e857cfb366695db3"
+  },
+  "build": {
+    "target": "GuLiStrikeEditor Win64 Development",
+    "engine": "D:/UnrealEngine-5.7",
+    "exit_code": 0,
+    "seconds": 81.18,
+    "build_ids": {
+      "engine": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "project": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "GuLiFrameProfiler": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "GuLiMapAuthoring": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "Tripo3DUEBridge-UE5.7-Win64": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "UnrealMCPython": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "UnrealMCP": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "VibeUE": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6"
+    },
+    "dlls": {
+      "GuLiStrike": {
+        "file": "D:/UE5.7/test1/Binaries/Win64/UnrealEditor-GuLiStrike.dll",
+        "mtime": 1795924267.9009118,
+        "sha256": "e2c1763064c17d1c916db70720cadff0145c67ec75420120f7934fb96f87a83e"
+      },
+      "GuLiStrikeEditor": {
+        "file": "D:/UE5.7/test1/Binaries/Win64/UnrealEditor-GuLiStrikeEditor.dll",
+        "mtime": 1795924274.9480326,
+        "sha256": "8d48dfe1b71d4fb08409b05de640ce2029cdd0240a37f52556bfe51eb086d05a"
+      }
+    },
+    "actions": 87
+  },
+  "formal_data_table_import": {
+    "pid": 38756,
+    "asset": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "map": "/Game/Maps/LVL_CommanderMassPrototype",
+    "native_properties": [
+      "air_tracer_length_scale",
+      "air_tracer_width_scale"
+    ],
+    "update_mode": "in_place",
+    "ship_binding": [
+      "part_data_table"
+    ],
+    "row_checks": {
+      "重型引擎": true,
+      "标准引擎": true,
+      "激光炮": true,
+      "火箭巢": true,
+      "SC_Autocannon": true,
+      "SC_Bottom_Twin_Barrel_Turret": true,
+      "SC_CIWS": true,
+      "SC_High_Rate_Fire_Cannon": true,
+      "SC_Single_Barrel_Turret": true,
+      "SC_Triple_Barrel_Turret": true,
+      "SC_Twin_Barrel_Turret": true,
+      "SC_Drone_LaunchBay": true,
+      "SC_Electronic_JammingDevice": true,
+      "SC_Incendiary_Bomb_LaunchBay": true,
+      "SC_Missile_Bay": true,
+      "SC_Shield_Generator": true,
+      "SC_Thor_MissilePod": true,
+      "SC_Thor_MissilePod_Lv2": true
+    },
+    "verified_rows": 18,
+    "errors": []
+  },
+  "reopened_editor": {
+    "status": "passed",
+    "pid": 49896,
+    "map": "/Game/Maps/LVL_CommanderMassPrototype",
+    "pawn": "/Game/GuLiStrike/Ship/BP_CombatAvatarFly01.BP_CombatAvatarFly01_C",
+    "row_struct": "/Script/GuLiStrike.GuLiStrikeShipPartsRow",
+    "asset": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "row_count": 18,
+    "default_level": 2,
+    "parts": {
+      "SC_CIWS": {
+        "data_table": {
+          "AirFireRateHz": 5.0,
+          "AirShotDamage": 10.0,
+          "AirTracerLengthScale": 0.25,
+          "AirTracerWidthScale": 1.0,
+          "AirBurstMinSeconds": 3.0,
+          "AirBurstMaxSeconds": 5.0,
+          "AirStartDelayMinSeconds": 0.0,
+          "AirStartDelayMaxSeconds": 0.0
+        },
+        "interval_seconds": 0.2,
+        "core_width_cm": 10.0,
+        "length_cm": 150.0
+      },
+      "SC_Single_Barrel_Turret": {
+        "data_table": {
+          "AirFireRateHz": 0.666667,
+          "AirShotDamage": 250.0,
+          "AirTracerLengthScale": 1.0,
+          "AirTracerWidthScale": 4.0,
+          "AirBurstMinSeconds": 0.0,
+          "AirBurstMaxSeconds": 0.0,
+          "AirStartDelayMinSeconds": 0.3,
+          "AirStartDelayMaxSeconds": 0.8
+        },
+        "interval_seconds": 1.499999250000375,
+        "core_width_cm": 40.0,
+        "length_cm": 600.0
+      }
+    },
+    "shared_effect": {
+      "id": 4,
+      "system": "/Game/GuLiStrike/FX/WingmanWeapons/NS_WingmanLaserPool_SmallBatches.NS_WingmanLaserPool_SmallBatches",
+      "base_width_cm": 10.0,
+      "base_length_cm": 600.0
+    },
+    "manifests": {
+      "200": {
+        "rules": 226,
+        "damage": {
+          "Xuntian.AirGuns": {
+            "base": 10.0,
+            "settle/effect/linear/": 10.0,
+            "settle/effect/runtime/": 10.0
+          },
+          "Xuntian.SingleBarrel": {
+            "base": 250.0,
+            "settle/effect/linear/": 250.0,
+            "settle/effect/runtime/": 250.0
+          }
+        },
+        "sha256": "23ed957d7eb2f047c9edc0ff09f70a53353498399cd667070453309ede4841b6",
+        "config_hash": "79801470a00dd5565b544726d4a625cf5ac5c15e0099a79d985368b30090f361",
+        "previous_config_hash": "7a0cc24967a117cbd1c83cf4d0e1720c218a8db93710ffa4caf3ab0eb99116e5",
+        "map_hash": "ee88400d8330c79d5a4dac3ebd520e197a443a57335dbecca4052a6693ae51a9",
+        "native_validation": true
+      },
+      "600": {
+        "rules": 226,
+        "damage": {
+          "Xuntian.AirGuns": {
+            "base": 10.0,
+            "settle/effect/linear/": 10.0,
+            "settle/effect/runtime/": 10.0
+          },
+          "Xuntian.SingleBarrel": {
+            "base": 250.0,
+            "settle/effect/linear/": 250.0,
+            "settle/effect/runtime/": 250.0
+          }
+        },
+        "sha256": "5d35745279e6989c1faf375815f228ec3dd3b32c8ae71ea8a219b784b1f52cd7",
+        "config_hash": "53d028ebce0a68534737b3805ff319f03d6a01fcbd1f2825feff6a3c4c096c3f",
+        "previous_config_hash": "7199b5bac239e561094a04256905e65fb63f79e57ced8e29c53f42ab3751c79f",
+        "map_hash": "9977a909a2c92d0f51f50e310d3ba48e1fd53d3e0171f53ea0787b81e5709e80",
+        "native_validation": true
+      },
+      "NoSurvivors": {
+        "rules": 229,
+        "damage": {
+          "Xuntian.AirGuns": {
+            "base": 10.0,
+            "settle/effect/linear/": 10.0,
+            "settle/effect/runtime/": 10.0
+          },
+          "Xuntian.SingleBarrel": {
+            "base": 250.0,
+            "settle/effect/linear/": 250.0,
+            "settle/effect/runtime/": 250.0
+          }
+        },
+        "sha256": "988f94c9a0593b7860473dd50f5037d8ed01e5e86fc8c482bb60ce637852e03e",
+        "config_hash": "d2c30ab632207d890f6cc269fa0636454494745265aa5e18eefdedf85c0dd247",
+        "previous_config_hash": "30d9ceee2c3718f843a2c43e83cd57b9d6fbb7eec223802d57721d37ec4a24f6",
+        "map_hash": "9977a909a2c92d0f51f50e310d3ba48e1fd53d3e0171f53ea0787b81e5709e80",
+        "native_validation": true
+      }
+    },
+    "test_stations_cm": {
+      "XuntianHUD_Start": [
+        -40000.0,
+        12000.0,
+        18899.977111467128
+      ],
+      "XuntianHUD_Level": [
+        -12000.0,
+        16000.0,
+        18899.977111467128
+      ]
+    }
+  },
+  "published_manifest_rule_changes": {
+    "200": [
+      {
+        "id": "damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/linear/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/runtime/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      }
+    ],
+    "600": [
+      {
+        "id": "damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/linear/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/runtime/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      }
+    ],
+    "NoSurvivors": [
+      {
+        "id": "damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/linear/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      },
+      {
+        "id": "settle/effect/runtime/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel",
+        "old_damage": 100,
+        "new_damage": 250
+      }
+    ]
+  },
+  "verification_scope": "源码版编辑器编译、部件表导入、独立编辑器进程从地图引用回读正式资产、三份对局清单命中规则核验。"
+}

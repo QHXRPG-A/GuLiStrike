@@ -1,0 +1,295 @@
+{
+  "build": {
+    "target": "GuLiStrikeEditor Win64 Development",
+    "engine": "D:/UnrealEngine-5.7",
+    "exitCode": 0,
+    "engineAndProjectBuildId": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+    "matchingPlugins": [
+      "GuLiFrameProfiler",
+      "GuLiMapAuthoring",
+      "Tripo3DUEBridge-UE5.7-Win64",
+      "UnrealMCPython",
+      "UnrealMCP",
+      "VibeUE"
+    ]
+  },
+  "editorAssets": {
+    "ship": "/Game/GuLiStrike/Ship/BP_CombatAvatarFly01.BP_CombatAvatarFly01_C",
+    "startingAirGunLevel": 2,
+    "partsTable": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "partRowsMatched": 18,
+    "parts": {
+      "SC_CIWS": {
+        "model": "/Game/Assets/Ships/ShipComponent/Rigged/SKM_SC_CIWS.SKM_SC_CIWS",
+        "muzzles": {
+          "Socket_1": "BarrelPitch",
+          "Socket_2": "BarrelPitch",
+          "Socket_3": "BarrelPitch"
+        },
+        "firstMuzzle": "Socket_1",
+        "settings": {
+          "AirFireRateHz": 5,
+          "AirShotDamage": 10,
+          "AirBurstMinSeconds": 3,
+          "AirBurstMaxSeconds": 5,
+          "AirStartDelayMinSeconds": 0,
+          "AirStartDelayMaxSeconds": 0
+        }
+      },
+      "SC_Single_Barrel_Turret": {
+        "model": "/Game/Assets/Ships/ShipComponent/Rigged/SKM_SC_Single_Barrel_Turret.SKM_SC_Single_Barrel_Turret",
+        "muzzles": {
+          "Socket_1": "BarrelPitch"
+        },
+        "firstMuzzle": "Socket_1",
+        "settings": {
+          "AirFireRateHz": 1,
+          "AirShotDamage": 100,
+          "AirBurstMinSeconds": 0,
+          "AirBurstMaxSeconds": 0,
+          "AirStartDelayMinSeconds": 0.3,
+          "AirStartDelayMaxSeconds": 0.8
+        }
+      }
+    },
+    "groups": {
+      "Group_04": {
+        "mounts": {
+          "air_13": "SC_CIWS",
+          "air_14": "SC_CIWS",
+          "air_15": "SC_CIWS",
+          "air_16": "SC_CIWS",
+          "air_17": "SC_CIWS",
+          "air_19": "SC_CIWS",
+          "air_20": "SC_CIWS",
+          "air_21": "SC_CIWS",
+          "air_22": "SC_CIWS",
+          "air_23": "SC_CIWS",
+          "air_24": "SC_CIWS",
+          "air_25": "SC_CIWS",
+          "air_26": "SC_CIWS",
+          "air_27": "SC_CIWS",
+          "air_28": "SC_CIWS",
+          "air_29": "SC_CIWS",
+          "air_30": "SC_CIWS",
+          "air_31": "SC_CIWS",
+          "air_32": "SC_CIWS",
+          "air_33": "SC_CIWS",
+          "air_34": "SC_CIWS",
+          "air_35": "SC_CIWS",
+          "air_36": "SC_CIWS",
+          "air_37": "SC_CIWS",
+          "air_38": "SC_CIWS",
+          "air_39": "SC_CIWS",
+          "air_40": "SC_CIWS",
+          "air_41": "SC_CIWS"
+        },
+        "ciws": 28,
+        "singleBarrel": 0
+      },
+      "Group_05": {
+        "mounts": {
+          "air_1": "SC_Single_Barrel_Turret",
+          "air_2": "SC_Single_Barrel_Turret",
+          "air_3": "SC_Single_Barrel_Turret",
+          "air_4": "SC_Single_Barrel_Turret",
+          "air_5": "SC_Single_Barrel_Turret",
+          "air_6": "SC_Single_Barrel_Turret",
+          "air_7": "SC_Single_Barrel_Turret",
+          "air_8": "SC_Single_Barrel_Turret",
+          "air_9": "SC_Single_Barrel_Turret",
+          "air_10": "SC_Single_Barrel_Turret",
+          "air_11": "SC_Single_Barrel_Turret",
+          "air_12": "SC_Single_Barrel_Turret",
+          "air_13": "SC_Single_Barrel_Turret",
+          "air_14": "SC_CIWS",
+          "air_15": "SC_CIWS",
+          "air_16": "SC_CIWS",
+          "air_17": "SC_CIWS",
+          "air_19": "SC_CIWS",
+          "air_20": "SC_CIWS",
+          "air_21": "SC_CIWS",
+          "air_22": "SC_CIWS",
+          "air_23": "SC_CIWS",
+          "air_24": "SC_CIWS",
+          "air_25": "SC_CIWS",
+          "air_26": "SC_CIWS",
+          "air_27": "SC_CIWS",
+          "air_28": "SC_CIWS",
+          "air_29": "SC_CIWS",
+          "air_30": "SC_CIWS",
+          "air_31": "SC_CIWS",
+          "air_32": "SC_CIWS",
+          "air_33": "SC_CIWS",
+          "air_34": "SC_CIWS",
+          "air_35": "SC_CIWS",
+          "air_36": "SC_CIWS",
+          "air_37": "SC_CIWS",
+          "air_38": "SC_CIWS",
+          "air_39": "SC_CIWS",
+          "air_40": "SC_CIWS",
+          "air_41": "SC_CIWS"
+        },
+        "ciws": 27,
+        "singleBarrel": 13
+      }
+    },
+    "catalog": "/Game/GuLiStrike/Ship/Build/DA_ShipBuild_V1.DA_ShipBuild_V1",
+    "hull": "/Game/GuLiStrike/Ship/Stylized/Meshes/SM_Xuntian_Hull.SM_Xuntian_Hull",
+    "projectile": {
+      "vfxId": 4,
+      "system": "/Game/GuLiStrike/FX/WingmanWeapons/NS_WingmanLaserPool_SmallBatches.NS_WingmanLaserPool_SmallBatches",
+      "catalogLengthCm": 600.0,
+      "catalogCoreWidthCm": 10.0,
+      "assetScale": "(X=1.000000,Y=1.000000,Z=1.000000)",
+      "singleBarrelTintSRGB": "B08AE8"
+    },
+    "manifests": {
+      "RuntimeManifest-200.json": {
+        "rules": 226,
+        "configHash": "7a0cc24967a117cbd1c83cf4d0e1720c218a8db93710ffa4caf3ab0eb99116e5",
+        "onLinearHit": {
+          "Xuntian.AirGuns": {
+            "damage": 10.0,
+            "maximumTargets": 1
+          },
+          "Xuntian.SingleBarrel": {
+            "damage": 100.0,
+            "maximumTargets": 1
+          }
+        }
+      },
+      "RuntimeManifest-600.json": {
+        "rules": 226,
+        "configHash": "7199b5bac239e561094a04256905e65fb63f79e57ced8e29c53f42ab3751c79f",
+        "onLinearHit": {
+          "Xuntian.AirGuns": {
+            "damage": 10.0,
+            "maximumTargets": 1
+          },
+          "Xuntian.SingleBarrel": {
+            "damage": 100.0,
+            "maximumTargets": 1
+          }
+        }
+      },
+      "RuntimeManifest-NoSurvivors.json": {
+        "rules": 229,
+        "configHash": "30d9ceee2c3718f843a2c43e83cd57b9d6fbb7eec223802d57721d37ec4a24f6",
+        "onLinearHit": {
+          "Xuntian.AirGuns": {
+            "damage": 10.0,
+            "maximumTargets": 1
+          },
+          "Xuntian.SingleBarrel": {
+            "damage": 100.0,
+            "maximumTargets": 1
+          }
+        }
+      }
+    }
+  },
+  "savedScene": {
+    "map": "/Game/Maps/LVL_CommanderMassPrototype",
+    "entry": "无双·巡天 → 巡天 HUD",
+    "stations": {
+      "Start": {
+        "actor": "XuntianHUD_Start",
+        "tags": [
+          "GuLi.XuntianHUD.Start"
+        ],
+        "xyzCm": [
+          -40000.0,
+          12000.0,
+          18899.977111467128
+        ]
+      },
+      "High": {
+        "actor": "XuntianHUD_High",
+        "tags": [
+          "GuLi.XuntianHUD.High"
+        ],
+        "xyzCm": [
+          -11000.0,
+          -1000.0,
+          24899.977111467128
+        ]
+      },
+      "Level": {
+        "actor": "XuntianHUD_Level",
+        "tags": [
+          "GuLi.XuntianHUD.Level",
+          "GuLi.XuntianHUD.Health.20000"
+        ],
+        "xyzCm": [
+          -12000.0,
+          16000.0,
+          18899.977111467128
+        ]
+      },
+      "Low": {
+        "actor": "XuntianHUD_Low",
+        "tags": [
+          "GuLi.XuntianHUD.Low"
+        ],
+        "xyzCm": [
+          -33800.0,
+          16600.0,
+          8399.977111467128
+        ]
+      },
+      "Inside": {
+        "actor": "XuntianHUD_Inside",
+        "tags": [
+          "GuLi.XuntianHUD.Inside"
+        ],
+        "xyzCm": [
+          -35000.0,
+          7800.0,
+          899.9771114671266
+        ]
+      },
+      "Outside": {
+        "actor": "XuntianHUD_Outside",
+        "tags": [
+          "GuLi.XuntianHUD.Outside"
+        ],
+        "xyzCm": [
+          -7000.0,
+          19200.0,
+          1502.857353309194
+        ]
+      }
+    },
+    "rangeTargets": {
+      "High": {
+        "ordinal": 11,
+        "health": 1000.0,
+        "xyzCm": [
+          -11000.0,
+          -1000.0,
+          24899.977111467128
+        ]
+      },
+      "Level": {
+        "ordinal": 12,
+        "health": 20000.0,
+        "xyzCm": [
+          -12000.0,
+          16000.0,
+          18899.977111467128
+        ]
+      },
+      "Low": {
+        "ordinal": 13,
+        "health": 1000.0,
+        "xyzCm": [
+          -33800.0,
+          16600.0,
+          8399.977111467128
+        ]
+      }
+    }
+  },
+  "playerVerification": "待玩家实射和视觉核验"
+}

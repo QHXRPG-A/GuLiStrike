@@ -1,0 +1,6147 @@
+{
+  "scenario": "LVL_CommanderMassPrototype / 无双·巡天 / 僚机对空",
+  "build": {
+    "target": "GuLiStrikeEditor Win64 Development",
+    "engine": "D:/UnrealEngine-5.7",
+    "build_id": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+    "first_build_seconds": 140.84,
+    "worker_cleanup_build_seconds": 41.32,
+    "pressure_fix_build_seconds": 35.31,
+    "final_seconds": 38.2,
+    "exit_code": 0
+  },
+  "map": {
+    "map": "/Game/Maps/LVL_CommanderMassPrototype",
+    "markers": {
+      "GuLi.WingmanRange.AirStart": {
+        "actor": "WingmanRange_AirStart",
+        "position_cm": [
+          -40000.0,
+          12000.0,
+          10894.600570479273
+        ]
+      },
+      "GuLi.WingmanRange.AirTarget": {
+        "actor": "WingmanRange_AirTarget",
+        "position_cm": [
+          -24000.0,
+          12000.0,
+          10894.600570479273
+        ]
+      },
+      "GuLi.XuntianHUD.Level": {
+        "actor": "XuntianHUD_Level",
+        "position_cm": [
+          -12000.0,
+          16000.0,
+          18899.977111467128
+        ]
+      }
+    },
+    "height_difference_cm": 0.0
+  },
+  "measurement": {
+    "A": "实装改动前",
+    "B": "查空缓存和增量描边。后台仍保留原有扫描并记录计数",
+    "C": "等待原因跟随重试请求释放。此版另做长测时对局中断",
+    "D": "同来源队首重试，已确认的弹丸单独接收。长测后段近防炮实际射速受待登记上限影响",
+    "E": "最终版。本机提交的线性弹丸按源保序并可同时等待最多八个表现创建回执",
+    "windows": "同一分辨率、同一套输入，各阶段采一个 5 秒前台 CPU 窗。按钮时刻相对玩家正式就绪。具体战斗和每炮随机时长会变化。",
+    "metrics": "游戏线程用完整 FEngineLoop::Tick，P95 为各采集内第 95 百分位。ms_per_frame 为对应函数在窗口内的总耗时除以完整游戏帧数。raw_frames 按同一时间窗导出的逐帧 Duration 复核。",
+    "input": "按住 60 秒，中途右转 40° 并转回。随后连续 7 轮按住 5 秒、间隔 0.5 秒。每一组最终松键后用弹丸 ID 与出膛时间观察 8 秒。",
+    "scene_test": "5 次创建与移除临时 Actor，按有描边名单更新的活动帧统计。",
+    "memory": "Windows 主渲染进程工作集与私有提交量，进程级每秒采样。内存字节含编辑器、同进程轨迹分析与场景。逻辑进程从启动取样后单列。"
+  },
+  "runs": {
+    "A": {
+      "pid": 40800,
+      "modules": {
+        "UnrealEditor-GuLiStrike.dll": {
+          "sha256": "66f35e9a9c152d4d9bbf7f70928346701f8be95b707ffadc3cc9a72e34de4cb8",
+          "modified": 1795874088.132012
+        },
+        "UnrealEditor-GuLiNetCore.dll": {
+          "sha256": "6eaeac03caddbfb8bc9ead41892038f08ae875c2f554b9f36c6d9e8522b3bdd5",
+          "modified": 1795765450.6901329
+        },
+        "UnrealEditor-GuLiStrikeEditor.dll": {
+          "sha256": "3af638253bc65e0237b93cc9ad4a6554839e065831c52c141ecd2f0c3dc2f20b",
+          "modified": 1795874278.1180875
+        }
+      },
+      "actual_hold_seconds": 59.9568,
+      "ship": "BP_CombatAvatarFly01_C",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "events": [
+        {
+          "event": "ready",
+          "world": 4.632787112146616,
+          "wall": 1795887827.343342
+        },
+        {
+          "event": "press",
+          "world": 24.683213207870722,
+          "wall": 1795887847.3219404
+        },
+        {
+          "event": "capture hold_start",
+          "world": 24.683213207870722,
+          "wall": 1795887847.3421974
+        },
+        {
+          "event": "right",
+          "world": 38.63941031694412,
+          "wall": 1795887861.2768674
+        },
+        {
+          "event": "capture hold_steady",
+          "world": 50.684732019901276,
+          "wall": 1795887873.3334281
+        },
+        {
+          "event": "left",
+          "world": 66.636869315058,
+          "wall": 1795887889.2736158
+        },
+        {
+          "event": "end hold",
+          "world": 84.6400288157165,
+          "wall": 1795887907.2767167
+        },
+        {
+          "event": "post_release_checked hold",
+          "world": 92.69819821417332,
+          "wall": 1795887915.3351977
+        },
+        {
+          "event": "press",
+          "world": 99.63474211469293,
+          "wall": 1795887922.2738507
+        },
+        {
+          "event": "capture cycles_start",
+          "world": 99.73414271324873,
+          "wall": 1795887922.3781986
+        },
+        {
+          "event": "release",
+          "world": 104.67668561637402,
+          "wall": 1795887927.3156846
+        },
+        {
+          "event": "press",
+          "world": 105.17664862051606,
+          "wall": 1795887927.8291593
+        },
+        {
+          "event": "release",
+          "world": 110.16293122246861,
+          "wall": 1795887932.8028927
+        },
+        {
+          "event": "press",
+          "world": 110.63975642248988,
+          "wall": 1795887933.2819219
+        },
+        {
+          "event": "right",
+          "world": 111.63826352357864,
+          "wall": 1795887934.2819006
+        },
+        {
+          "event": "release",
+          "world": 115.68380322307348,
+          "wall": 1795887938.3220036
+        },
+        {
+          "event": "press",
+          "world": 116.17679152265191,
+          "wall": 1795887938.8164763
+        },
+        {
+          "event": "release",
+          "world": 121.1505311243236,
+          "wall": 1795887943.7896492
+        },
+        {
+          "event": "press",
+          "world": 121.63657912611961,
+          "wall": 1795887944.2779305
+        },
+        {
+          "event": "capture cycles_late",
+          "world": 121.72377852723002,
+          "wall": 1795887944.3662658
+        },
+        {
+          "event": "release",
+          "world": 126.66252342611551,
+          "wall": 1795887949.3085964
+        },
+        {
+          "event": "press",
+          "world": 127.1794577203691,
+          "wall": 1795887949.8287084
+        },
+        {
+          "event": "left",
+          "world": 131.6814740151167,
+          "wall": 1795887954.3235679
+        },
+        {
+          "event": "release",
+          "world": 132.13683691620827,
+          "wall": 1795887954.7794466
+        },
+        {
+          "event": "press",
+          "world": 132.65313861519098,
+          "wall": 1795887955.295753
+        },
+        {
+          "event": "end cycles",
+          "world": 137.68438731506467,
+          "wall": 1795887960.3281875
+        },
+        {
+          "event": "post_release_checked cycles",
+          "world": 145.72718261554837,
+          "wall": 1795887968.3646414
+        }
+      ],
+      "after_release_8_seconds": {
+        "hold": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        },
+        "cycles": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        }
+      },
+      "sampled_new_visual_shots": {
+        "hold_steady": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "cycle_4": {
+          "Xuntian.AirGuns": 378,
+          "Xuntian.SingleBarrel": 39
+        }
+      },
+      "spawn_destroy_test_events": [
+        [
+          "capture",
+          0.0,
+          1795888015.5378313
+        ],
+        [
+          "add",
+          0.4539999999979045,
+          1795888015.9715445
+        ],
+        [
+          "remove",
+          0.8599999999860302,
+          1795888016.3808548
+        ],
+        [
+          "add",
+          1.312999999994645,
+          1795888016.8301704
+        ],
+        [
+          "remove",
+          1.7039999999979045,
+          1795888017.2271345
+        ],
+        [
+          "add",
+          2.1570000000065193,
+          1795888017.6779678
+        ],
+        [
+          "remove",
+          2.562999999994645,
+          1795888018.0802624
+        ],
+        [
+          "add",
+          3.0,
+          1795888018.5264206
+        ],
+        [
+          "remove",
+          3.4070000000065193,
+          1795888018.9321244
+        ],
+        [
+          "add",
+          3.85999999998603,
+          1795888019.3822308
+        ],
+        [
+          "remove",
+          4.25,
+          1795888019.768521
+        ]
+      ],
+      "windows": {
+        "hold_start": {
+          "directory": "20261129-014407-77CDC2AC",
+          "world_seconds": [
+            24.683213207870722,
+            29.725435007363558
+          ],
+          "gt_ms": {
+            "samples": 357,
+            "mean_ms": 13.978877591036271,
+            "p95_ms": 17.420299999997724,
+            "peak_ms": 25.69609999999045
+          },
+          "raw_frames": {
+            "ticks": 357,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 30
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            2708,
+            3452
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            1139,
+            1442
+          ],
+          "lifecycle": {
+            "calls": 185886,
+            "ms_per_frame": 0.2758235294117489,
+            "us_per_query": 0.5297278977437482
+          },
+          "scene_ui": {
+            "SceneUI.SourcesMs": {
+              "calls": 359,
+              "total": 0.8590780198574066,
+              "p50_active_frame": 0.002201646566390991,
+              "max_active_frame": 0.0393986701965332
+            }
+          },
+          "lookup": {},
+          "business": {
+            "observed_flights": 1093,
+            "finished_flights": 578,
+            "admit_CIWS": 555,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 199,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 205,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 140,
+            "committed_damage_receipts": 325
+          },
+          "memory": {
+            "working_set": {
+              "first": 6934028288,
+              "last": 6796455936,
+              "peak": 6959648768
+            }
+          },
+          "pool": {},
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-014407-77CDC2AC/report.json"
+        },
+        "hold_steady": {
+          "directory": "20261129-014433-9346824A",
+          "world_seconds": [
+            50.684732019901276,
+            55.725237518548965
+          ],
+          "gt_ms": {
+            "samples": 377,
+            "mean_ms": 13.252738196286105,
+            "p95_ms": 16.1547000000013,
+            "peak_ms": 43.27700000000334
+          },
+          "raw_frames": {
+            "ticks": 377,
+            "gt33": 1,
+            "gt50": 0,
+            "gt16": 10
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            6110,
+            6686
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            2696,
+            3002
+          ],
+          "lifecycle": {
+            "calls": 31991,
+            "ms_per_frame": 0.016341379312216943,
+            "us_per_query": 0.19257603703247125
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 2,
+              "total": 0.29490143060684204,
+              "p50_active_frame": 0.11970102787017822,
+              "max_active_frame": 0.17520040273666382
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 379,
+              "total": 1.1479295790195465,
+              "p50_active_frame": 0.0021010637283325195,
+              "max_active_frame": 0.1950003206729889
+            }
+          },
+          "lookup": {},
+          "business": {
+            "observed_flights": 551,
+            "finished_flights": 545,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 247,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 70,
+            "retire_Wingman": 244,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 162,
+            "committed_damage_receipts": 306
+          },
+          "memory": {
+            "working_set": {
+              "first": 7065149440,
+              "last": 7086080000,
+              "peak": 7086080000
+            }
+          },
+          "pool": {},
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-014433-9346824A/report.json"
+        },
+        "cycles_start": {
+          "directory": "20261129-014522-375C49F2",
+          "world_seconds": [
+            99.73414271324873,
+            104.7627120167017
+          ],
+          "gt_ms": {
+            "samples": 350,
+            "mean_ms": 14.269712285715007,
+            "p95_ms": 17.547199999995655,
+            "peak_ms": 22.166200000015124
+          },
+          "raw_frames": {
+            "ticks": 350,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 33
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            10581,
+            11246
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            5642,
+            5944
+          ],
+          "lifecycle": {
+            "calls": 181148,
+            "ms_per_frame": 0.4285862857164245,
+            "us_per_query": 0.8280809062244604
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 6,
+              "total": 0.9507983922958374,
+              "p50_active_frame": 0.14249980449676514,
+              "max_active_frame": 0.23809820413589478
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 352,
+              "total": 1.8105730414390564,
+              "p50_active_frame": 0.0021979212760925293,
+              "max_active_frame": 0.216800719499588
+            }
+          },
+          "lookup": {},
+          "business": {
+            "observed_flights": 947,
+            "finished_flights": 451,
+            "admit_CIWS": 505,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 141,
+            "retire_CIWS": 94,
+            "retire_SingleBarrel": 3,
+            "retire_Wingman": 141,
+            "damage_requests_CIWS": 95,
+            "damage_requests_SingleBarrel": 3,
+            "damage_requests_Wingman": 101,
+            "committed_damage_receipts": 308
+          },
+          "memory": {
+            "working_set": {
+              "first": 7372156928,
+              "last": 7400656896,
+              "peak": 7400656896
+            }
+          },
+          "pool": {},
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-014522-375C49F2/report.json"
+        },
+        "cycles_late": {
+          "directory": "20261129-014544-D748BBC8",
+          "world_seconds": [
+            121.72377852723002,
+            126.75284972786903
+          ],
+          "gt_ms": {
+            "samples": 275,
+            "mean_ms": 18.13209890909237,
+            "p95_ms": 21.847299999990355,
+            "peak_ms": 23.809200000016517
+          },
+          "raw_frames": {
+            "ticks": 275,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 206
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            13731,
+            14476
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            6961,
+            7263
+          ],
+          "lifecycle": {
+            "calls": 891923,
+            "ms_per_frame": 2.077692000039468,
+            "us_per_query": 0.6405993566830921
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 8,
+              "total": 1.6439035534858704,
+              "p50_active_frame": 0.16609951853752136,
+              "max_active_frame": 0.45209750533103943
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 277,
+              "total": 2.092108130455017,
+              "p50_active_frame": 0.0021010637283325195,
+              "max_active_frame": 0.25879964232444763
+            }
+          },
+          "lookup": {},
+          "business": {
+            "observed_flights": 1031,
+            "finished_flights": 1047,
+            "admit_CIWS": 511,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 180,
+            "retire_CIWS": 240,
+            "retire_SingleBarrel": 25,
+            "retire_Wingman": 196,
+            "damage_requests_CIWS": 3,
+            "damage_requests_SingleBarrel": 1,
+            "damage_requests_Wingman": 114,
+            "committed_damage_receipts": 248
+          },
+          "memory": {
+            "working_set": {
+              "first": 7572680704,
+              "last": 7589650432,
+              "peak": 7589650432
+            }
+          },
+          "pool": {},
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-014544-D748BBC8/report.json"
+        },
+        "outline": {
+          "directory": "20261129-014655-908588BB",
+          "world_seconds": [
+            192.8954383134842,
+            197.929740216583
+          ],
+          "gt_ms": {
+            "samples": 356,
+            "mean_ms": 14.031528089887342,
+            "p95_ms": 17.122800000009875,
+            "peak_ms": 23.98479999999381
+          },
+          "raw_frames": {
+            "ticks": 356,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 24
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            22345,
+            22975
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            11231,
+            11534
+          ],
+          "lifecycle": {
+            "calls": 39663,
+            "ms_per_frame": 0.021265168542815186,
+            "us_per_query": 0.19086806346575413
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 13,
+              "total": 2.623792737722397,
+              "p50_active_frame": 0.18379837274551392,
+              "max_active_frame": 0.2982988953590393
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 358,
+              "total": 3.803759813308716,
+              "p50_active_frame": 0.002201646566390991,
+              "max_active_frame": 0.3716014325618744
+            }
+          },
+          "lookup": {},
+          "business": {
+            "observed_flights": 606,
+            "finished_flights": 610,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 0,
+            "admit_Wingman": 268,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 271,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 151,
+            "committed_damage_receipts": 381
+          },
+          "memory": {
+            "working_set": {
+              "first": 7929200640,
+              "last": 7950495744,
+              "peak": 7950495744
+            }
+          },
+          "pool": {},
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-014655-908588BB/report.json"
+        }
+      }
+    },
+    "B": {
+      "pid": 23600,
+      "modules": {
+        "UnrealEditor-GuLiStrike.dll": {
+          "sha256": "7a6af2ac6778fcad977173e62fceb11dafa778c06bbd9bb0b11f4be98a22cbe9",
+          "modified": 1795888193.9674017
+        },
+        "UnrealEditor-GuLiNetCore.dll": {
+          "sha256": "d19735645e5e009d95449b09c5d2d25a93e6be459945e94dcb908e7cd40f6f95",
+          "modified": 1795888092.803146
+        },
+        "UnrealEditor-GuLiStrikeEditor.dll": {
+          "sha256": "408467b7ad943c81307a4a2bf3e73c07d9f2dbe02d586058e081f73d86b85424",
+          "modified": 1795888203.122043
+        }
+      },
+      "actual_hold_seconds": 59.9594,
+      "ship": "BP_CombatAvatarFly01_C",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "events": [
+        {
+          "event": "ready",
+          "world": 4.383530516177416,
+          "wall": 1795888257.680552
+        },
+        {
+          "event": "press",
+          "world": 24.42873851582408,
+          "wall": 1795888277.6572142
+        },
+        {
+          "event": "capture hold_start",
+          "world": 24.478618815541267,
+          "wall": 1795888277.7161653
+        },
+        {
+          "event": "right",
+          "world": 38.41744081303477,
+          "wall": 1795888291.659395
+        },
+        {
+          "event": "capture hold_steady",
+          "world": 50.40609731152654,
+          "wall": 1795888303.6585805
+        },
+        {
+          "event": "left",
+          "world": 66.39482341706753,
+          "wall": 1795888319.6376038
+        },
+        {
+          "event": "end hold",
+          "world": 84.38811761513352,
+          "wall": 1795888337.6318917
+        },
+        {
+          "event": "post_release_checked hold",
+          "world": 92.45568511635065,
+          "wall": 1795888345.6965399
+        },
+        {
+          "event": "press",
+          "world": 99.40032251551747,
+          "wall": 1795888352.6421738
+        },
+        {
+          "event": "capture cycles_start",
+          "world": 99.50439421832561,
+          "wall": 1795888352.7546532
+        },
+        {
+          "event": "release",
+          "world": 104.40624261647463,
+          "wall": 1795888357.6515276
+        },
+        {
+          "event": "press",
+          "world": 104.90686050057411,
+          "wall": 1795888358.1501272
+        },
+        {
+          "event": "release",
+          "world": 109.90765039995313,
+          "wall": 1795888363.1553693
+        },
+        {
+          "event": "press",
+          "world": 110.42233080044389,
+          "wall": 1795888363.66548
+        },
+        {
+          "event": "right",
+          "world": 111.41916320100427,
+          "wall": 1795888364.6668882
+        },
+        {
+          "event": "release",
+          "world": 115.41069400310516,
+          "wall": 1795888368.65386
+        },
+        {
+          "event": "press",
+          "world": 115.88356140255928,
+          "wall": 1795888369.1263938
+        },
+        {
+          "event": "release",
+          "world": 120.8864667005837,
+          "wall": 1795888374.1293807
+        },
+        {
+          "event": "press",
+          "world": 121.39800380170345,
+          "wall": 1795888374.6425123
+        },
+        {
+          "event": "capture cycles_late",
+          "world": 121.49482860043645,
+          "wall": 1795888374.758475
+        },
+        {
+          "event": "release",
+          "world": 126.41587129980326,
+          "wall": 1795888379.6600296
+        },
+        {
+          "event": "press",
+          "world": 126.93538081273437,
+          "wall": 1795888380.1805544
+        },
+        {
+          "event": "left",
+          "world": 131.39395070821047,
+          "wall": 1795888384.6389105
+        },
+        {
+          "event": "release",
+          "world": 131.92335730791092,
+          "wall": 1795888385.168826
+        },
+        {
+          "event": "press",
+          "world": 132.3951353095472,
+          "wall": 1795888385.6384156
+        },
+        {
+          "event": "end cycles",
+          "world": 137.44211960956454,
+          "wall": 1795888390.6872556
+        },
+        {
+          "event": "post_release_checked cycles",
+          "world": 145.53568220883608,
+          "wall": 1795888398.7808192
+        }
+      ],
+      "after_release_8_seconds": {
+        "hold": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        },
+        "cycles": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        }
+      },
+      "sampled_new_visual_shots": {
+        "hold_steady": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "cycle_4": {
+          "Xuntian.AirGuns": 378,
+          "Xuntian.SingleBarrel": 39
+        }
+      },
+      "spawn_destroy_test_events": [
+        [
+          "capture",
+          0.0159999999741558,
+          1795888425.5112205
+        ],
+        [
+          "add",
+          0.4529999999795109,
+          1795888425.9600337
+        ],
+        [
+          "remove",
+          0.8599999999860302,
+          1795888426.3513498
+        ],
+        [
+          "add",
+          1.312999999994645,
+          1795888426.808648
+        ],
+        [
+          "remove",
+          1.702999999979511,
+          1795888427.1949883
+        ],
+        [
+          "add",
+          2.1559999999881256,
+          1795888427.6433136
+        ],
+        [
+          "remove",
+          2.562999999994645,
+          1795888428.0517468
+        ],
+        [
+          "add",
+          3.0,
+          1795888428.490106
+        ],
+        [
+          "remove",
+          3.4059999999881256,
+          1795888428.894858
+        ],
+        [
+          "add",
+          3.85999999998603,
+          1795888429.3480814
+        ],
+        [
+          "remove",
+          4.25,
+          1795888429.7356615
+        ]
+      ],
+      "windows": {
+        "hold_start": {
+          "directory": "20261129-015117-D0D014AC",
+          "world_seconds": [
+            24.478618815541267,
+            29.501357916742563
+          ],
+          "gt_ms": {
+            "samples": 369,
+            "mean_ms": 13.51182710027045,
+            "p95_ms": 16.422800000000848,
+            "peak_ms": 23.12899999999729
+          },
+          "raw_frames": {
+            "ticks": 369,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 15
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            2612,
+            3456
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            1139,
+            1441
+          ],
+          "lifecycle": {
+            "calls": 186360,
+            "ms_per_frame": 0.04913604336474456,
+            "us_per_query": 0.0972912642283255
+          },
+          "scene_ui": {
+            "SceneUI.SourcesMs": {
+              "calls": 371,
+              "total": 0.7172673940658569,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.003200024366378784
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 138022,
+              "TreeSearches": 573,
+              "CachedMisses": 137207
+            },
+            "Wingman": {
+              "Queries": 722,
+              "TreeSearches": 240,
+              "CachedMisses": 246
+            },
+            "SingleBarrel": {
+              "Queries": 14579,
+              "TreeSearches": 68,
+              "CachedMisses": 14485
+            }
+          },
+          "business": {
+            "observed_flights": 1140,
+            "finished_flights": 684,
+            "admit_CIWS": 527,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 238,
+            "retire_CIWS": 28,
+            "retire_SingleBarrel": 4,
+            "retire_Wingman": 237,
+            "damage_requests_CIWS": 8,
+            "damage_requests_SingleBarrel": 3,
+            "damage_requests_Wingman": 155,
+            "committed_damage_receipts": 394
+          },
+          "memory": {
+            "working_set": {
+              "first": 6804987904,
+              "last": 6831652864,
+              "peak": 6831652864
+            },
+            "commit": {
+              "first": 11667603456,
+              "last": 11700047872,
+              "peak": 11700047872
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 60,
+              "peak_active": 214,
+              "expansions": 0,
+              "launched": 1035,
+              "recycled": 975
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 531,
+              "peak_active": 533,
+              "expansions": 0,
+              "launched": 1865,
+              "recycled": 1334
+            },
+            "peak_sampled_active": 531
+          },
+          "core_wait_reasons_visited": 8388571,
+          "core_wait_reasons_pruned": 0,
+          "wait_scope_ms": 521.0643999999007,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015117-D0D014AC/report.json"
+        },
+        "hold_steady": {
+          "directory": "20261129-015143-AFC2839C",
+          "world_seconds": [
+            50.40609731152654,
+            55.43914121389389
+          ],
+          "gt_ms": {
+            "samples": 375,
+            "mean_ms": 13.325691999999961,
+            "p95_ms": 16.43389999999556,
+            "peak_ms": 48.776000000003705
+          },
+          "raw_frames": {
+            "ticks": 375,
+            "gt33": 1,
+            "gt50": 0,
+            "gt16": 12
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            6114,
+            6662
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            2695,
+            2997
+          ],
+          "lifecycle": {
+            "calls": 26471,
+            "ms_per_frame": 0.012979466669586751,
+            "us_per_query": 0.18387291757376117
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 11,
+              "total": 0.08249655365943909,
+              "p50_active_frame": 0.006601214408874512,
+              "max_active_frame": 0.011797994375228882
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 11,
+              "total": 13,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 11,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 377,
+              "total": 0.8113831281661987,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.010099261999130249
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 757,
+              "TreeSearches": 254,
+              "CachedMisses": 257
+            },
+            "SingleBarrel": {
+              "Queries": 218,
+              "TreeSearches": 65,
+              "CachedMisses": 88
+            }
+          },
+          "business": {
+            "observed_flights": 524,
+            "finished_flights": 507,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 249,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 67,
+            "retire_Wingman": 236,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 150,
+            "committed_damage_receipts": 286
+          },
+          "memory": {
+            "working_set": {
+              "first": 7111901184,
+              "last": 7025700864,
+              "peak": 7118000128
+            },
+            "commit": {
+              "first": 12074962944,
+              "last": 11978899456,
+              "peak": 12074962944
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 119,
+              "peak_active": 556,
+              "expansions": 0,
+              "launched": 2966,
+              "recycled": 2847
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 129,
+              "peak_active": 556,
+              "expansions": 0,
+              "launched": 3280,
+              "recycled": 3151
+            },
+            "peak_sampled_active": 129
+          },
+          "core_wait_reasons_visited": 133,
+          "core_wait_reasons_pruned": 0,
+          "wait_scope_ms": 0.016900000005648508,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015143-AFC2839C/report.json"
+        },
+        "cycles_start": {
+          "directory": "20261129-015232-BA3C172B",
+          "world_seconds": [
+            99.50439421832561,
+            104.52906301617622
+          ],
+          "gt_ms": {
+            "samples": 379,
+            "mean_ms": 13.161067810026505,
+            "p95_ms": 15.92420000000061,
+            "peak_ms": 41.58799999999019
+          },
+          "raw_frames": {
+            "ticks": 379,
+            "gt33": 1,
+            "gt50": 0,
+            "gt16": 10
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            10650,
+            11312
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            5641,
+            5942
+          ],
+          "lifecycle": {
+            "calls": 185889,
+            "ms_per_frame": 0.05192453826667723,
+            "us_per_query": 0.10586640416092757
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 14,
+              "total": 0.10169669985771179,
+              "p50_active_frame": 0.006798654794692993,
+              "max_active_frame": 0.011198222637176514
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 14,
+              "total": 16,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 14,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 381,
+              "total": 0.8313991129398346,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.01090019941329956
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 139482,
+              "TreeSearches": 553,
+              "CachedMisses": 138692
+            },
+            "Wingman": {
+              "Queries": 525,
+              "TreeSearches": 175,
+              "CachedMisses": 177
+            },
+            "SingleBarrel": {
+              "Queries": 15476,
+              "TreeSearches": 66,
+              "CachedMisses": 15384
+            }
+          },
+          "business": {
+            "observed_flights": 934,
+            "finished_flights": 506,
+            "admit_CIWS": 498,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 174,
+            "retire_CIWS": 15,
+            "retire_SingleBarrel": 2,
+            "retire_Wingman": 188,
+            "damage_requests_CIWS": 12,
+            "damage_requests_SingleBarrel": 2,
+            "damage_requests_Wingman": 128,
+            "committed_damage_receipts": 256
+          },
+          "memory": {
+            "working_set": {
+              "first": 7219621888,
+              "last": 7225860096,
+              "peak": 7233830912
+            },
+            "commit": {
+              "first": 12142133248,
+              "last": 12180619264,
+              "peak": 12189024256
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 59,
+              "peak_active": 556,
+              "expansions": 0,
+              "launched": 5238,
+              "recycled": 5179
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 501,
+              "peak_active": 556,
+              "expansions": 0,
+              "launched": 5975,
+              "recycled": 5474
+            },
+            "peak_sampled_active": 501
+          },
+          "core_wait_reasons_visited": 7220506,
+          "core_wait_reasons_pruned": 0,
+          "wait_scope_ms": 448.17849999762416,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015232-BA3C172B/report.json"
+        },
+        "cycles_late": {
+          "directory": "20261129-015254-C78161F8",
+          "world_seconds": [
+            121.49482860043645,
+            126.54391330108047
+          ],
+          "gt_ms": {
+            "samples": 328,
+            "mean_ms": 15.231628658536449,
+            "p95_ms": 18.477200000006633,
+            "peak_ms": 20.4166999999984
+          },
+          "raw_frames": {
+            "ticks": 328,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 63
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            13842,
+            14614
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            6960,
+            7263
+          ],
+          "lifecycle": {
+            "calls": 834888,
+            "ms_per_frame": 0.1359237804857775,
+            "us_per_query": 0.053399977002106885
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 12,
+              "total": 0.0917091965675354,
+              "p50_active_frame": 0.007100403308868408,
+              "max_active_frame": 0.011898577213287354
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 12,
+              "total": 16,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 12,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 330,
+              "total": 0.7055960595607758,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.011101365089416504
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 724266,
+              "TreeSearches": 721,
+              "CachedMisses": 723251
+            },
+            "SingleBarrel": {
+              "Queries": 87163,
+              "TreeSearches": 96,
+              "CachedMisses": 87041
+            },
+            "Wingman": {
+              "Queries": 617,
+              "TreeSearches": 208,
+              "CachedMisses": 209
+            }
+          },
+          "business": {
+            "observed_flights": 1029,
+            "finished_flights": 1011,
+            "admit_CIWS": 538,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 204,
+            "retire_CIWS": 298,
+            "retire_SingleBarrel": 26,
+            "retire_Wingman": 210,
+            "damage_requests_CIWS": 21,
+            "damage_requests_SingleBarrel": 2,
+            "damage_requests_Wingman": 146,
+            "committed_damage_receipts": 301
+          },
+          "memory": {
+            "working_set": {
+              "first": 7355314176,
+              "last": 7375003648,
+              "peak": 7375003648
+            },
+            "commit": {
+              "first": 12364861440,
+              "last": 12364333056,
+              "peak": 12364861440
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 676,
+              "peak_active": 733,
+              "expansions": 0,
+              "launched": 8407,
+              "recycled": 7731
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 677,
+              "peak_active": 789,
+              "expansions": 0,
+              "launched": 9214,
+              "recycled": 8537
+            },
+            "peak_sampled_active": 783
+          },
+          "core_wait_reasons_visited": 34508209,
+          "core_wait_reasons_pruned": 0,
+          "wait_scope_ms": 3008.272099998834,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015254-C78161F8/report.json"
+        },
+        "outline": {
+          "directory": "20261129-015345-B16F07E8",
+          "world_seconds": [
+            172.26136231049895,
+            177.29176450893283
+          ],
+          "gt_ms": {
+            "samples": 382,
+            "mean_ms": 13.084765706806333,
+            "p95_ms": 15.628899999995838,
+            "peak_ms": 47.27850000000444
+          },
+          "raw_frames": {
+            "ticks": 382,
+            "gt33": 1,
+            "gt50": 0,
+            "gt16": 9
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            20716,
+            21088
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            10006,
+            10308
+          ],
+          "lifecycle": {
+            "calls": 15202,
+            "ms_per_frame": 0.007810994766357894,
+            "us_per_query": 0.1962768057327138
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 17,
+              "total": 0.10389834642410278,
+              "p50_active_frame": 0.00589713454246521,
+              "max_active_frame": 0.011898577213287354
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 17,
+              "total": 18,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 17,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 384,
+              "total": 0.9737908840179443,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.09769946336746216
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 654,
+              "TreeSearches": 219,
+              "CachedMisses": 222
+            }
+          },
+          "business": {
+            "observed_flights": 349,
+            "finished_flights": 315,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 0,
+            "admit_Wingman": 216,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 191,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 124,
+            "committed_damage_receipts": 214
+          },
+          "memory": {
+            "working_set": {
+              "first": 7548334080,
+              "last": 7561904128,
+              "peak": 7561904128
+            },
+            "commit": {
+              "first": 12600258560,
+              "last": 12606025728,
+              "peak": 12606025728
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 15,
+              "peak_active": 851,
+              "expansions": 0,
+              "launched": 11918,
+              "recycled": 11903
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 39,
+              "peak_active": 851,
+              "expansions": 0,
+              "launched": 12134,
+              "recycled": 12095
+            },
+            "peak_sampled_active": 44
+          },
+          "core_wait_reasons_visited": 0,
+          "core_wait_reasons_pruned": 0,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015345-B16F07E8/report.json"
+        }
+      }
+    },
+    "C": {
+      "pid": 15364,
+      "modules": {
+        "UnrealEditor-GuLiStrike.dll": {
+          "sha256": "49265e308e4972a66f8d1609cbb224f212cd3f7fcc473dc2ad439eda111b4de6",
+          "modified": 1795888576.3195279
+        },
+        "UnrealEditor-GuLiNetCore.dll": {
+          "sha256": "6db8e5548ef32c22888414c4b6eaa5a80a322da64bed69117bcbd359ce9345ba",
+          "modified": 1795888556.5987356
+        },
+        "UnrealEditor-GuLiStrikeEditor.dll": {
+          "sha256": "408467b7ad943c81307a4a2bf3e73c07d9f2dbe02d586058e081f73d86b85424",
+          "modified": 1795888203.122043
+        }
+      },
+      "actual_hold_seconds": 59.9887,
+      "ship": "BP_CombatAvatarFly01_C",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "events": [
+        {
+          "event": "ready",
+          "world": 12.214471600949764,
+          "wall": 1795888656.4226213
+        },
+        {
+          "event": "press",
+          "world": 32.231792099773884,
+          "wall": 1795888676.3786364
+        },
+        {
+          "event": "capture hold_start",
+          "world": 32.287193696945906,
+          "wall": 1795888676.4399536
+        },
+        {
+          "event": "right",
+          "world": 46.21896840259433,
+          "wall": 1795888690.408917
+        },
+        {
+          "event": "capture hold_steady",
+          "world": 58.22340460494161,
+          "wall": 1795888702.4216843
+        },
+        {
+          "event": "left",
+          "world": 74.22051130235195,
+          "wall": 1795888718.4098065
+        },
+        {
+          "event": "end hold",
+          "world": 92.22049760445952,
+          "wall": 1795888736.4130015
+        },
+        {
+          "event": "post_release_checked hold",
+          "world": 100.28288300335407,
+          "wall": 1795888744.4723828
+        },
+        {
+          "event": "press",
+          "world": 107.23495430499315,
+          "wall": 1795888751.4249725
+        },
+        {
+          "event": "capture cycles_start",
+          "world": 107.3368368037045,
+          "wall": 1795888751.5446794
+        },
+        {
+          "event": "release",
+          "world": 112.22787980362773,
+          "wall": 1795888756.4239807
+        },
+        {
+          "event": "press",
+          "world": 112.75870329886675,
+          "wall": 1795888756.951361
+        },
+        {
+          "event": "release",
+          "world": 117.75063240900636,
+          "wall": 1795888761.9418437
+        },
+        {
+          "event": "press",
+          "world": 118.22132730856538,
+          "wall": 1795888762.4116578
+        },
+        {
+          "event": "right",
+          "world": 119.22318550571799,
+          "wall": 1795888763.4163735
+        },
+        {
+          "event": "release",
+          "world": 123.2270487062633,
+          "wall": 1795888767.418313
+        },
+        {
+          "event": "press",
+          "world": 123.7403286062181,
+          "wall": 1795888767.9304063
+        },
+        {
+          "event": "release",
+          "world": 128.7444533072412,
+          "wall": 1795888772.9359517
+        },
+        {
+          "event": "press",
+          "world": 129.25023390725255,
+          "wall": 1795888773.4394662
+        },
+        {
+          "event": "capture cycles_late",
+          "world": 129.35004970803857,
+          "wall": 1795888773.5582185
+        },
+        {
+          "event": "release",
+          "world": 134.25443080812693,
+          "wall": 1795888778.447693
+        },
+        {
+          "event": "press",
+          "world": 134.8001892119646,
+          "wall": 1795888779.3321395
+        },
+        {
+          "event": "left",
+          "world": 139.25208731368184,
+          "wall": 1795888783.7842119
+        },
+        {
+          "event": "release",
+          "world": 139.7287902124226,
+          "wall": 1795888784.2620826
+        },
+        {
+          "event": "press",
+          "world": 140.24466171115637,
+          "wall": 1795888784.7744477
+        },
+        {
+          "event": "end cycles",
+          "world": 145.23743001371622,
+          "wall": 1795888789.775258
+        },
+        {
+          "event": "post_release_checked cycles",
+          "world": 153.32180501148105,
+          "wall": 1795888797.849739
+        }
+      ],
+      "after_release_8_seconds": {
+        "hold": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        },
+        "cycles": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        }
+      },
+      "sampled_new_visual_shots": {
+        "hold_steady": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "cycle_4": {
+          "Xuntian.AirGuns": 378,
+          "Xuntian.SingleBarrel": 39
+        }
+      },
+      "spawn_destroy_test_events": [
+        [
+          "capture",
+          0.0159999999741558,
+          1795888797.8956525
+        ],
+        [
+          "add",
+          0.4529999999795109,
+          1795888798.327111
+        ],
+        [
+          "remove",
+          0.8599999999860302,
+          1795888798.7197564
+        ],
+        [
+          "add",
+          1.312999999994645,
+          1795888799.1793354
+        ],
+        [
+          "remove",
+          1.702999999979511,
+          1795888799.5740583
+        ],
+        [
+          "add",
+          2.1559999999881256,
+          1795888800.0181067
+        ],
+        [
+          "remove",
+          2.577999999979511,
+          1795888800.4382827
+        ],
+        [
+          "add",
+          3.0,
+          1795888800.8662267
+        ],
+        [
+          "remove",
+          3.4219999999913853,
+          1795888801.2833517
+        ],
+        [
+          "add",
+          3.85999999998603,
+          1795888801.7271352
+        ],
+        [
+          "remove",
+          4.25,
+          1795888802.119003
+        ]
+      ],
+      "windows": {
+        "hold_start": {
+          "directory": "20261129-015756-2EB6C31C",
+          "world_seconds": [
+            32.287193696945906,
+            37.324800699949265
+          ],
+          "gt_ms": {
+            "samples": 358,
+            "mean_ms": 13.944968435754163,
+            "p95_ms": 16.48080000001073,
+            "peak_ms": 19.432500000007735
+          },
+          "raw_frames": {
+            "ticks": 358,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 13
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            2717,
+            3480
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            1148,
+            1450
+          ],
+          "lifecycle": {
+            "calls": 186706,
+            "ms_per_frame": 0.04978659217726206,
+            "us_per_query": 0.09546345591175333
+          },
+          "scene_ui": {
+            "SceneUI.SourcesMs": {
+              "calls": 361,
+              "total": 0.7475391030311584,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.07480010390281677
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 146603,
+              "TreeSearches": 588,
+              "CachedMisses": 145793
+            },
+            "Wingman": {
+              "Queries": 719,
+              "TreeSearches": 242,
+              "CachedMisses": 244
+            },
+            "SingleBarrel": {
+              "Queries": 15667,
+              "TreeSearches": 71,
+              "CachedMisses": 15573
+            }
+          },
+          "business": {
+            "observed_flights": 1087,
+            "finished_flights": 708,
+            "admit_CIWS": 531,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 239,
+            "retire_CIWS": 91,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 260,
+            "damage_requests_CIWS": 11,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 183,
+            "committed_damage_receipts": 397
+          },
+          "memory": {
+            "working_set": {
+              "first": 6685954048,
+              "last": 6715318272,
+              "peak": 6715318272
+            },
+            "commit": {
+              "first": 11710619648,
+              "last": 11727589376,
+              "peak": 11727839232
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 61,
+              "peak_active": 193,
+              "expansions": 0,
+              "launched": 1097,
+              "recycled": 1036
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 468,
+              "peak_active": 478,
+              "expansions": 0,
+              "launched": 1929,
+              "recycled": 1461
+            },
+            "peak_sampled_active": 468
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015756-2EB6C31C/report.json"
+        },
+        "hold_steady": {
+          "directory": "20261129-015822-D884984F",
+          "world_seconds": [
+            58.22340460494161,
+            63.23993510380387
+          ],
+          "gt_ms": {
+            "samples": 411,
+            "mean_ms": 12.143877128953472,
+            "p95_ms": 14.475700000005531,
+            "peak_ms": 19.639900000001376
+          },
+          "raw_frames": {
+            "ticks": 411,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 2
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            6031,
+            6466
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            2704,
+            3005
+          ],
+          "lifecycle": {
+            "calls": 22871,
+            "ms_per_frame": 0.010935766419522165,
+            "us_per_query": 0.19651960991752043
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 7,
+              "total": 0.06400048732757568,
+              "p50_active_frame": 0.008400529623031616,
+              "max_active_frame": 0.013601034879684448
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 7,
+              "total": 9,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 7,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 412,
+              "total": 0.8352547883987427,
+              "p50_active_frame": 0.0018030405044555664,
+              "max_active_frame": 0.021599233150482178
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 439,
+              "TreeSearches": 150,
+              "CachedMisses": 147
+            },
+            "SingleBarrel": {
+              "Queries": 210,
+              "TreeSearches": 67,
+              "CachedMisses": 80
+            }
+          },
+          "business": {
+            "observed_flights": 410,
+            "finished_flights": 386,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 145,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 65,
+            "retire_Wingman": 149,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 105,
+            "committed_damage_receipts": 227
+          },
+          "memory": {
+            "working_set": {
+              "first": 6955782144,
+              "last": 6967156736,
+              "peak": 6967156736
+            },
+            "commit": {
+              "first": 12088336384,
+              "last": 12088336384,
+              "peak": 12088336384
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 109,
+              "peak_active": 506,
+              "expansions": 0,
+              "launched": 3043,
+              "recycled": 2934
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 107,
+              "peak_active": 506,
+              "expansions": 0,
+              "launched": 3255,
+              "recycled": 3148
+            },
+            "peak_sampled_active": 109
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015822-D884984F/report.json"
+        },
+        "cycles_start": {
+          "directory": "20261129-015911-17E8B86B",
+          "world_seconds": [
+            107.3368368037045,
+            112.37318400293589
+          ],
+          "gt_ms": {
+            "samples": 357,
+            "mean_ms": 13.987321288515751,
+            "p95_ms": 17.097199999994928,
+            "peak_ms": 20.567499999998518
+          },
+          "raw_frames": {
+            "ticks": 357,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 30
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            10875,
+            11537
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            5651,
+            5953
+          ],
+          "lifecycle": {
+            "calls": 192255,
+            "ms_per_frame": 0.05428487395284892,
+            "us_per_query": 0.10080205977044586
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 6,
+              "total": 0.04350021481513977,
+              "p50_active_frame": 0.006299465894699097,
+              "max_active_frame": 0.012598931789398193
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 6,
+              "total": 7,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 6,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 359,
+              "total": 0.6936639547348022,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.011801719665527344
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 149102,
+              "TreeSearches": 592,
+              "CachedMisses": 148291
+            },
+            "Wingman": {
+              "Queries": 557,
+              "TreeSearches": 187,
+              "CachedMisses": 187
+            },
+            "SingleBarrel": {
+              "Queries": 15641,
+              "TreeSearches": 69,
+              "CachedMisses": 15551
+            }
+          },
+          "business": {
+            "observed_flights": 1015,
+            "finished_flights": 436,
+            "admit_CIWS": 554,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 185,
+            "retire_CIWS": 3,
+            "retire_SingleBarrel": 2,
+            "retire_Wingman": 198,
+            "damage_requests_CIWS": 3,
+            "damage_requests_SingleBarrel": 2,
+            "damage_requests_Wingman": 117,
+            "committed_damage_receipts": 258
+          },
+          "memory": {
+            "working_set": {
+              "first": 7123259392,
+              "last": 7118540800,
+              "peak": 7128621056
+            },
+            "commit": {
+              "first": 12212097024,
+              "last": 12397039616,
+              "peak": 12397039616
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 80,
+              "peak_active": 506,
+              "expansions": 0,
+              "launched": 5410,
+              "recycled": 5330
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 680,
+              "peak_active": 680,
+              "expansions": 0,
+              "launched": 6214,
+              "recycled": 5534
+            },
+            "peak_sampled_active": 680
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015911-17E8B86B/report.json"
+        },
+        "cycles_late": {
+          "directory": "20261129-015933-AC007F46",
+          "world_seconds": [
+            129.35004970803857,
+            134.40018920600414
+          ],
+          "gt_ms": {
+            "samples": 327,
+            "mean_ms": 15.265129051988048,
+            "p95_ms": 18.34210000001235,
+            "peak_ms": 21.699000000012347
+          },
+          "raw_frames": {
+            "ticks": 327,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 62
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            13834,
+            14486
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            6971,
+            7274
+          ],
+          "lifecycle": {
+            "calls": 1040963,
+            "ms_per_frame": 0.1527981651406141,
+            "us_per_query": 0.047998824166642626
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 9,
+              "total": 0.07429718971252441,
+              "p50_active_frame": 0.008098781108856201,
+              "max_active_frame": 0.012401491403579712
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 9,
+              "total": 11,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 9,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 329,
+              "total": 0.6569065153598785,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.011198222637176514
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 912140,
+              "TreeSearches": 753,
+              "CachedMisses": 911142
+            },
+            "SingleBarrel": {
+              "Queries": 104360,
+              "TreeSearches": 91,
+              "CachedMisses": 104233
+            },
+            "Wingman": {
+              "Queries": 351,
+              "TreeSearches": 116,
+              "CachedMisses": 125
+            }
+          },
+          "business": {
+            "observed_flights": 946,
+            "finished_flights": 992,
+            "admit_CIWS": 527,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 113,
+            "retire_CIWS": 245,
+            "retire_SingleBarrel": 36,
+            "retire_Wingman": 137,
+            "damage_requests_CIWS": 3,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 97,
+            "committed_damage_receipts": 245
+          },
+          "memory": {
+            "working_set": {
+              "first": 7260557312,
+              "last": 7283261440,
+              "peak": 7283261440
+            },
+            "commit": {
+              "first": 12410081280,
+              "last": 12415467520,
+              "peak": 12415467520
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 722,
+              "peak_active": 841,
+              "expansions": 0,
+              "launched": 8850,
+              "recycled": 8128
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 655,
+              "peak_active": 841,
+              "expansions": 0,
+              "launched": 9555,
+              "recycled": 8900
+            },
+            "peak_sampled_active": 804
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015933-AC007F46/report.json"
+        },
+        "outline": {
+          "directory": "20261129-015957-6541C578",
+          "world_seconds": [
+            153.35261051356792,
+            158.38170041143894
+          ],
+          "gt_ms": {
+            "samples": 339,
+            "mean_ms": 14.704836578171983,
+            "p95_ms": 17.58040000001415,
+            "peak_ms": 21.334100000018452
+          },
+          "raw_frames": {
+            "ticks": 339,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 39
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            16866,
+            17566
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            8411,
+            8713
+          ],
+          "lifecycle": {
+            "calls": 1229969,
+            "ms_per_frame": 0.16988171091364723,
+            "us_per_query": 0.046822236982986085
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 16,
+              "total": 0.09680166840553284,
+              "p50_active_frame": 0.006098300218582153,
+              "max_active_frame": 0.00869855284690857
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 16,
+              "total": 18,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 16,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 341,
+              "total": 0.7065162062644958,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.010401010513305664
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 1086831,
+              "TreeSearches": 290,
+              "CachedMisses": 1086288
+            },
+            "SingleBarrel": {
+              "Queries": 130199,
+              "TreeSearches": 42,
+              "CachedMisses": 130118
+            },
+            "Wingman": {
+              "Queries": 498,
+              "TreeSearches": 158,
+              "CachedMisses": 181
+            }
+          },
+          "business": {
+            "observed_flights": 383,
+            "finished_flights": 367,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 0,
+            "admit_Wingman": 158,
+            "retire_CIWS": 255,
+            "retire_SingleBarrel": 39,
+            "retire_Wingman": 145,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 120,
+            "committed_damage_receipts": 300
+          },
+          "memory": {
+            "working_set": {
+              "first": 7445942272,
+              "last": 7423053824,
+              "peak": 7447953408
+            },
+            "commit": {
+              "first": 12595924992,
+              "last": 12553965568,
+              "peak": 12595924992
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 9,
+              "peak_active": 841,
+              "expansions": 0,
+              "launched": 11318,
+              "recycled": 11309
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 24,
+              "peak_active": 841,
+              "expansions": 0,
+              "launched": 11477,
+              "recycled": 11453
+            },
+            "peak_sampled_active": 26
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-015957-6541C578/report.json"
+        }
+      }
+    },
+    "D": {
+      "pid": 53192,
+      "modules": {
+        "UnrealEditor-GuLiStrike.dll": {
+          "sha256": "346e2fa1007535e72c2a917b4f6c4a42062944a3d8931b1c1d33420837fa49e2",
+          "modified": 1795889374.5564697
+        },
+        "UnrealEditor-GuLiNetCore.dll": {
+          "sha256": "ce106504a33e649019830b9e27864a12b25ad5daf7e5c30b0287495b45508413",
+          "modified": 1795889362.9968338
+        },
+        "UnrealEditor-GuLiStrikeEditor.dll": {
+          "sha256": "fd43c3d49417327178dc3e5e74c72f20ab8b22a20c6c666eb3029071cd3af756",
+          "modified": 1795889377.3651185
+        }
+      },
+      "actual_hold_seconds": 60.003,
+      "ship": "BP_CombatAvatarFly01_C",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "events": [
+        {
+          "event": "ready",
+          "world": 3.412919208407402,
+          "wall": 1795889479.5629702
+        },
+        {
+          "event": "press",
+          "world": 23.45078670978546,
+          "wall": 1795889499.5276637
+        },
+        {
+          "event": "capture hold_start",
+          "world": 23.490780606865883,
+          "wall": 1795889499.5731418
+        },
+        {
+          "event": "right",
+          "world": 37.46020370721817,
+          "wall": 1795889513.5342462
+        },
+        {
+          "event": "capture hold_steady",
+          "world": 49.42297340929508,
+          "wall": 1795889525.5062304
+        },
+        {
+          "event": "left",
+          "world": 65.42898352071643,
+          "wall": 1795889541.5062509
+        },
+        {
+          "event": "end hold",
+          "world": 83.45381271839142,
+          "wall": 1795889559.5298305
+        },
+        {
+          "event": "post_release_checked hold",
+          "world": 91.50739461928606,
+          "wall": 1795889567.5852945
+        },
+        {
+          "event": "press",
+          "world": 98.41695941984653,
+          "wall": 1795889574.4908922
+        },
+        {
+          "event": "capture cycles_start",
+          "world": 98.50679662078619,
+          "wall": 1795889574.5872557
+        },
+        {
+          "event": "release",
+          "world": 103.42831692099571,
+          "wall": 1795889579.5044131
+        },
+        {
+          "event": "press",
+          "world": 103.9544569067657,
+          "wall": 1795889580.0318754
+        },
+        {
+          "event": "release",
+          "world": 108.9345872066915,
+          "wall": 1795889585.0097253
+        },
+        {
+          "event": "press",
+          "world": 109.44629030674696,
+          "wall": 1795889585.52532
+        },
+        {
+          "event": "right",
+          "world": 110.44607600942254,
+          "wall": 1795889586.5228682
+        },
+        {
+          "event": "release",
+          "world": 114.41616630926728,
+          "wall": 1795889590.4939947
+        },
+        {
+          "event": "press",
+          "world": 114.93664780631661,
+          "wall": 1795889591.0125172
+        },
+        {
+          "event": "release",
+          "world": 119.9355686083436,
+          "wall": 1795889596.0113375
+        },
+        {
+          "event": "press",
+          "world": 120.45212060958147,
+          "wall": 1795889596.5293922
+        },
+        {
+          "event": "capture cycles_late",
+          "world": 120.49922790750861,
+          "wall": 1795889596.5927174
+        },
+        {
+          "event": "release",
+          "world": 125.41980750858784,
+          "wall": 1795889601.496588
+        },
+        {
+          "event": "press",
+          "world": 125.9355242177844,
+          "wall": 1795889602.0134947
+        },
+        {
+          "event": "left",
+          "world": 130.43366181850433,
+          "wall": 1795889606.510603
+        },
+        {
+          "event": "release",
+          "world": 130.9137945175171,
+          "wall": 1795889606.9924214
+        },
+        {
+          "event": "press",
+          "world": 131.43698501959443,
+          "wall": 1795889607.5141087
+        },
+        {
+          "event": "end cycles",
+          "world": 136.41603371873498,
+          "wall": 1795889612.4935343
+        },
+        {
+          "event": "post_release_checked cycles",
+          "world": 144.4968697205186,
+          "wall": 1795889620.571664
+        }
+      ],
+      "after_release_8_seconds": {
+        "hold": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        },
+        "cycles": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        }
+      },
+      "sampled_new_visual_shots": {
+        "hold_steady": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "cycle_4": {
+          "Xuntian.AirGuns": 378,
+          "Xuntian.SingleBarrel": 39
+        }
+      },
+      "spawn_destroy_test_events": [
+        [
+          "capture",
+          0.01600000000325963,
+          1795889620.6856923
+        ],
+        [
+          "add",
+          0.4539999999979045,
+          1795889621.096743
+        ],
+        [
+          "remove",
+          0.8599999999860302,
+          1795889621.5064034
+        ],
+        [
+          "add",
+          1.312999999994645,
+          1795889621.9607444
+        ],
+        [
+          "remove",
+          1.7039999999979045,
+          1795889622.3565834
+        ],
+        [
+          "add",
+          2.1570000000065193,
+          1795889622.8117301
+        ],
+        [
+          "remove",
+          2.562999999994645,
+          1795889623.2048438
+        ],
+        [
+          "add",
+          3.0,
+          1795889623.643919
+        ],
+        [
+          "remove",
+          3.4070000000065193,
+          1795889624.0507753
+        ],
+        [
+          "add",
+          3.85999999998603,
+          1795889624.511015
+        ],
+        [
+          "remove",
+          4.25,
+          1795889624.8965306
+        ]
+      ],
+      "windows": {
+        "hold_start": {
+          "directory": "20261129-021139-45C24530",
+          "world_seconds": [
+            23.490780606865883,
+            28.533660907298326
+          ],
+          "gt_ms": {
+            "samples": 367,
+            "mean_ms": 13.620823978201514,
+            "p95_ms": 17.18710000000101,
+            "peak_ms": 29.485700000009274
+          },
+          "raw_frames": {
+            "ticks": 367,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 26
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            2656,
+            3434
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            1203,
+            1506
+          ],
+          "lifecycle": {
+            "calls": 171608,
+            "ms_per_frame": 0.047207084465604725,
+            "us_per_query": 0.10095683184278667
+          },
+          "scene_ui": {
+            "SceneUI.SourcesMs": {
+              "calls": 370,
+              "total": 0.6392337381839752,
+              "p50_active_frame": 0.0016987323760986328,
+              "max_active_frame": 0.0027008354663848877
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 134215,
+              "TreeSearches": 537,
+              "CachedMisses": 133428
+            },
+            "Wingman": {
+              "Queries": 840,
+              "TreeSearches": 278,
+              "CachedMisses": 288
+            },
+            "SingleBarrel": {
+              "Queries": 14463,
+              "TreeSearches": 69,
+              "CachedMisses": 14369
+            }
+          },
+          "business": {
+            "observed_flights": 1051,
+            "finished_flights": 518,
+            "admit_CIWS": 505,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 276,
+            "retire_CIWS": 27,
+            "retire_SingleBarrel": 3,
+            "retire_Wingman": 276,
+            "damage_requests_CIWS": 4,
+            "damage_requests_SingleBarrel": 1,
+            "damage_requests_Wingman": 207,
+            "committed_damage_receipts": 349
+          },
+          "memory": {
+            "working_set": {
+              "first": 6816358400,
+              "last": 6856511488,
+              "peak": 6856511488
+            },
+            "commit": {
+              "first": 11753172992,
+              "last": 11819249664,
+              "peak": 11819249664
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 62,
+              "peak_active": 192,
+              "expansions": 0,
+              "hybrid_records": 84,
+              "committed_while_locally_full": 0,
+              "launched": 1101,
+              "recycled": 1039
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 591,
+              "peak_active": 594,
+              "expansions": 0,
+              "hybrid_records": 630,
+              "committed_while_locally_full": 0,
+              "launched": 1947,
+              "recycled": 1356
+            },
+            "peak_sampled_active": 591
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-021139-45C24530/report.json"
+        },
+        "hold_steady": {
+          "directory": "20261129-021205-0CB5A485",
+          "world_seconds": [
+            49.42297340929508,
+            54.445462107658386
+          ],
+          "gt_ms": {
+            "samples": 372,
+            "mean_ms": 13.419395161290005,
+            "p95_ms": 16.933600000001547,
+            "peak_ms": 49.25839999999937
+          },
+          "raw_frames": {
+            "ticks": 372,
+            "gt33": 2,
+            "gt50": 0,
+            "gt16": 25
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            6116,
+            6665
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            2759,
+            3061
+          ],
+          "lifecycle": {
+            "calls": 29488,
+            "ms_per_frame": 0.014683870966669557,
+            "us_per_query": 0.18524145413731263
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 7,
+              "total": 0.06920471787452698,
+              "p50_active_frame": 0.010401010513305664,
+              "max_active_frame": 0.01440197229385376
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 7,
+              "total": 9,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 7,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 374,
+              "total": 0.7195398211479187,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.010799616575241089
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 613,
+              "TreeSearches": 206,
+              "CachedMisses": 207
+            },
+            "SingleBarrel": {
+              "Queries": 233,
+              "TreeSearches": 65,
+              "CachedMisses": 103
+            }
+          },
+          "business": {
+            "observed_flights": 521,
+            "finished_flights": 530,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 203,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 70,
+            "retire_Wingman": 228,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 144,
+            "committed_damage_receipts": 299
+          },
+          "memory": {
+            "working_set": {
+              "first": 7125827584,
+              "last": 7146643456,
+              "peak": 7146643456
+            },
+            "commit": {
+              "first": 12159733760,
+              "last": 12210589696,
+              "peak": 12210589696
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 127,
+              "peak_active": 612,
+              "expansions": 0,
+              "hybrid_records": 165,
+              "committed_while_locally_full": 0,
+              "launched": 3222,
+              "recycled": 3095
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 99,
+              "peak_active": 612,
+              "expansions": 0,
+              "hybrid_records": 154,
+              "committed_while_locally_full": 0,
+              "launched": 3490,
+              "recycled": 3391
+            },
+            "peak_sampled_active": 127
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-021205-0CB5A485/report.json"
+        },
+        "cycles_start": {
+          "directory": "20261129-021254-7D0FA018",
+          "world_seconds": [
+            98.50679662078619,
+            103.55006621778011
+          ],
+          "gt_ms": {
+            "samples": 365,
+            "mean_ms": 13.686834246575616,
+            "p95_ms": 16.469300000011344,
+            "peak_ms": 19.609099999996715
+          },
+          "raw_frames": {
+            "ticks": 365,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 13
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            10526,
+            11251
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            5704,
+            6007
+          ],
+          "lifecycle": {
+            "calls": 199796,
+            "ms_per_frame": 0.05667315067543538,
+            "us_per_query": 0.1035341047695345
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 13,
+              "total": 0.09120255708694458,
+              "p50_active_frame": 0.006798654794692993,
+              "max_active_frame": 0.010300427675247192
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 13,
+              "total": 17,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 13,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 368,
+              "total": 0.7789433002471924,
+              "p50_active_frame": 0.0016987323760986328,
+              "max_active_frame": 0.055398792028427124
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 138029,
+              "TreeSearches": 571,
+              "CachedMisses": 137207
+            },
+            "Wingman": {
+              "Queries": 465,
+              "TreeSearches": 158,
+              "CachedMisses": 155
+            },
+            "SingleBarrel": {
+              "Queries": 14778,
+              "TreeSearches": 70,
+              "CachedMisses": 14684
+            }
+          },
+          "business": {
+            "observed_flights": 1022,
+            "finished_flights": 434,
+            "admit_CIWS": 530,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 155,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 137,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 57,
+            "committed_damage_receipts": 192
+          },
+          "memory": {
+            "working_set": {
+              "first": 7344533504,
+              "last": 7357816832,
+              "peak": 7357816832
+            },
+            "commit": {
+              "first": 12349067264,
+              "last": 12347228160,
+              "peak": 12349067264
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 55,
+              "peak_active": 612,
+              "expansions": 0,
+              "hybrid_records": 118,
+              "committed_while_locally_full": 0,
+              "launched": 5456,
+              "recycled": 5401
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 659,
+              "peak_active": 659,
+              "expansions": 0,
+              "hybrid_records": 713,
+              "committed_while_locally_full": 0,
+              "launched": 6206,
+              "recycled": 5547
+            },
+            "peak_sampled_active": 659
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-021254-7D0FA018/report.json"
+        },
+        "cycles_late": {
+          "directory": "20261129-021316-7B748AB8",
+          "world_seconds": [
+            120.49922790750861,
+            125.53669760748744
+          ],
+          "gt_ms": {
+            "samples": 338,
+            "mean_ms": 14.759342011833848,
+            "p95_ms": 18.080599999990454,
+            "peak_ms": 22.84190000000308
+          },
+          "raw_frames": {
+            "ticks": 338,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 50
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            13505,
+            14195
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            7024,
+            7326
+          ],
+          "lifecycle": {
+            "calls": 1044556,
+            "ms_per_frame": 0.15283313610543378,
+            "us_per_query": 0.049454122137670566
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 8,
+              "total": 0.056900084018707275,
+              "p50_active_frame": 0.006802380084991455,
+              "max_active_frame": 0.008899718523025513
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 8,
+              "total": 11,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 8,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 340,
+              "total": 0.623021274805069,
+              "p50_active_frame": 0.0016987323760986328,
+              "max_active_frame": 0.011000782251358032
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 916656,
+              "TreeSearches": 746,
+              "CachedMisses": 915694
+            },
+            "SingleBarrel": {
+              "Queries": 105977,
+              "TreeSearches": 92,
+              "CachedMisses": 105852
+            },
+            "Wingman": {
+              "Queries": 485,
+              "TreeSearches": 161,
+              "CachedMisses": 167
+            }
+          },
+          "business": {
+            "observed_flights": 991,
+            "finished_flights": 977,
+            "admit_CIWS": 513,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 160,
+            "retire_CIWS": 217,
+            "retire_SingleBarrel": 33,
+            "retire_Wingman": 150,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 91,
+            "committed_damage_receipts": 255
+          },
+          "memory": {
+            "working_set": {
+              "first": 7561428992,
+              "last": 7593218048,
+              "peak": 7593218048
+            },
+            "commit": {
+              "first": 12692566016,
+              "last": 12696989696,
+              "peak": 12697821184
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 678,
+              "peak_active": 789,
+              "expansions": 0,
+              "hybrid_records": 1440,
+              "committed_while_locally_full": 0,
+              "launched": 8620,
+              "recycled": 7942
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 666,
+              "peak_active": 789,
+              "expansions": 0,
+              "hybrid_records": 1804,
+              "committed_while_locally_full": 0,
+              "launched": 9356,
+              "recycled": 8690
+            },
+            "peak_sampled_active": 778
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-021316-7B748AB8/report.json"
+        },
+        "outline": {
+          "directory": "20261129-021340-CC9D0BFD",
+          "world_seconds": [
+            144.59129082039,
+            149.63264472037554
+          ],
+          "gt_ms": {
+            "samples": 365,
+            "mean_ms": 13.676886301369798,
+            "p95_ms": 16.147600000010698,
+            "peak_ms": 18.52519999999913
+          },
+          "raw_frames": {
+            "ticks": 365,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 7
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            16538,
+            17138
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            8469,
+            8772
+          ],
+          "lifecycle": {
+            "calls": 1193701,
+            "ms_per_frame": 0.16296520549654156,
+            "us_per_query": 0.04983015010143886
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 18,
+              "total": 0.11419504880905151,
+              "p50_active_frame": 0.005599111318588257,
+              "max_active_frame": 0.011797994375228882
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 18,
+              "total": 20,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 18,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 367,
+              "total": 0.7053874433040619,
+              "p50_active_frame": 0.0016987323760986328,
+              "max_active_frame": 0.009700655937194824
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 1048468,
+              "TreeSearches": 217,
+              "CachedMisses": 1048015
+            },
+            "SingleBarrel": {
+              "Queries": 130652,
+              "TreeSearches": 28,
+              "CachedMisses": 130595
+            },
+            "Wingman": {
+              "Queries": 474,
+              "TreeSearches": 162,
+              "CachedMisses": 159
+            }
+          },
+          "business": {
+            "observed_flights": 315,
+            "finished_flights": 297,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 0,
+            "admit_Wingman": 158,
+            "retire_CIWS": 238,
+            "retire_SingleBarrel": 29,
+            "retire_Wingman": 125,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 103,
+            "committed_damage_receipts": 193
+          },
+          "memory": {
+            "working_set": {
+              "first": 7738974208,
+              "last": 7744409600,
+              "peak": 7744409600
+            },
+            "commit": {
+              "first": 12790120448,
+              "last": 12783435776,
+              "peak": 12790513664
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 5,
+              "peak_active": 789,
+              "expansions": 0,
+              "hybrid_records": 1943,
+              "committed_while_locally_full": 0,
+              "launched": 11019,
+              "recycled": 11014
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 36,
+              "peak_active": 789,
+              "expansions": 0,
+              "hybrid_records": 1697,
+              "committed_while_locally_full": 0,
+              "launched": 11176,
+              "recycled": 11140
+            },
+            "peak_sampled_active": 36
+          },
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-021340-CC9D0BFD/report.json"
+        }
+      }
+    },
+    "E": {
+      "pid": 4976,
+      "modules": {
+        "UnrealEditor-GuLiStrike.dll": {
+          "sha256": "03921fdcd4ae391dfe3ac2729ba6db551d8779bda6506a61df486fd846773dce",
+          "modified": 1795890039.2844617
+        },
+        "UnrealEditor-GuLiNetCore.dll": {
+          "sha256": "ab94412f41d88a45f099aaed0b5bed3f851dba247510ed8734afa0682f276969",
+          "modified": 1795890019.2024927
+        },
+        "UnrealEditor-GuLiStrikeEditor.dll": {
+          "sha256": "fd43c3d49417327178dc3e5e74c72f20ab8b22a20c6c666eb3029071cd3af756",
+          "modified": 1795889377.3651185
+        }
+      },
+      "actual_hold_seconds": 59.9868,
+      "ship": "BP_CombatAvatarFly01_C",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "events": [
+        {
+          "event": "ready",
+          "world": 3.972801800817251,
+          "wall": 1795890086.8587577
+        },
+        {
+          "event": "press",
+          "world": 24.0088213942945,
+          "wall": 1795890106.8661404
+        },
+        {
+          "event": "capture hold_start",
+          "world": 24.05776409432292,
+          "wall": 1795890106.9224162
+        },
+        {
+          "event": "right",
+          "world": 37.991037379950285,
+          "wall": 1795890120.846587
+        },
+        {
+          "event": "capture hold_steady",
+          "world": 50.012306984514,
+          "wall": 1795890132.8773243
+        },
+        {
+          "event": "left",
+          "world": 65.99590067192912,
+          "wall": 1795890148.8515913
+        },
+        {
+          "event": "end hold",
+          "world": 83.9955769740045,
+          "wall": 1795890166.855646
+        },
+        {
+          "event": "post_release_checked hold",
+          "world": 92.05675687268376,
+          "wall": 1795890174.9137428
+        },
+        {
+          "event": "press",
+          "world": 98.98897937312722,
+          "wall": 1795890181.845001
+        },
+        {
+          "event": "capture cycles_start",
+          "world": 99.09125527366996,
+          "wall": 1795890181.953414
+        },
+        {
+          "event": "release",
+          "world": 103.99459767341614,
+          "wall": 1795890186.8533633
+        },
+        {
+          "event": "press",
+          "world": 104.51315338537097,
+          "wall": 1795890187.3720667
+        },
+        {
+          "event": "release",
+          "world": 109.48569327965379,
+          "wall": 1795890192.3464222
+        },
+        {
+          "event": "press",
+          "world": 110.00917128100991,
+          "wall": 1795890192.869537
+        },
+        {
+          "event": "right",
+          "world": 110.98577228188515,
+          "wall": 1795890193.8455155
+        },
+        {
+          "event": "release",
+          "world": 115.00341808050871,
+          "wall": 1795890197.8619993
+        },
+        {
+          "event": "press",
+          "world": 115.47680398076773,
+          "wall": 1795890198.3356056
+        },
+        {
+          "event": "release",
+          "world": 120.48017017915845,
+          "wall": 1795890203.3390324
+        },
+        {
+          "event": "press",
+          "world": 120.99637198075652,
+          "wall": 1795890203.8564062
+        },
+        {
+          "event": "capture cycles_late",
+          "world": 121.08336048200727,
+          "wall": 1795890203.959904
+        },
+        {
+          "event": "release",
+          "world": 125.99318037927151,
+          "wall": 1795890208.8521264
+        },
+        {
+          "event": "press",
+          "world": 126.5285471715033,
+          "wall": 1795890209.3893695
+        },
+        {
+          "event": "left",
+          "world": 130.97535117343068,
+          "wall": 1795890213.8343868
+        },
+        {
+          "event": "release",
+          "world": 131.49651787430048,
+          "wall": 1795890214.356016
+        },
+        {
+          "event": "press",
+          "world": 131.97957807406783,
+          "wall": 1795890214.8382175
+        },
+        {
+          "event": "end cycles",
+          "world": 136.99110567197204,
+          "wall": 1795890219.8512995
+        },
+        {
+          "event": "post_release_checked cycles",
+          "world": 145.0235881730914,
+          "wall": 1795890227.8841054
+        }
+      ],
+      "after_release_8_seconds": {
+        "hold": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        },
+        "cycles": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 0
+        }
+      },
+      "sampled_new_visual_shots": {
+        "hold_steady": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "cycle_4": {
+          "Xuntian.AirGuns": 378,
+          "Xuntian.SingleBarrel": 39
+        }
+      },
+      "spawn_destroy_test_events": [
+        [
+          "capture",
+          0.0159999999741558,
+          1795890228.1444783
+        ],
+        [
+          "add",
+          0.4529999999795109,
+          1795890228.5681777
+        ],
+        [
+          "remove",
+          0.8599999999860302,
+          1795890228.9715712
+        ],
+        [
+          "add",
+          1.312999999994645,
+          1795890229.4300501
+        ],
+        [
+          "remove",
+          1.702999999979511,
+          1795890229.815156
+        ],
+        [
+          "add",
+          2.2189999999827705,
+          1795890230.332654
+        ],
+        [
+          "remove",
+          2.562999999994645,
+          1795890230.6825397
+        ],
+        [
+          "add",
+          3.0,
+          1795890231.1217687
+        ],
+        [
+          "remove",
+          3.4059999999881256,
+          1795890231.5220044
+        ],
+        [
+          "add",
+          3.85999999998603,
+          1795890231.97701
+        ],
+        [
+          "remove",
+          4.25,
+          1795890232.366435
+        ]
+      ],
+      "windows": {
+        "hold_start": {
+          "directory": "20261129-022146-CFDC2CD8",
+          "world_seconds": [
+            24.05776409432292,
+            29.0923834964633
+          ],
+          "gt_ms": {
+            "samples": 364,
+            "mean_ms": 13.708504670329559,
+            "p95_ms": 17.32239999999763,
+            "peak_ms": 23.206299999998237
+          },
+          "raw_frames": {
+            "ticks": 364,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 25
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            2733,
+            3818
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            1201,
+            1503
+          ],
+          "lifecycle": {
+            "calls": 32635,
+            "ms_per_frame": 0.01860137362760165,
+            "us_per_query": 0.20747357133283284
+          },
+          "scene_ui": {
+            "SceneUI.SourcesMs": {
+              "calls": 366,
+              "total": 0.6821639835834503,
+              "p50_active_frame": 0.0017024576663970947,
+              "max_active_frame": 0.012002885341644287
+            }
+          },
+          "lookup": {
+            "CIWS": {
+              "Queries": 3071,
+              "TreeSearches": 541,
+              "CachedMisses": 1984
+            },
+            "Wingman": {
+              "Queries": 594,
+              "TreeSearches": 198,
+              "CachedMisses": 202
+            },
+            "SingleBarrel": {
+              "Queries": 211,
+              "TreeSearches": 67,
+              "CachedMisses": 81
+            }
+          },
+          "business": {
+            "observed_flights": 1044,
+            "finished_flights": 462,
+            "admit_CIWS": 535,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 196,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 199,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 180,
+            "committed_damage_receipts": 341
+          },
+          "memory": {
+            "working_set": {
+              "first": 6824816640,
+              "last": 6855127040,
+              "peak": 6855127040
+            },
+            "commit": {
+              "first": 11696234496,
+              "last": 11746803712,
+              "peak": 11746803712
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 50,
+              "peak_active": 191,
+              "expansions": 0,
+              "hybrid_records": 98,
+              "committed_while_locally_full": 0,
+              "launched": 1123,
+              "recycled": 1073
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 648,
+              "peak_active": 648,
+              "expansions": 0,
+              "hybrid_records": 681,
+              "committed_while_locally_full": 0,
+              "launched": 1919,
+              "recycled": 1271
+            },
+            "peak_sampled_active": 648
+          },
+          "core_pipelined_flight_births": 545,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022146-CFDC2CD8/report.json"
+        },
+        "hold_steady": {
+          "directory": "20261129-022212-C9B6DF90",
+          "world_seconds": [
+            50.012306984514,
+            55.02381528541446
+          ],
+          "gt_ms": {
+            "samples": 399,
+            "mean_ms": 12.513392731829555,
+            "p95_ms": 14.971600000009744,
+            "peak_ms": 44.5617000000027
+          },
+          "raw_frames": {
+            "ticks": 399,
+            "gt33": 1,
+            "gt50": 0,
+            "gt16": 4
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            6157,
+            6748
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            2758,
+            3059
+          ],
+          "lifecycle": {
+            "calls": 29913,
+            "ms_per_frame": 0.013312781960553195,
+            "us_per_query": 0.17757496748105256
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 6,
+              "total": 0.046100467443466187,
+              "p50_active_frame": 0.00720098614692688,
+              "max_active_frame": 0.010401010513305664
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 6,
+              "total": 8,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 6,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 400,
+              "total": 0.8275806903839111,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.046800822019577026
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 849,
+              "TreeSearches": 283,
+              "CachedMisses": 291
+            },
+            "SingleBarrel": {
+              "Queries": 197,
+              "TreeSearches": 65,
+              "CachedMisses": 67
+            }
+          },
+          "business": {
+            "observed_flights": 560,
+            "finished_flights": 481,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 277,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 67,
+            "retire_Wingman": 248,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 194,
+            "committed_damage_receipts": 292
+          },
+          "memory": {
+            "working_set": {
+              "first": 7196971008,
+              "last": 7106031616,
+              "peak": 7196971008
+            },
+            "commit": {
+              "first": 12137242624,
+              "last": 12074975232,
+              "peak": 12137242624
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 118,
+              "peak_active": 672,
+              "expansions": 0,
+              "hybrid_records": 144,
+              "committed_while_locally_full": 0,
+              "launched": 3172,
+              "recycled": 3054
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 145,
+              "peak_active": 672,
+              "expansions": 0,
+              "hybrid_records": 218,
+              "committed_while_locally_full": 0,
+              "launched": 3518,
+              "recycled": 3373
+            },
+            "peak_sampled_active": 145
+          },
+          "core_pipelined_flight_births": 4,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022212-C9B6DF90/report.json"
+        },
+        "cycles_start": {
+          "directory": "20261129-022301-83F0BB06",
+          "world_seconds": [
+            99.09125527366996,
+            104.1074104718864
+          ],
+          "gt_ms": {
+            "samples": 340,
+            "mean_ms": 14.669817058823991,
+            "p95_ms": 18.260900000001357,
+            "peak_ms": 61.75190000000441
+          },
+          "raw_frames": {
+            "ticks": 340,
+            "gt33": 1,
+            "gt50": 1,
+            "gt16": 50
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            10573,
+            11680
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            5702,
+            6004
+          ],
+          "lifecycle": {
+            "calls": 39598,
+            "ms_per_frame": 0.023858529405587473,
+            "us_per_query": 0.2048563058209945
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 9,
+              "total": 0.064898282289505,
+              "p50_active_frame": 0.0073015689849853516,
+              "max_active_frame": 0.013198703527450562
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 9,
+              "total": 9,
+              "p50_active_frame": 1,
+              "max_active_frame": 1
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 9,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 342,
+              "total": 0.6709098815917969,
+              "p50_active_frame": 0.0017993152141571045,
+              "max_active_frame": 0.011201947927474976
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 815,
+              "TreeSearches": 273,
+              "CachedMisses": 277
+            },
+            "CIWS": {
+              "Queries": 3095,
+              "TreeSearches": 548,
+              "CachedMisses": 2021
+            },
+            "SingleBarrel": {
+              "Queries": 206,
+              "TreeSearches": 71,
+              "CachedMisses": 75
+            }
+          },
+          "business": {
+            "observed_flights": 1084,
+            "finished_flights": 497,
+            "admit_CIWS": 535,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 270,
+            "retire_CIWS": 17,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 251,
+            "damage_requests_CIWS": 17,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 182,
+            "committed_damage_receipts": 293
+          },
+          "memory": {
+            "working_set": {
+              "first": 7311040512,
+              "last": 7333228544,
+              "peak": 7333228544
+            },
+            "commit": {
+              "first": 12294729728,
+              "last": 12370382848,
+              "peak": 12370382848
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 66,
+              "peak_active": 672,
+              "expansions": 0,
+              "hybrid_records": 109,
+              "committed_while_locally_full": 0,
+              "launched": 5485,
+              "recycled": 5419
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 663,
+              "peak_active": 672,
+              "expansions": 0,
+              "hybrid_records": 697,
+              "committed_while_locally_full": 0,
+              "launched": 6353,
+              "recycled": 5690
+            },
+            "peak_sampled_active": 663
+          },
+          "core_pipelined_flight_births": 541,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022301-83F0BB06/report.json"
+        },
+        "cycles_late": {
+          "directory": "20261129-022323-A7AECF36",
+          "world_seconds": [
+            121.08336048200727,
+            126.11994728073478
+          ],
+          "gt_ms": {
+            "samples": 334,
+            "mean_ms": 14.937281736526888,
+            "p95_ms": 18.63360000001535,
+            "peak_ms": 22.83149999999523
+          },
+          "raw_frames": {
+            "ticks": 334,
+            "gt33": 0,
+            "gt50": 0,
+            "gt16": 61
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            14838,
+            15899
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            7022,
+            7324
+          ],
+          "lifecycle": {
+            "calls": 35852,
+            "ms_per_frame": 0.021420059890950353,
+            "us_per_query": 0.19955093170750357
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 12,
+              "total": 0.10399520397186279,
+              "p50_active_frame": 0.00720098614692688,
+              "max_active_frame": 0.018399208784103394
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 12,
+              "total": 15,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 12,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 336,
+              "total": 0.6696246564388275,
+              "p50_active_frame": 0.0017024576663970947,
+              "max_active_frame": 0.01000240445137024
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 682,
+              "TreeSearches": 220,
+              "CachedMisses": 242
+            },
+            "CIWS": {
+              "Queries": 3233,
+              "TreeSearches": 526,
+              "CachedMisses": 2198
+            },
+            "SingleBarrel": {
+              "Queries": 232,
+              "TreeSearches": 66,
+              "CachedMisses": 102
+            }
+          },
+          "business": {
+            "observed_flights": 1036,
+            "finished_flights": 1024,
+            "admit_CIWS": 515,
+            "admit_SingleBarrel": 65,
+            "admit_Wingman": 220,
+            "retire_CIWS": 518,
+            "retire_SingleBarrel": 54,
+            "retire_Wingman": 215,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 115,
+            "committed_damage_receipts": 261
+          },
+          "memory": {
+            "working_set": {
+              "first": 7494090752,
+              "last": 7520374784,
+              "peak": 7520374784
+            },
+            "commit": {
+              "first": 12539654144,
+              "last": 12539604992,
+              "peak": 12539654144
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 648,
+              "peak_active": 783,
+              "expansions": 0,
+              "hybrid_records": 687,
+              "committed_while_locally_full": 0,
+              "launched": 8784,
+              "recycled": 8136
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 663,
+              "peak_active": 783,
+              "expansions": 0,
+              "hybrid_records": 696,
+              "committed_while_locally_full": 0,
+              "launched": 9584,
+              "recycled": 8921
+            },
+            "peak_sampled_active": 764
+          },
+          "core_pipelined_flight_births": 526,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022323-A7AECF36/report.json"
+        },
+        "outline": {
+          "directory": "20261129-022348-C16BFA10",
+          "world_seconds": [
+            145.26940137147903,
+            150.28850177675486
+          ],
+          "gt_ms": {
+            "samples": 380,
+            "mean_ms": 13.125859999998637,
+            "p95_ms": 15.869299999991426,
+            "peak_ms": 74.94539999999006
+          },
+          "raw_frames": {
+            "ticks": 380,
+            "gt33": 1,
+            "gt50": 1,
+            "gt16": 9
+          },
+          "background_frames": 0,
+          "viewport": [
+            1970,
+            1064
+          ],
+          "records": [
+            18869,
+            19395
+          ],
+          "live_soldiers": [
+            0,
+            0
+          ],
+          "logical_tick": [
+            8473,
+            8774
+          ],
+          "lifecycle": {
+            "calls": 38263,
+            "ms_per_frame": 0.017648157896581706,
+            "us_per_query": 0.17526853620210253
+          },
+          "scene_ui": {
+            "SceneUI.OutlineListMs": {
+              "calls": 18,
+              "total": 0.12650340795516968,
+              "p50_active_frame": 0.006098300218582153,
+              "max_active_frame": 0.011801719665527344
+            },
+            "SceneUI.OutlineActorsChecked": {
+              "calls": 18,
+              "total": 19,
+              "p50_active_frame": 1,
+              "max_active_frame": 2
+            },
+            "SceneUI.OutlineFullRebuilds": {
+              "calls": 18,
+              "total": 0,
+              "p50_active_frame": 0,
+              "max_active_frame": 0
+            },
+            "SceneUI.SourcesMs": {
+              "calls": 381,
+              "total": 0.8963011205196381,
+              "p50_active_frame": 0.0018998980522155762,
+              "max_active_frame": 0.08700042963027954
+            }
+          },
+          "lookup": {
+            "Wingman": {
+              "Queries": 643,
+              "TreeSearches": 213,
+              "CachedMisses": 221
+            }
+          },
+          "business": {
+            "observed_flights": 500,
+            "finished_flights": 503,
+            "admit_CIWS": 0,
+            "admit_SingleBarrel": 0,
+            "admit_Wingman": 211,
+            "retire_CIWS": 0,
+            "retire_SingleBarrel": 0,
+            "retire_Wingman": 221,
+            "damage_requests_CIWS": 0,
+            "damage_requests_SingleBarrel": 0,
+            "damage_requests_Wingman": 125,
+            "committed_damage_receipts": 299
+          },
+          "memory": {
+            "working_set": {
+              "first": 7702106112,
+              "last": 7719636992,
+              "peak": 7719636992
+            },
+            "commit": {
+              "first": 12679815168,
+              "last": 12797415424,
+              "peak": 12797415424
+            }
+          },
+          "pool": {
+            "first": {
+              "capacity": 1024,
+              "active": 55,
+              "peak_active": 801,
+              "expansions": 0,
+              "hybrid_records": 100,
+              "committed_while_locally_full": 0,
+              "launched": 11674,
+              "recycled": 11619
+            },
+            "last": {
+              "capacity": 1024,
+              "active": 44,
+              "peak_active": 801,
+              "expansions": 0,
+              "hybrid_records": 98,
+              "committed_while_locally_full": 0,
+              "launched": 11885,
+              "recycled": 11841
+            },
+            "peak_sampled_active": 55
+          },
+          "core_pipelined_flight_births": 0,
+          "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022348-C16BFA10/report.json"
+        }
+      }
+    }
+  },
+  "interrupted_soak": {
+    "version": "C",
+    "duration_seconds": 239.15,
+    "error": "Committed object application failed",
+    "subsystem_stage": "family materialization",
+    "object": "1603f9f86a7a2764c10eb55e7c06f834",
+    "definition": "effect/linear/damage/28:wingman/ship/group_08/hangar/18:Wingman.MachineGun/9:AirWeapon",
+    "last_complete_samples": [
+      {
+        "seconds": 0.038831401616334915,
+        "wall": 1795888810.5247757,
+        "logical_tick": 9132,
+        "directory_records": 18412,
+        "capacity": 1024,
+        "active": 14,
+        "peak_active": 841,
+        "expansions": 0,
+        "launched": 11611,
+        "recycled": 11597
+      },
+      {
+        "seconds": 60.02371971309185,
+        "wall": 1795888870.5077093,
+        "logical_tick": 12733,
+        "directory_records": 25880,
+        "capacity": 1024,
+        "active": 637,
+        "peak_active": 841,
+        "expansions": 0,
+        "launched": 19666,
+        "recycled": 19029
+      },
+      {
+        "seconds": 120.02348581328988,
+        "wall": 1795888930.508846,
+        "logical_tick": 16333,
+        "directory_records": 32883,
+        "capacity": 1024,
+        "active": 493,
+        "peak_active": 841,
+        "expansions": 0,
+        "launched": 27591,
+        "recycled": 27098
+      },
+      {
+        "seconds": 180.0472836084664,
+        "wall": 1795888990.552168,
+        "logical_tick": 19934,
+        "directory_records": 39236,
+        "capacity": 1024,
+        "active": 631,
+        "peak_active": 841,
+        "expansions": 0,
+        "launched": 34822,
+        "recycled": 34191
+      }
+    ],
+    "observed_specific_guard": "The original log identifies the family materialization path only.",
+    "log_excerpt": [
+      "[2026.11.28-18.04.09:658][459]LogTemp: Hybrid object preparation pending: object=1603F9F86A7A2764C10EB55E7C06F834 definition=effect/linear/damage/28:wingman/ship/group_08/hangar/18:Wingman.MachineGun/9:AirWeapon ordinal=67126076 stage=family materialization",
+      "[2026.11.28-18.04.09:672][460]LogTemp: Error: Hybrid battle suspended: Committed object application failed: 1603f9f86a7a2764c10eb55e7c06f834"
+    ]
+  },
+  "throttled_soak": {
+    "stage": "complete",
+    "periods": 55,
+    "shot_checks": [
+      {
+        "begin_seconds": 0.7411275058984756,
+        "end_seconds": 2.841418609023094,
+        "ciws": 297,
+        "single_barrel": 28
+      },
+      {
+        "begin_seconds": 61.224065504968166,
+        "end_seconds": 63.33372800424695,
+        "ciws": 297,
+        "single_barrel": 26
+      },
+      {
+        "begin_seconds": 121.70604671165347,
+        "end_seconds": 123.8618298098445,
+        "ciws": 297,
+        "single_barrel": 30
+      },
+      {
+        "begin_seconds": 182.21148101612926,
+        "end_seconds": 184.30624981597066,
+        "ciws": 270,
+        "single_barrel": 26
+      },
+      {
+        "begin_seconds": 242.72586201876402,
+        "end_seconds": 244.85234181955457,
+        "ciws": 68,
+        "single_barrel": 28
+      },
+      {
+        "begin_seconds": 292.2259627096355,
+        "end_seconds": 294.30916361138225,
+        "ciws": 53,
+        "single_barrel": 27
+      }
+    ],
+    "released_shots": {
+      "Xuntian.AirGuns": 0,
+      "Xuntian.SingleBarrel": 0
+    },
+    "samples": [
+      {
+        "seconds": 0.03937879949808121,
+        "wall": 1795889633.1246073,
+        "logical_tick": 9209,
+        "directory_records": 18006,
+        "capacity": 1024,
+        "active": 24,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 11360,
+        "recycled": 11336,
+        "hybrid_records": 1274,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 30.02032321318984,
+        "wall": 1795889663.1064968,
+        "logical_tick": 11009,
+        "directory_records": 21696,
+        "capacity": 1024,
+        "active": 692,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 15439,
+        "recycled": 14747,
+        "hybrid_records": 3190,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 60.021797109395266,
+        "wall": 1795889693.116868,
+        "logical_tick": 12809,
+        "directory_records": 25320,
+        "capacity": 1024,
+        "active": 572,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 19422,
+        "recycled": 18850,
+        "hybrid_records": 4948,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 90.03815150260925,
+        "wall": 1795889723.129904,
+        "logical_tick": 14610,
+        "directory_records": 28634,
+        "capacity": 1024,
+        "active": 736,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 23275,
+        "recycled": 22539,
+        "hybrid_records": 6895,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 120.03655001148582,
+        "wall": 1795889753.1286426,
+        "logical_tick": 16410,
+        "directory_records": 31479,
+        "capacity": 1024,
+        "active": 625,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 26916,
+        "recycled": 26291,
+        "hybrid_records": 8914,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 150.01748511195183,
+        "wall": 1795889783.1086018,
+        "logical_tick": 18208,
+        "directory_records": 34300,
+        "capacity": 1024,
+        "active": 673,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 30365,
+        "recycled": 29692,
+        "hybrid_records": 11076,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 180.02638601511717,
+        "wall": 1795889813.1186135,
+        "logical_tick": 20009,
+        "directory_records": 36559,
+        "capacity": 1024,
+        "active": 246,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 33797,
+        "recycled": 33551,
+        "hybrid_records": 13442,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 210.00446851551533,
+        "wall": 1795889843.1018903,
+        "logical_tick": 21808,
+        "directory_records": 38784,
+        "capacity": 1024,
+        "active": 680,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 37132,
+        "recycled": 36452,
+        "hybrid_records": 15818,
+        "committed_while_locally_full": 0
+      },
+      {
+        "seconds": 240.028818115592,
+        "wall": 1795889873.1258972,
+        "logical_tick": 23609,
+        "directory_records": 41097,
+        "capacity": 1024,
+        "active": 151,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 38644,
+        "recycled": 38493,
+        "hybrid_records": 16388,
+        "committed_while_locally_full": 832
+      },
+      {
+        "seconds": 270.04876451939344,
+        "wall": 1795889903.1432981,
+        "logical_tick": 25410,
+        "directory_records": 43831,
+        "capacity": 1024,
+        "active": 228,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 39639,
+        "recycled": 39411,
+        "hybrid_records": 16383,
+        "committed_while_locally_full": 2217
+      },
+      {
+        "seconds": 300.0111340098083,
+        "wall": 1795889933.125306,
+        "logical_tick": 27208,
+        "directory_records": 46045,
+        "capacity": 1024,
+        "active": 124,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 40586,
+        "recycled": 40462,
+        "hybrid_records": 16385,
+        "committed_while_locally_full": 3176
+      },
+      {
+        "seconds": 315.03915210813284,
+        "wall": 1795889948.1626532,
+        "logical_tick": 28110,
+        "directory_records": 47109,
+        "capacity": 1024,
+        "active": 0,
+        "peak_active": 789,
+        "expansions": 0,
+        "launched": 40586,
+        "recycled": 40586,
+        "hybrid_records": 15910,
+        "committed_while_locally_full": 3191
+      }
+    ],
+    "trace_started_wall": 1795889913.9868524,
+    "release_elapsed": 300.0111340098083
+  },
+  "extended_fire": {
+    "stage": "complete",
+    "periods": 55,
+    "shot_checks": [
+      {
+        "begin_seconds": 0.7173316068947315,
+        "end_seconds": 2.8317115046083927,
+        "ciws": 297,
+        "single_barrel": 28
+      },
+      {
+        "begin_seconds": 61.2218127027154,
+        "end_seconds": 63.32998090237379,
+        "ciws": 270,
+        "single_barrel": 30
+      },
+      {
+        "begin_seconds": 121.7192498035729,
+        "end_seconds": 123.84364550560713,
+        "ciws": 297,
+        "single_barrel": 30
+      },
+      {
+        "begin_seconds": 182.2072228938341,
+        "end_seconds": 184.33460859581828,
+        "ciws": 270,
+        "single_barrel": 31
+      },
+      {
+        "begin_seconds": 242.7312005907297,
+        "end_seconds": 244.83720849081874,
+        "ciws": 270,
+        "single_barrel": 29
+      },
+      {
+        "begin_seconds": 292.2163642719388,
+        "end_seconds": 294.3591402731836,
+        "ciws": 297,
+        "single_barrel": 30
+      }
+    ],
+    "released_shots": {
+      "Xuntian.AirGuns": 0,
+      "Xuntian.SingleBarrel": 0
+    },
+    "samples": [
+      {
+        "seconds": 0.04582680016756058,
+        "wall": 1795890240.5846045,
+        "logical_tick": 9213,
+        "directory_records": 20171,
+        "capacity": 1024,
+        "active": 32,
+        "peak_active": 801,
+        "expansions": 0,
+        "launched": 12276,
+        "recycled": 12244,
+        "hybrid_records": 65,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": 0.31,
+          "working_set_bytes": 7833477120,
+          "private_commit_bytes": 12898656256
+        },
+        "logic_process": {
+          "time_difference_seconds": 0.31,
+          "working_set_bytes": 3470852096,
+          "private_commit_bytes": 3462524928
+        }
+      },
+      {
+        "seconds": 30.00177450478077,
+        "wall": 1795890270.5445251,
+        "logical_tick": 11012,
+        "directory_records": 26134,
+        "capacity": 1024,
+        "active": 752,
+        "peak_active": 801,
+        "expansions": 0,
+        "launched": 16923,
+        "recycled": 16171,
+        "hybrid_records": 778,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": 0.12,
+          "working_set_bytes": 7788822528,
+          "private_commit_bytes": 12897456128
+        },
+        "logic_process": {
+          "time_difference_seconds": 0.12,
+          "working_set_bytes": 3635458048,
+          "private_commit_bytes": 3624185856
+        }
+      },
+      {
+        "seconds": 60.04345130175352,
+        "wall": 1795890300.5857205,
+        "logical_tick": 12814,
+        "directory_records": 32035,
+        "capacity": 1024,
+        "active": 565,
+        "peak_active": 801,
+        "expansions": 0,
+        "launched": 21447,
+        "recycled": 20882,
+        "hybrid_records": 604,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.13,
+          "working_set_bytes": 7953231872,
+          "private_commit_bytes": 13168390144
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.13,
+          "working_set_bytes": 3823927296,
+          "private_commit_bytes": 3852824576
+        }
+      },
+      {
+        "seconds": 90.00297620147467,
+        "wall": 1795890330.5492766,
+        "logical_tick": 14612,
+        "directory_records": 37894,
+        "capacity": 1024,
+        "active": 786,
+        "peak_active": 815,
+        "expansions": 0,
+        "launched": 25936,
+        "recycled": 25150,
+        "hybrid_records": 853,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.26,
+          "working_set_bytes": 8178548736,
+          "private_commit_bytes": 13322870784
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.26,
+          "working_set_bytes": 3994685440,
+          "private_commit_bytes": 4011950080
+        }
+      },
+      {
+        "seconds": 120.02442160621285,
+        "wall": 1795890360.56413,
+        "logical_tick": 16413,
+        "directory_records": 43965,
+        "capacity": 1024,
+        "active": 676,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 30630,
+        "recycled": 29954,
+        "hybrid_records": 735,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.48,
+          "working_set_bytes": 8417144832,
+          "private_commit_bytes": 13515091968
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.48,
+          "working_set_bytes": 4172935168,
+          "private_commit_bytes": 4198043648
+        }
+      },
+      {
+        "seconds": 150.01140370219946,
+        "wall": 1795890390.5488186,
+        "logical_tick": 18212,
+        "directory_records": 49790,
+        "capacity": 1024,
+        "active": 712,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 35069,
+        "recycled": 34357,
+        "hybrid_records": 767,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": 0.38,
+          "working_set_bytes": 8675758080,
+          "private_commit_bytes": 13943873536
+        },
+        "logic_process": {
+          "time_difference_seconds": 0.38,
+          "working_set_bytes": 4349267968,
+          "private_commit_bytes": 4366221312
+        }
+      },
+      {
+        "seconds": 180.02593840286136,
+        "wall": 1795890420.5784185,
+        "logical_tick": 20013,
+        "directory_records": 55508,
+        "capacity": 1024,
+        "active": 692,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 39415,
+        "recycled": 38723,
+        "hybrid_records": 733,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": 0.16,
+          "working_set_bytes": 8898744320,
+          "private_commit_bytes": 14120574976
+        },
+        "logic_process": {
+          "time_difference_seconds": 0.16,
+          "working_set_bytes": 4513853440,
+          "private_commit_bytes": 4525330432
+        }
+      },
+      {
+        "seconds": 210.03260219469666,
+        "wall": 1795890450.5788527,
+        "logical_tick": 21814,
+        "directory_records": 61510,
+        "capacity": 1024,
+        "active": 804,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 44058,
+        "recycled": 43254,
+        "hybrid_records": 857,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.09,
+          "working_set_bytes": 9116856320,
+          "private_commit_bytes": 14280474624
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.09,
+          "working_set_bytes": 4693401600,
+          "private_commit_bytes": 4701835264
+        }
+      },
+      {
+        "seconds": 240.02521229162812,
+        "wall": 1795890480.5667546,
+        "logical_tick": 23613,
+        "directory_records": 67343,
+        "capacity": 1024,
+        "active": 636,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 48457,
+        "recycled": 47821,
+        "hybrid_records": 678,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.31,
+          "working_set_bytes": 9328967680,
+          "private_commit_bytes": 14439968768
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.31,
+          "working_set_bytes": 4893544448,
+          "private_commit_bytes": 4936732672
+        }
+      },
+      {
+        "seconds": 270.0225726850331,
+        "wall": 1795890510.5618436,
+        "logical_tick": 25413,
+        "directory_records": 73229,
+        "capacity": 1024,
+        "active": 644,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 53107,
+        "recycled": 52463,
+        "hybrid_records": 683,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.5,
+          "working_set_bytes": 9579827200,
+          "private_commit_bytes": 14946541568
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.5,
+          "working_set_bytes": 5055299584,
+          "private_commit_bytes": 5087891456
+        }
+      },
+      {
+        "seconds": 300.00028797239065,
+        "wall": 1795890540.5482824,
+        "logical_tick": 27212,
+        "directory_records": 79182,
+        "capacity": 1024,
+        "active": 731,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 57643,
+        "recycled": 56912,
+        "hybrid_records": 786,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": 0.32,
+          "working_set_bytes": 9926270976,
+          "private_commit_bytes": 15326134272
+        },
+        "logic_process": {
+          "time_difference_seconds": 0.32,
+          "working_set_bytes": 5232685056,
+          "private_commit_bytes": 5264396288
+        }
+      },
+      {
+        "seconds": 315.01845716685057,
+        "wall": 1795890555.5594165,
+        "logical_tick": 28113,
+        "directory_records": 80423,
+        "capacity": 1024,
+        "active": 14,
+        "peak_active": 837,
+        "expansions": 0,
+        "launched": 58127,
+        "recycled": 58113,
+        "hybrid_records": 26,
+        "committed_while_locally_full": 0,
+        "rendering_process": {
+          "time_difference_seconds": -0.31,
+          "working_set_bytes": 9977380864,
+          "private_commit_bytes": 15327051776
+        },
+        "logic_process": {
+          "time_difference_seconds": -0.31,
+          "working_set_bytes": 5273280512,
+          "private_commit_bytes": 5306421248
+        }
+      }
+    ],
+    "trace_started_wall": 1795890521.4791536,
+    "release_elapsed": 300.00028797239065,
+    "rendering_process_peak": {
+      "working_set": 10097782784,
+      "private_commit": 15901687808
+    },
+    "late_cpu_window": {
+      "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022841-B63105A2/report.json",
+      "gt_ms": {
+        "available": true,
+        "status": "measured",
+        "samples": 311,
+        "mean_ms": 16.06460868167545,
+        "p95_ms": 20.577000000002954,
+        "peak_ms": 23.636899999985417,
+        "total_ms": 4996.093300001065,
+        "scope_ms_per_second": 999.9616715206172
+      },
+      "raw_frames": {
+        "ticks": 311,
+        "gt33": 0,
+        "gt50": 0,
+        "gt16": 110
+      },
+      "cpu_window_seconds": 4.996284800000012,
+      "directory_first_last": [
+        75442,
+        76397
+      ],
+      "lifecycle_ms_per_frame": 0.02653601286799607,
+      "lifecycle_calls": 38649,
+      "top_game_thread_self": [
+        {
+          "name": "GuLiSlate_OwnerEditor_Prepass",
+          "self_ms_per_frame": 1.7881315112531908,
+          "calls": 311
+        },
+        {
+          "name": "Slate_PaintSlowPath",
+          "self_ms_per_frame": 1.5150636655908445,
+          "calls": 933
+        },
+        {
+          "name": "UWorld_Tick",
+          "self_ms_per_frame": 0.7113630225155827,
+          "calls": 622
+        },
+        {
+          "name": "GuLiHybrid_NetworkTick",
+          "self_ms_per_frame": 0.4778099678519524,
+          "calls": 311
+        },
+        {
+          "name": "GuLiHybrid_WorldReady",
+          "self_ms_per_frame": 0.44739421221652487,
+          "calls": 622
+        },
+        {
+          "name": "GuLiSceneUI_Update",
+          "self_ms_per_frame": 0.403163987141909,
+          "calls": 311
+        },
+        {
+          "name": "NS_WingmanFlightTrail",
+          "self_ms_per_frame": 0.3509218649660953,
+          "calls": 12626
+        },
+        {
+          "name": "GuLiCombatEffects_Presentation",
+          "self_ms_per_frame": 0.3303263665867334,
+          "calls": 311
+        },
+        {
+          "name": "ProcessUntilTasksComplete",
+          "self_ms_per_frame": 0.3205752411620112,
+          "calls": 2177
+        },
+        {
+          "name": "GuLiSim_ObjectFamily",
+          "self_ms_per_frame": 0.29858456590995386,
+          "calls": 14804
+        },
+        {
+          "name": "ABP_GroundMech_A4B2_C",
+          "self_ms_per_frame": 0.27542893891534226,
+          "calls": 2448
+        },
+        {
+          "name": "GuLiProjectilePool_WorldSweep",
+          "self_ms_per_frame": 0.267300643087123,
+          "calls": 106007
+        }
+      ],
+      "foreground_frames": 312,
+      "directory_effects_by_family": {
+        "effect/linear/damage/11:player/ship/15:Xuntian.AirGuns/15:Xuntian.AirGuns": {
+          "total": 32962,
+          "alive": 487,
+          "dead": 0,
+          "destroyed": 32475
+        },
+        "effect/linear/damage/11:player/ship/20:Xuntian.SingleBarrel/20:Xuntian.SingleBarrel": {
+          "total": 4615,
+          "alive": 59,
+          "dead": 0,
+          "destroyed": 4556
+        },
+        "effect/linear/damage/28:wingman/ship/group_08/hangar/18:Wingman.MachineGun/9:AirWeapon": {
+          "total": 36275,
+          "alive": 71,
+          "dead": 0,
+          "destroyed": 36204
+        }
+      },
+      "core_queue_gauges": {
+        "core_retry": 0,
+        "core_pending": 7,
+        "core_retained": 3,
+        "core_active": 3,
+        "core_spawn_sources": 3
+      }
+    }
+  },
+  "isolated_slow_frames": {
+    "cycles_start": {
+      "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022301-83F0BB06/report.json",
+      "game_thread_ms": 61.752,
+      "start_in_trace": 126.909205,
+      "end_in_trace": 126.970957,
+      "scopes": 2030,
+      "top_self_ms": [
+        {
+          "scope": "GameThreadWaitForTask",
+          "ms": 50.593,
+          "parents": [
+            "Frame"
+          ]
+        },
+        {
+          "scope": "GuLiSlate_OwnerEditor_Prepass",
+          "ms": 1.597,
+          "parents": [
+            "Slate::Prepass"
+          ]
+        },
+        {
+          "scope": "Slate_PaintSlowPath",
+          "ms": 1.4,
+          "parents": [
+            "GuLiSlate_OwnerEditor_Paint",
+            "GuLiSlate_OwnerGame_Paint",
+            "GuLiSlate_OwnerShared_Paint"
+          ]
+        },
+        {
+          "scope": "GuLiHybrid_NetworkTick",
+          "ms": 0.517,
+          "parents": [
+            "Tick_Core"
+          ]
+        },
+        {
+          "scope": "UWorld_Tick",
+          "ms": 0.485,
+          "parents": [
+            "Tick_Engine"
+          ]
+        },
+        {
+          "scope": "NS_WingmanFlightTrail",
+          "ms": 0.334,
+          "parents": [
+            "ProcessUntilTasksComplete",
+            "WingmanFlightTrail"
+          ]
+        },
+        {
+          "scope": "appCompressMemoryZLIB",
+          "ms": 0.265,
+          "parents": [
+            "FCompression::CompressMemory"
+          ]
+        },
+        {
+          "scope": "GuLiSceneUI_Update",
+          "ms": 0.255,
+          "parents": [
+            "GuLiSceneUIWidget /Engine/Transient.UnrealEdEngine_0:GameInstance_0.GuLiSceneUIWidget_0_Tick"
+          ]
+        }
+      ]
+    },
+    "outline": {
+      "report": "D:/UE5.7/PerformanceCaptures/GuLiStrike/20261129-022348-C16BFA10/report.json",
+      "game_thread_ms": 74.945,
+      "start_in_trace": 171.900214,
+      "end_in_trace": 171.97516,
+      "scopes": 2256,
+      "top_self_ms": [
+        {
+          "scope": "GameThreadWaitForTask",
+          "ms": 63.247,
+          "parents": [
+            "Frame"
+          ]
+        },
+        {
+          "scope": "GuLiSlate_OwnerEditor_Prepass",
+          "ms": 1.556,
+          "parents": [
+            "Slate::Prepass"
+          ]
+        },
+        {
+          "scope": "Slate_PaintSlowPath",
+          "ms": 1.375,
+          "parents": [
+            "GuLiSlate_OwnerEditor_Paint",
+            "GuLiSlate_OwnerGame_Paint",
+            "GuLiSlate_OwnerShared_Paint"
+          ]
+        },
+        {
+          "scope": "UWorld_Tick",
+          "ms": 0.511,
+          "parents": [
+            "Tick_Engine"
+          ]
+        },
+        {
+          "scope": "GuLiHybrid_NetworkTick",
+          "ms": 0.441,
+          "parents": [
+            "Tick_Core"
+          ]
+        },
+        {
+          "scope": "GuLiWingman_AdvanceMotion",
+          "ms": 0.315,
+          "parents": [
+            "GuLiSim_ObjectFamily"
+          ]
+        },
+        {
+          "scope": "NS_WingmanFlightTrail",
+          "ms": 0.304,
+          "parents": [
+            "ProcessUntilTasksComplete",
+            "WingmanFlightTrail"
+          ]
+        },
+        {
+          "scope": "GuLiSceneUI_Update",
+          "ms": 0.263,
+          "parents": [
+            "GuLiSceneUIWidget /Engine/Transient.UnrealEdEngine_0:GameInstance_0.GuLiSceneUIWidget_0_Tick"
+          ]
+        }
+      ]
+    }
+  },
+  "functional": {
+    "gun_aim": {
+      "running": false,
+      "holdSeconds": 2.4,
+      "yawDegrees": 40,
+      "releaseWatchSeconds": 8,
+      "settledShots": {
+        "Xuntian.AirGuns": 21,
+        "Xuntian.SingleBarrel": 39
+      },
+      "maxAngularErrorDegrees": 0,
+      "shotsAfterRelease": 0,
+      "passed": true
+    },
+    "gun_aim_early": {
+      "running": false,
+      "holdSeconds": 0.8,
+      "yawDegrees": 40,
+      "releaseWatchSeconds": 15,
+      "settledShots": {
+        "Xuntian.AirGuns": 165,
+        "Xuntian.SingleBarrel": 39
+      },
+      "maxAngularErrorDegrees": 0.601,
+      "shotsAfterRelease": 0,
+      "passed": true
+    },
+    "gun_aim_left": {
+      "running": false,
+      "holdSeconds": 6,
+      "yawDegrees": -45,
+      "releaseWatchSeconds": 8.0,
+      "settledShots": {
+        "Xuntian.AirGuns": 0,
+        "Xuntian.SingleBarrel": 39
+      },
+      "maxAngularErrorDegrees": 0,
+      "shotsAfterRelease": 0,
+      "passed": true
+    },
+    "aim_sample_timing": {
+      "count": 56,
+      "max_same_frame_degrees": 0.3689,
+      "max_polled_degrees": 1.097,
+      "delayed_poll_above_one": 5,
+      "same_projectile_example": {
+        "first": {
+          "slot": "Xuntian.SingleBarrel",
+          "time": 2.2676181085407734,
+          "angle": 0.0,
+          "socket": 12,
+          "distance": 0.0,
+          "start": 699.0833129882812,
+          "world": 703.1367619782686,
+          "sample": 699.0833129882812
+        },
+        "at_poll": 1.097,
+        "poll_time": 2.3344420082867146,
+        "socket": 12
+      },
+      "shots_after_release": 0,
+      "initial_85ms_trial": {
+        "running": false,
+        "holdSeconds": 2.4,
+        "yawDegrees": 40,
+        "settledShots": {
+          "Xuntian.AirGuns": 15,
+          "Xuntian.SingleBarrel": 39
+        },
+        "maxAngularErrorDegrees": 1.329,
+        "shotsAfterRelease": 0,
+        "passed": false,
+        "error": "Traceback (most recent call last):\n  File \"gun_aim_check\", line 100, in tick\nAssertionError: Check settled trajectories and post-release shot counts in the result.\n"
+      }
+    },
+    "per_mount_fire": {
+      "stage": "complete",
+      "short": {
+        "air_23": [
+          0.0181
+        ],
+        "air_20": [
+          0.0181
+        ],
+        "air_40": [
+          0.0181
+        ],
+        "air_22": [
+          0.0181
+        ],
+        "air_41": [
+          0.0181
+        ],
+        "air_35": [
+          0.0181
+        ],
+        "air_27": [
+          0.0181
+        ],
+        "air_21": [
+          0.0181
+        ],
+        "air_14": [
+          0.0181
+        ],
+        "air_36": [
+          0.0181
+        ],
+        "air_32": [
+          0.0181
+        ],
+        "air_33": [
+          0.0181
+        ],
+        "air_17": [
+          0.0181
+        ],
+        "air_31": [
+          0.0181
+        ],
+        "air_16": [
+          0.0181
+        ],
+        "air_39": [
+          0.0181
+        ],
+        "air_34": [
+          0.0181
+        ],
+        "air_38": [
+          0.0181
+        ],
+        "air_30": [
+          0.0181
+        ],
+        "air_26": [
+          0.0181
+        ],
+        "air_15": [
+          0.0181
+        ],
+        "air_37": [
+          0.0181
+        ],
+        "air_19": [
+          0.0181
+        ],
+        "air_29": [
+          0.0181
+        ],
+        "air_25": [
+          0.0181
+        ],
+        "air_28": [
+          0.0181
+        ],
+        "air_24": [
+          0.0181
+        ]
+      },
+      "hold": {
+        "air_31": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276
+        ],
+        "air_29": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_20": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_30": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_34": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_27": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276
+        ],
+        "air_38": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583,
+          4.6236
+        ],
+        "air_39": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221
+        ],
+        "air_28": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164
+        ],
+        "air_23": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164
+        ],
+        "air_35": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221
+        ],
+        "air_14": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164
+        ],
+        "air_21": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164
+        ],
+        "air_33": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252
+        ],
+        "air_32": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276
+        ],
+        "air_22": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583,
+          4.6236
+        ],
+        "air_16": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252
+        ],
+        "air_41": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583
+        ],
+        "air_26": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583,
+          4.6236,
+          4.8259
+        ],
+        "air_36": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_25": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271
+        ],
+        "air_40": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252
+        ],
+        "air_37": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583,
+          4.6236,
+          4.8259
+        ],
+        "air_15": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252
+        ],
+        "air_24": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164,
+          3.8221,
+          4.0271,
+          4.2216,
+          4.4583
+        ],
+        "air_17": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276
+        ],
+        "air_19": [
+          0.0155,
+          0.2157,
+          0.4187,
+          0.6152,
+          0.8198,
+          1.0173,
+          1.2195,
+          1.427,
+          1.6245,
+          1.8148,
+          2.0199,
+          2.2258,
+          2.4169,
+          2.6543,
+          2.8257,
+          3.0248,
+          3.2276,
+          3.4252,
+          3.6164
+        ],
+        "air_10": [
+          0.3874,
+          1.3869,
+          2.383,
+          3.3911,
+          4.4433,
+          5.3836,
+          6.386
+        ],
+        "air_2": [
+          0.4482,
+          1.4551,
+          2.4477,
+          3.4589,
+          4.4583,
+          5.4322,
+          6.4342
+        ],
+        "air_7": [
+          0.4812,
+          1.4917,
+          2.4843,
+          3.4981,
+          4.5289,
+          5.4967,
+          6.4834
+        ],
+        "air_5": [
+          0.4812,
+          1.4917,
+          2.4843,
+          3.4981,
+          4.5289,
+          5.4967,
+          6.4834
+        ],
+        "air_4": [
+          0.5578,
+          1.5487,
+          2.6391,
+          3.5494,
+          4.567,
+          5.5602,
+          6.5546
+        ],
+        "air_8": [
+          0.6152,
+          1.6245,
+          2.6543,
+          3.6164,
+          4.6236,
+          5.624,
+          6.625
+        ],
+        "air_12": [
+          0.6152,
+          1.6245,
+          2.6543,
+          3.6164,
+          4.6236,
+          5.624,
+          6.625
+        ],
+        "air_9": [
+          0.6646,
+          1.6712,
+          2.6974,
+          3.6761,
+          4.6815,
+          5.6769,
+          6.6748
+        ],
+        "air_1": [
+          0.6646,
+          1.6712,
+          2.6543,
+          3.6591,
+          4.6656,
+          5.6625,
+          6.6592
+        ],
+        "air_3": [
+          0.7056,
+          1.705,
+          2.7167,
+          3.7165,
+          4.6999,
+          5.7077,
+          6.715
+        ],
+        "air_11": [
+          0.7361,
+          1.738,
+          2.7385,
+          3.7369,
+          4.7359,
+          5.7473,
+          6.7332
+        ],
+        "air_13": [
+          0.7361,
+          1.738,
+          2.7385,
+          3.7369,
+          4.7359,
+          5.7473,
+          6.7332
+        ],
+        "air_6": [
+          0.7882,
+          1.784,
+          2.7924,
+          3.786,
+          4.792,
+          5.7831,
+          6.789
+        ]
+      },
+      "shortAfterRelease": 0,
+      "holdAfterRelease": 0,
+      "maxFrameSeconds": 0.04306130111217499,
+      "shortHeldSeconds": 0.1962340995669365,
+      "heldSeconds": 7.005545102059841,
+      "ciwsFirstToLastSeconds": [
+        3.2121,
+        4.8104
+      ],
+      "singleFirstSeconds": [
+        0.3874,
+        0.7882
+      ]
+    },
+    "outline_full_reference": {
+      "stage": "complete",
+      "snapshots": [
+        {
+          "phase": "initial",
+          "ready": true,
+          "applied_revision": 4493,
+          "registry_revision": 4493,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "spawned",
+          "ready": true,
+          "applied_revision": 4497,
+          "registry_revision": 4497,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "enemy",
+          "ready": true,
+          "applied_revision": 4500,
+          "registry_revision": 4500,
+          "expected": 214,
+          "actual": 214,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 1
+        },
+        {
+          "phase": "friendly",
+          "ready": true,
+          "applied_revision": 4502,
+          "registry_revision": 4502,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "enemy_again",
+          "ready": true,
+          "applied_revision": 4509,
+          "registry_revision": 4509,
+          "expected": 214,
+          "actual": 214,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 1
+        },
+        {
+          "phase": "view_changed",
+          "ready": true,
+          "applied_revision": 4509,
+          "registry_revision": 4509,
+          "expected": 214,
+          "actual": 214,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 1
+        },
+        {
+          "phase": "view_restored",
+          "ready": true,
+          "applied_revision": 4510,
+          "registry_revision": 4510,
+          "expected": 214,
+          "actual": 214,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 1
+        },
+        {
+          "phase": "mesh_removed",
+          "ready": true,
+          "applied_revision": 4516,
+          "registry_revision": 4516,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "destroyed",
+          "ready": true,
+          "applied_revision": 4518,
+          "registry_revision": 4518,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "respawned",
+          "ready": true,
+          "applied_revision": 4522,
+          "registry_revision": 4522,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        },
+        {
+          "phase": "respawn_enemy",
+          "ready": true,
+          "applied_revision": 4529,
+          "registry_revision": 4529,
+          "expected": 214,
+          "actual": 214,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 1
+        },
+        {
+          "phase": "removed_again",
+          "ready": true,
+          "applied_revision": 4532,
+          "registry_revision": 4532,
+          "expected": 213,
+          "actual": 213,
+          "missing": 0,
+          "extra": 0,
+          "duplicates": 0,
+          "tracked": 0
+        }
+      ]
+    },
+    "outline_history_overflow": {
+      "stage": "complete",
+      "before": {
+        "ready": true,
+        "applied_revision": 4822,
+        "registry_revision": 4822,
+        "expected": 223,
+        "actual": 223,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0,
+        "tracked": 0
+      },
+      "changes_in_one_tick": 520,
+      "after": {
+        "ready": true,
+        "applied_revision": 5342,
+        "registry_revision": 5342,
+        "expected": 223,
+        "actual": 223,
+        "missing": 0,
+        "extra": 0,
+        "duplicates": 0,
+        "tracked": 0
+      }
+    },
+    "core_contracts": {
+      "passed": true,
+      "contracts": {
+        "OrderedAdmittedFlights": true,
+        "BoundedTransactionRetryProgress": true,
+        "AsyncSharedClockAndLazyDirectory": true,
+        "WaitingReceiptDependencyRecovery": true,
+        "FrozenFlightAdmissionAndRequestTime": true,
+        "PendingWorkStaysAtFrozenBoundary": true
+      },
+      "error": null,
+      "full_suite": "existing CommanderActivityPolicy test references retired OwnershipScheduler::Select / ReportLoad, cannot compile",
+      "runtime_log": "ordered callbacks observed 0 1 2 3 4 5 6 7 8 9 10 11 batches=10\nPASS OrderedAdmittedFlights\nPASS BoundedTransactionRetryProgress\nPASS AsyncSharedClockAndLazyDirectory\nPASS WaitingReceiptDependencyRecovery\nPASS FrozenFlightAdmissionAndRequestTime\nPASS PendingWorkStaysAtFrozenBoundary\n"
+    }
+  }
+}

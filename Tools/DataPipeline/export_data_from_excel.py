@@ -971,6 +971,16 @@ def main():
                     if stem == SECONDARY_WORKBOOK else (stem, ws.title)
                 if is_mech:
                     identity_sheet = {"升级表": "Upgrades", "技能表": "Skills"}.get(ws.title, ws.title)
+                if stem == "GuLiStrikeShip" and ws.title == "Parts":
+                    parts = {row['Name']: row for row in rows}
+                    for part_id in ('SC_CIWS', 'SC_Single_Barrel_Turret'):
+                        row = parts.get(part_id, {})
+                        if row.get('PartId') != part_id:
+                            raise SheetError(f"Parts 缺少防空炮部件行 {part_id}")
+                        for field in ('AirFireRateHz', 'AirShotDamage', 'AirTracerLengthScale', 'AirTracerWidthScale'):
+                            value = row.get(field, 0)
+                            if not isinstance(value, (int, float)) or not math.isfinite(value) or value <= 0:
+                                raise SheetError(f"Parts/{part_id}.{field} 必须为有限正数")
                 if stem == "GuLiStrikeShip" and ws.title == "WingmanFlight":
                     for row in rows:
                         speed, turn, margin = (row.get(k, float('nan')) for k in

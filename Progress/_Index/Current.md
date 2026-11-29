@@ -91,6 +91,7 @@
 
 | 工作项 | 模块 | 任务 | 下一步 | 更新 |
 |---|---|---|---|---|
+| [巡天防空炮组接入](../DevelopmentDocumentation/20261128-巡天防空炮组.md) | combat, presentation, ship | 4/4 (100%) | — | 2026-11-29 |
 | [分格血条、飞船爆炸反馈与战斗表现性能](../DevelopmentDocumentation/20261127-分格血条与飞船爆炸反馈.md) | combat, presentation, ship, ui | — | — | 2026-11-28 |
 | [巡天舰腹火炮接入](../DevelopmentDocumentation/20261126-巡天舰腹火炮.md) | combat, presentation, ship, ui | — | — | 2026-11-28 |
 | [巡天飞船 HUD 与 3C 正式接入](../DevelopmentDocumentation/20261126-巡天飞船HUD与3C.md) | combat, presentation, ship, ui | 5/5 (100%) | — | 2026-11-28 |

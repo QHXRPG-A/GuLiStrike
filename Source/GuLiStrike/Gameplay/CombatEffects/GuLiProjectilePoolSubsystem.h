@@ -27,6 +27,8 @@ struct GULISTRIKE_API FGuLiProjectilePoolStats
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 Launched = 0;
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 Recycled = 0;
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 Expansions = 0;
+	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int32 HybridRecords = 0;
+	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 CommittedWhileLocallyFull = 0;
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 Hits = 0;
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 Blocked = 0;
 	UPROPERTY(BlueprintReadOnly, Category="Projectile Pool") int64 CandidateChecks = 0;
@@ -89,7 +91,7 @@ public:
 	/** None selects all pooled projectiles; other kinds select one source domain. */
 	void AppendActiveSnapshot(TArray<FGuLiCombatEffectState>& OutStates, EGuLiTargetKind SourceKind = EGuLiTargetKind::None) const;
 	void Step(float ServerTime);
-	UFUNCTION(BlueprintPure, Category="Projectile Pool") FGuLiProjectilePoolStats GetStats() const { return Stats; }
+	UFUNCTION(BlueprintPure, Category="Projectile Pool") FGuLiProjectilePoolStats GetStats() const;
 	UFUNCTION(BlueprintPure, Category="Projectile Pool") int32 GetActiveCount() const { return ActiveSlots.Num(); }
 	FGuLiPooledProjectileStateEvent OnState;
     FGuLiGroundWeaponHitEvent OnGroundWeaponHit;
@@ -130,6 +132,7 @@ private:
 		float PreviousTime = 0;
 	};
 	bool Matches(FGuLiProjectilePoolHandle Handle) const;
+	void RemoveActiveSlot(FGuLiProjectilePoolHandle Handle);
 	void Grow(int32 Count);
 	void Clear();
 	void BuildSpatialIndex(float Now, const FSimulationHistory& History);

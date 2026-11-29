@@ -1,0 +1,173 @@
+{
+  "schema": "guli-xuntian-airgun-held-fire/v1",
+  "build": {
+    "elapsed_seconds": 21.96,
+    "exit_code": 0,
+    "target": "GuLiStrikeEditor Win64 Development",
+    "engine": "D:/UnrealEngine-5.7",
+    "ubt_seconds": 20.12,
+    "actions": [
+      "[1/4] Compile [x64] GuLiXuntianAirGun.cpp",
+      "[2/4] Link [x64] UnrealEditor-GuLiStrike.lib",
+      "[3/4] Link [x64] UnrealEditor-GuLiStrike.dll",
+      "[4/4] WriteMetadata GuLiStrikeEditor.target [NoUba]"
+    ],
+    "build_ids": {
+      "engine": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "project": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "UnrealMCPython": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "Tripo3DUEBridge-UE5.7-Win64": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "UnrealMCP": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "GuLiFrameProfiler": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "VibeUE": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "GuLiMapAuthoring": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6"
+    },
+    "module_sha256": "cd18d0eb2030775713ed15d876cbcefa4a723538d1d1f933d18a65f334157576"
+  },
+  "map": "/Game/Maps/LVL_CommanderMassPrototype",
+  "scenario": "无双·巡天 / 僚机对空",
+  "method": "按一次持续 15 秒；按对局中新出现的弹丸 ID 分炮型计数，每格 3 秒。松开继续计数约 2 秒。",
+  "source_sheet": "data/Excel/GuLiStrikeShip.xlsx / Parts",
+  "import": {
+    "success": true,
+    "rows": 18,
+    "width_scales": [
+      3,
+      8
+    ],
+    "single_length_scale": 2,
+    "manifests": {
+      "refresh_required": false
+    },
+    "pid": 4212
+  },
+  "readback": {
+    "pid": 50632,
+    "map": "/Game/Maps/UEDPIE_0_LVL_CommanderMassPrototype.LVL_CommanderMassPrototype",
+    "pawn": "BP_CombatAvatarFly01_C",
+    "table": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "row_count": 18,
+    "base": {
+      "effect": "/Game/GuLiStrike/FX/WingmanWeapons/NS_WingmanLaserPool_SmallBatches.NS_WingmanLaserPool_SmallBatches",
+      "width_cm": 10.0,
+      "length_cm": 600.0
+    },
+    "guns": {
+      "SC_CIWS": {
+        "core_width_cm": 30.0,
+        "length_cm": 150.0,
+        "interval_seconds": 0.2,
+        "damage": 10,
+        "burst_seconds": [
+          3,
+          5
+        ],
+        "first_delay_seconds": [
+          0,
+          0
+        ]
+      },
+      "SC_Single_Barrel_Turret": {
+        "core_width_cm": 80.0,
+        "length_cm": 1200.0,
+        "interval_seconds": 1.499999250000375,
+        "damage": 250,
+        "burst_seconds": [
+          0,
+          0
+        ],
+        "first_delay_seconds": [
+          0.3,
+          0.8
+        ]
+      }
+    },
+    "stations_cm": {
+      "XuntianHUD_Start": [
+        -40000.0,
+        12000.0,
+        18899.977111467128
+      ],
+      "XuntianHUD_Level": [
+        -12000.0,
+        16000.0,
+        18899.977111467128
+      ]
+    },
+    "success": true
+  },
+  "before": {
+    "status": "done",
+    "pid": 4212,
+    "map": "/Game/Maps/UEDPIE_0_LVL_CommanderMassPrototype.LVL_CommanderMassPrototype",
+    "pawn": "BP_CombatAvatarFly01_C_0",
+    "bin_seconds": 3,
+    "hold_seconds": 15,
+    "bins": {
+      "Xuntian.AirGuns": [
+        403,
+        145,
+        0,
+        0,
+        0
+      ],
+      "Xuntian.SingleBarrel": [
+        24,
+        26,
+        26,
+        26,
+        26
+      ]
+    },
+    "after_release": {
+      "Xuntian.AirGuns": 0,
+      "Xuntian.SingleBarrel": 0
+    },
+    "ground_samples": 0,
+    "air_samples": 16,
+    "measured_hold_seconds": 15.082,
+    "post_release_seconds": 2.219
+  },
+  "after": {
+    "status": "done",
+    "pid": 50632,
+    "map": "/Game/Maps/UEDPIE_0_LVL_CommanderMassPrototype.LVL_CommanderMassPrototype",
+    "pawn": "BP_CombatAvatarFly01_C_0",
+    "bin_seconds": 3,
+    "hold_seconds": 15,
+    "bins": {
+      "Xuntian.AirGuns": [
+        351,
+        135,
+        0,
+        0,
+        297
+      ],
+      "Xuntian.SingleBarrel": [
+        22,
+        13,
+        0,
+        0,
+        26
+      ]
+    },
+    "after_release": {
+      "Xuntian.AirGuns": 97,
+      "Xuntian.SingleBarrel": 8
+    },
+    "ground_samples": 0,
+    "air_samples": 19,
+    "measured_hold_seconds": 15.041,
+    "post_release_seconds": 2.246
+  },
+  "runtime_manifest_sha256": {
+    "200": "23ed957d7eb2f047c9edc0ff09f70a53353498399cd667070453309ede4841b6",
+    "600": "5d35745279e6989c1faf375815f228ec3dd3b32c8ae71ea8a219b784b1f52cd7",
+    "NoSurvivors": "988f94c9a0593b7860473dd50f5037d8ed01e5e86fc8c482bb60ce637852e03e"
+  },
+  "hold_check": {
+    "all_three_late_windows_have_ciws": false,
+    "no_new_ids_after_release": false,
+    "interpretation": "第 12–15 秒再次观测到近防炮弹。两种炮在第 6–12 秒均无新 ID，松键后仍出现新 ID。此记录无法确定实际出膛时刻或其他输入。"
+  }
+}

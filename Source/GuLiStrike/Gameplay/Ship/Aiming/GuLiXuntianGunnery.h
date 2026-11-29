@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "Battle/Combat/GuLiCombatDamageLedger.h"
+#include "Gameplay/Ship/Aiming/GuLiXuntianAirGun.h"
 #include "GuLiXuntianGunnery.generated.h"
 
 class AGuLiStrikeShip;
@@ -52,6 +53,10 @@ struct FGuLiXuntianMount : FGuLiXuntianBoreGeometry
     double BoreDistance = 0;
     int32 Barrel = 0;
     FGuLiXuntianSalvoClock Salvo;
+    GuLiXuntianAirGun::FProfile AirGun;
+    // Local trigger state. Only the interval until the next permitted shot survives a pilot handoff.
+    double NextAirShot = 0, AirBurstEnd = 0;
+    bool bAirStartedThisPress = false;
     bool bGround = false, bReachable = false;
 };
 
@@ -76,8 +81,6 @@ struct FGuLiXuntianBatteryState
     FVector Point = FVector::ZeroVector;
     float MinAngle = 45, MaxAngle = 90;
     bool bGround = false, bHasAim = false;
-    double Cooldown = 0;
-    int32 NextAir = 0, NextGround = 0;
     TArray<FBore> Bores;
     void SerializeAim(FGuLiHybridStateArchive& Ar);
     void Serialize(FGuLiHybridStateArchive& Ar, bool bHasSalvos);
@@ -104,7 +107,7 @@ public:
     static bool ValidLimits(float MinDeg, float MaxDeg);
     static bool Covers(const FVector& HullLocalDirection, float MinDeg, float MaxDeg);
     static bool BindRangeHull(FGuLiHybridManifestData& Data,FString& Error);
-    static bool AddManifestRules(const UGuLiShipBuildCatalog& Catalog, FGuLiHybridManifestData& Data, FString& Error);
+    static bool AddManifestRules(const AGuLiStrikeShip& Vessel, const UGuLiShipBuildCatalog& Catalog, FGuLiHybridManifestData& Data, FString& Error);
     void Orbit(FVector2D Delta);
     void Zoom(float Notches);
     void GetCameraView(FMinimalViewInfo& View) const;
@@ -150,13 +153,12 @@ private:
     void RefreshContacts();
     void UpdateGroundHint();
     void OnDamage(const FGuLiDamageFeedback& Feedback);
-    bool FireAir();
+    void AdvanceAir(double Delta, bool bAllowFire);
     bool FireShell(FGuLiXuntianMount& Gun, UGuLiXuntianShellDefinition& Shell);
     void AdvanceBelly(double Delta, bool bAllowFire);
     bool bTrigger = false, bViewStarted = false;
-    double Boom = 9100, Cooldown = 0, NextContacts = 0, NextHint = 0;
+    double Boom = 9100, AirTime = 0, NextContacts = 0, NextHint = 0;
     uint32 SeenLoadout = MAX_uint32;
-    int32 NextAir = 0, NextGround = 0;
     int64 CardRevision = -1;
     TArray<FGuLiXuntianMount> Mounts;
     TArray<int32> BellyMounts;

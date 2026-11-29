@@ -8,6 +8,7 @@
 #include "Commander/Orders/GuLiUnitTaskSubsystem.h"
 #include "Gameplay/CombatEffects/GuLiCombatEffectReplicationComponent.h"
 #include "Gameplay/CombatEffects/GuLiCombatEffectPresentationSubsystem.h"
+#include "Gameplay/CombatEffects/GuLiProjectilePoolSubsystem.h"
 #include "Dom/JsonObject.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
@@ -42,7 +43,26 @@ void UGuLiPerformanceSubsystem::CaptureNetworkSample(bool ObservationOnly)
 	Row->SetNumberField(TEXT("world_seconds"), World->GetTimeSeconds());
 	Row->SetNumberField(TEXT("engine_frame"), double(GFrameCounter));
 	Row->SetNumberField(TEXT("net_mode"), int32(World->GetNetMode()));
-	Row->SetNumberField(TEXT("process_physical_bytes"), double(FPlatformMemory::GetStats().UsedPhysical));
+	const auto Memory=FPlatformMemory::GetStats();
+	Row->SetNumberField(TEXT("process_physical_bytes"), double(Memory.UsedPhysical));
+#if PLATFORM_WINDOWS
+	// Win64 reports the process commit charge (PagefileUsage) in UsedVirtual.
+	Row->SetNumberField(TEXT("process_commit_bytes"),double(Memory.UsedVirtual));
+#endif
+    if (const auto* Pool=World->GetSubsystem<UGuLiProjectilePoolSubsystem>())
+    {
+        const auto Stats=Pool->GetStats();
+        auto Data=MakeShared<FJsonObject>();
+        Data->SetNumberField(TEXT("capacity"),Stats.Capacity);
+        Data->SetNumberField(TEXT("active"),Stats.Active);
+        Data->SetNumberField(TEXT("peak_active"),Stats.PeakActive);
+        Data->SetNumberField(TEXT("expansions"),double(Stats.Expansions));
+        Data->SetNumberField(TEXT("hybrid_records"),Stats.HybridRecords);
+        Data->SetNumberField(TEXT("committed_while_locally_full"),double(Stats.CommittedWhileLocallyFull));
+        Data->SetNumberField(TEXT("launched"),double(Stats.Launched));
+        Data->SetNumberField(TEXT("recycled"),double(Stats.Recycled));
+        Row->SetObjectField(TEXT("projectile_pool"),Data);
+    }
     if (const auto* Session=World->GetGameInstance()->GetSubsystem<UGuLiHybridSessionSubsystem>(); Session)
         Row->SetObjectField(TEXT("hybrid_transport"),Session->GetNetworkCaptureSnapshot());
     if (const auto* Hybrid=World->GetSubsystem<UGuLiHybridWorldSubsystem>())

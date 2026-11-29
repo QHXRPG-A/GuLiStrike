@@ -5,6 +5,7 @@
 #include "Gameplay/CombatEffects/GuLiCombatEffectDefinition.h"
 #include "Gameplay/CombatEffects/GuLiCombatEffectReplicationComponent.h"
 #include "Gameplay/CombatEffects/GuLiFlightEvent.h"
+#include "Gameplay/Ship/Aiming/GuLiXuntianAirGun.h"
 #include "Gameplay/Data/Generated/GuLiVfxIds.h"
 #include "Network/GuLiHybridWorldSubsystem.h"
 #include "Network/GuLiHybridSessionSubsystem.h"
@@ -22,6 +23,7 @@
 #include "Gameplay/Wingman/Private/GuLiHybridWingmanIdentity.h"
 #include "Gameplay/CombatEffects/GuLiLinearFlightContract.h"
 #include "Gameplay/Performance/GuLiHotspotOptions.h"
+#include "Gameplay/Performance/GuLiPerformanceSubsystem.h"
 #include "Battle/Framework/GuLiBattleGameState.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -71,6 +73,24 @@ struct FHopStatus
 };
 struct FRecord
 {
+    int32 PendingLookupGroup() const
+    {
+        if (SourceKind==EGuLiTargetKind::Wingman) return 2;
+        if (SourceKind==EGuLiTargetKind::Ship)
+        {
+            const auto Gun=GuLiXuntianAirGun::FromSlot(Recipe.Context.WeaponBinding.SlotId);
+            if (Gun==GuLiXuntianAirGun::EType::CIWS) return 0;
+            if (Gun==GuLiXuntianAirGun::EType::SingleBarrel) return 1;
+        }
+        return 3;
+    }
+
+    bool IsXuntianAirShot() const
+    {
+        return SourceKind == EGuLiTargetKind::Ship
+            && GuLiXuntianAirGun::FromSlot(Recipe.Context.WeaponBinding.SlotId) != GuLiXuntianAirGun::EType::None;
+    }
+
     FGuLiHybridObjectKey Key,Source,Target,HitTarget;
     FGuLiPooledProjectileLaunch Recipe;
     FGuLiCombatEffectState Geometry,ExplosiveGeometry;
@@ -623,6 +643,29 @@ struct FGuLiHybridProjectileState
         P->ById.Add(V.Key.StableId,V.Handle); return V.Handle;
     }
     uint32 SlotSerial=0;
+    void PresentLocalFlight(const FGuLiCombatEffectState& State, bool bBootstrap = false) const
+    {
+        FGuLiFlightEvent Event;
+        Event.State = State;
+        Event.bBootstrap = bBootstrap;
+        UGuLiCombatEffectReplicationComponent::ApplyHybridFlight(Pool->GetWorld(), Event);
+    }
+
+    bool StartBallistics(FRecord& V)
+    {
+        auto* P = Pool.Get();
+        if (!V.Handle.IsValid()) Reserve(V);
+        const auto Geometry = V.Geometry;
+        V.Handle = P->ActivateLaunch(V.Recipe, V.Team, {}, V.Handle.Slot);
+        if (!V.Handle.IsValid()) return false;
+        auto& Slot = P->Slots[V.Handle.Slot];
+        Slot.HistoryGroup = V.HistoryGroup;
+        Slot.State = Geometry;
+        Slot.State.Phase = EGuLiCombatEffectPhase::Active;
+        Slot.Context = V.Recipe.Context;
+        V.Geometry = Slot.State;
+        return true;
+    }
     void Discard(FRecord& V,const TCHAR* Reason)
     {
         auto* P=Pool.Get(); if (!P) return;
@@ -633,6 +676,16 @@ struct FGuLiHybridProjectileState
         else if(V.SourceKind==EGuLiTargetKind::CommanderSoldier && V.bHit)
         {if(RecentMassShots.Num()>=16)RecentMassShots.RemoveAt(0,1,EAllowShrinking::No);RecentMassShots.Add(V);}
 #endif
+        if (V.IsXuntianAirShot() && P->Matches(V.Handle))
+        {
+            auto Terminal = P->Slots[V.Handle.Slot].State;
+            P->RemoveActiveSlot(V.Handle);
+            Terminal.Phase = EGuLiCombatEffectPhase::Finished;
+            Terminal.EndReason = EGuLiCombatEffectEndReason::Cancelled;
+            ++Terminal.Sequence;
+            PresentLocalFlight(Terminal);
+            V.Handle = {};
+        }
         P->ById.Remove(V.Key.StableId);
         if (P->Slots.IsValidIndex(V.Handle.Slot) && P->Slots[V.Handle.Slot].Generation==V.Handle.Generation
             && P->Slots[V.Handle.Slot].ActiveIndex==INDEX_NONE)
@@ -669,7 +722,9 @@ struct FGuLiHybridProjectileState
             }
             V.bAttackFrozen=true;
         }
-        if (!V.bAdmitted && !bRestoring)
+        if (!V.bAdmitted && V.IsXuntianAirShot() && V.bHit)
+            V.DamageAt = Hybrid->GetObjectLogicalTick(V.Key);
+        if (!V.bAdmitted && !bRestoring && !V.IsXuntianAirShot())
         {
             V.Recipe.ServerTime=FMath::Max(V.Recipe.ServerTime,static_cast<float>(Hybrid->GetLocalLogicalSeconds()));
             V.Geometry.SampleTime=V.Recipe.ServerTime; V.Geometry.EndTime=V.Recipe.ServerTime+FMath::Min(V.Recipe.Lifetime,V.Recipe.MaximumDistance/V.Recipe.Speed);
@@ -701,13 +756,8 @@ struct FGuLiHybridProjectileState
             ActivateExplosive(V);
             return;
         }
-        const auto Private=V.Geometry;
-        V.Handle=P->ActivateLaunch(V.Recipe,V.Team,{},V.Handle.Slot);
+        if (!StartBallistics(V)) { Hybrid->Suspend(TEXT("An admitted flight could not activate its pool slot")); return; }
         Trace(TEXT("activated"),V);
-        if (!V.Handle.IsValid()) { Hybrid->Suspend(TEXT("An admitted flight could not activate its pool slot")); return; }
-        auto& Slot=P->Slots[V.Handle.Slot]; Slot.HistoryGroup=V.HistoryGroup;
-        Slot.State=Private; Slot.State.Phase=EGuLiCombatEffectPhase::Active; Slot.Context=V.Recipe.Context;
-        V.Geometry=Slot.State;
         if (!bRestoring)
         {
             if (!V.bLaunchPublished) V.bLaunchPublished=Publish(V,false);
@@ -819,7 +869,10 @@ struct FGuLiHybridProjectileState
             if (Birth || O.SimulationOwner==LocalPlayer() || Existing->Geometry.Sequence>V.Geometry.Sequence
                 || Existing->ExplosiveGeometry.Sequence>V.ExplosiveGeometry.Sequence) return true;
         }
-        else if (Records.Num()>=GuLiLinearState::MaximumRecords) return false;
+        // Local launch admission can apply backpressure before it submits a request.
+        // This record already has a validated committed identity. Other sources'
+        // pending local shots must not invalidate it or suspend the battle.
+        else if (Records.Num()>=GuLiLinearState::MaximumRecords) ++Pool->Stats.CommittedWhileLocallyFull;
         const float Offset=float(Hybrid->GetLocalLogicalSeconds()-Data.At);
         V.Recipe.ServerTime+=Offset;if (V.Recipe.ScheduledActivationSeconds>0) V.Recipe.ScheduledActivationSeconds+=Offset;
         V.Geometry.StartTime+=Offset;V.Geometry.SampleTime+=Offset;V.Geometry.ActivationTime+=Offset;V.Geometry.EndTime+=Offset;
@@ -838,7 +891,10 @@ struct FGuLiHybridProjectileState
         if (!GuLiNet::LinearFlightRecipe::Decode(std::span<const uint8>(Cap->Data.GetData(),Cap->Data.Num()),Recipe)
             || Recipe.Flight!=GuLiNetBridge::ToCore(O.Key) || Recipe.Source!=GuLiNetBridge::ToCore(O.Parent)
             || Recipe.Admission!=GuLiNetBridge::ToCore(O.SpawnEvent)) return false;
-        return CacheRecord(O,MakeArrayView(Recipe.State.data(),int32(Recipe.State.size())),true);
+        if (CacheRecord(O,MakeArrayView(Recipe.State.data(),int32(Recipe.State.size())),true)) return true;
+        UE_LOG(LogNet,Error,TEXT("Committed linear flight recipe rejected: id=%s source=%s records=%d epoch=%u"),
+            *O.Key.StableId.ToString(),*O.Parent.StableId.ToString(),Records.Num(),CurrentEpoch());
+        return false;
     }
     void Service(const FGuLiHybridObjectKey* Changed=nullptr)
     {
@@ -846,6 +902,9 @@ struct FGuLiHybridProjectileState
         TRACE_CPUPROFILER_EVENT_SCOPE(GuLiHybrid_LinearFlightService);
         const bool FastPath=GuLiLinearState::FlightServiceFastPath.GetValueOnGameThread()!=0;
         const bool CachedLookup=FastPath && GuLiLinearState::CacheFlightLifecycleLookup.GetValueOnGameThread()!=0;
+        auto* Performance=Pool->GetWorld()->GetSubsystem<UGuLiPerformanceSubsystem>();
+        const bool MeasurePending=CachedLookup && Performance && Performance->IsCapturing();
+        GuLiNet::ObjectLookupCounts PendingLookups[4];
         const FGuid Local=FastPath?LocalPlayer():FGuid{};
         const int32 Depth=ServiceDepth;
         TGuardValue<int32> DepthGuard(ServiceDepth,Depth+1);
@@ -877,10 +936,15 @@ struct FGuLiHybridProjectileState
             { if (!V->bLaunchPublished && !Hybrid->IsBattlePaused()) V->bLaunchPublished=Publish(*V,false); continue; }
             FGuLiHybridObjectState O;
             bool Registered;
+            GuLiNet::ObjectLookupCounts* Counts=nullptr;
+            if (MeasurePending && !V->bAdmitted)
+            {
+                Counts=&PendingLookups[V->PendingLookupGroup()];
+            }
             {
                 TRACE_CPUPROFILER_EVENT_SCOPE(GuLiLinearFlight_ReadLifecycle);
                 Registered=FastPath
-                    ?Hybrid->GetObjectLifecycle(Key,O.SimulationOwner,O.LifeState,CachedLookup?&V->LifecycleLookup:nullptr)
+                    ?Hybrid->GetObjectLifecycle(Key,O.SimulationOwner,O.LifeState,CachedLookup?&V->LifecycleLookup:nullptr,Counts)
                     :Hybrid->GetObjectView(Key,O);
             }
             if (Registered && O.LifeState==GuLiLinearState::Destroyed) {Discard(*V,TEXT("discard-numeric-destroyed"));continue;}
@@ -951,6 +1015,23 @@ struct FGuLiHybridProjectileState
                 R.ExpectedRelationRevision=O.RelationRevision;R.OriginalAt=V->RetirementAt;
                 TRACE_CPUPROFILER_EVENT_SCOPE(GuLiLinearFlight_SubmitRetirement);
                 V->bRetirementSubmitted=Hybrid->SubmitObjectOperationNative(R,{}).IsValid();
+            }
+        }
+        if (MeasurePending)
+        {
+            static const struct {FName Queries,TreeSearches,CachedMisses;} Names[]={
+                {TEXT("Projectile.Pending.CIWS.Queries"),TEXT("Projectile.Pending.CIWS.TreeSearches"),TEXT("Projectile.Pending.CIWS.CachedMisses")},
+                {TEXT("Projectile.Pending.SingleBarrel.Queries"),TEXT("Projectile.Pending.SingleBarrel.TreeSearches"),TEXT("Projectile.Pending.SingleBarrel.CachedMisses")},
+                {TEXT("Projectile.Pending.Wingman.Queries"),TEXT("Projectile.Pending.Wingman.TreeSearches"),TEXT("Projectile.Pending.Wingman.CachedMisses")},
+                {TEXT("Projectile.Pending.Other.Queries"),TEXT("Projectile.Pending.Other.TreeSearches"),TEXT("Projectile.Pending.Other.CachedMisses")}};
+            static_assert(UE_ARRAY_COUNT(Names)==UE_ARRAY_COUNT(PendingLookups));
+            for (int32 Index=0;Index<UE_ARRAY_COUNT(PendingLookups);++Index)
+            {
+                const auto& Counts=PendingLookups[Index];
+                if (!Counts.Queries) continue;
+                Performance->Record(Names[Index].Queries,Counts.Queries);
+                Performance->Record(Names[Index].TreeSearches,Counts.TreeSearches);
+                Performance->Record(Names[Index].CachedMisses,Counts.CachedMisses);
             }
         }
     }
@@ -1065,9 +1146,17 @@ struct FGuLiHybridProjectileState
                     if (!Selected && !V.bAdmitted && !Registered) continue;
                     if (!V.bAdmitted && Registered)
                     {
-                        V.bAdmitted=true; V.Recipe.ServerTime=FMath::Max(Data.At,V.Recipe.ScheduledActivationSeconds);
-                        V.Geometry.SampleTime=V.Recipe.ServerTime;
-                        V.Geometry.EndTime=V.Recipe.ServerTime+FMath::Min(V.Recipe.Lifetime,V.Recipe.MaximumDistance/V.Recipe.Speed);
+                        V.bAdmitted=true;
+                        if (V.IsXuntianAirShot())
+                        {
+                            if (V.bHit) V.DamageAt=Hybrid->GetObjectLogicalTick(V.Key);
+                        }
+                        else
+                        {
+                            V.Recipe.ServerTime=FMath::Max(Data.At,V.Recipe.ScheduledActivationSeconds);
+                            V.Geometry.SampleTime=V.Recipe.ServerTime;
+                            V.Geometry.EndTime=V.Recipe.ServerTime+FMath::Min(V.Recipe.Lifetime,V.Recipe.MaximumDistance/V.Recipe.Speed);
+                        }
                     }
                     if (!Selected) continue;
                     const float Offset=float(Hybrid->GetLocalLogicalSeconds()-Data.At);
@@ -1110,10 +1199,20 @@ struct FGuLiHybridProjectileState
             {
                 if (Objects.Contains(V.Key)) Activate(V,O);
                 if (V.bAdmitted && V.Geometry.Phase==EGuLiCombatEffectPhase::Active && !Publish(V,true)) return false;
-                V.bLaunchPublished=V.Geometry.Phase!=EGuLiCombatEffectPhase::Waiting;
-                V.bTerminalPublished=V.bFinished;
+                // Ship rounds can finish before admission. Their captured publication flags
+                // tell the new owner which flight events still need to reach the peers.
+                if (!V.IsXuntianAirShot())
+                {
+                    V.bLaunchPublished=V.Geometry.Phase!=EGuLiCombatEffectPhase::Waiting;
+                    V.bTerminalPublished=V.bFinished;
+                }
                 if(V.Recipe.GroundAttack.ExplosiveDamage>0 && V.bAdmitted && !V.bExplosiveFinished && !Publish(V,true,true))return false;
                 V.bExplosiveLaunchPublished=V.ExplosiveGeometry.Phase!=EGuLiCombatEffectPhase::Waiting;V.bExplosiveTerminalPublished=V.bExplosiveFinished;
+            }
+            else if (V.IsXuntianAirShot() && !V.bFinished && Objects.Contains(V.Source))
+            {
+                if (!StartBallistics(V)) return false;
+                PresentLocalFlight(V.Geometry, true);
             }
         }
         bRestoring=false; return true;
@@ -1238,6 +1337,13 @@ public:
     {return Restore(Pieces,Objects,Stage);}
 };
 
+FGuLiProjectilePoolStats UGuLiProjectilePoolSubsystem::GetStats() const
+{
+    auto Result=Stats;
+    Result.HybridRecords=HybridState ? HybridState->Records.Num() : 0;
+    return Result;
+}
+
 void UGuLiProjectilePoolSubsystem::InitializeHybrid(FSubsystemCollectionBase& Collection)
 {
     if (!UGuLiNetworkSettings::IsHybrid(GetWorld())) return;
@@ -1354,7 +1460,17 @@ FGuLiProjectilePoolHandle UGuLiProjectilePoolSubsystem::LaunchHybrid(const FGuLi
     // Submit can enter adapter callbacks. Re-find solely for diagnostics rather
     // than dereferencing a possibly relocated TMap value in the trace itself.
     if (const auto* Current=S->Records.Find(Key)) S->Trace(TEXT("submit-return"),*Current);
-    if (auto* Current=S->Records.Find(Key)) return Current->Handle.IsValid()?Current->Handle:S->Reserve(*Current);
+    if (auto* Current=S->Records.Find(Key))
+    {
+        // Capture the physical shot now. A delayed numeric birth authorizes settlement
+        // of this same round without firing it from the old muzzle again.
+        if (Current->IsXuntianAirShot() && !Current->bAdmitted && !Current->bFinished && !Matches(Current->Handle))
+        {
+            if (!S->StartBallistics(*Current)) return {};
+            S->PresentLocalFlight(Current->Geometry);
+        }
+        return Current->Handle.IsValid()?Current->Handle:S->Reserve(*Current);
+    }
     return {};
 }
 void UGuLiProjectilePoolSubsystem::RetireHybrid(const FGuLiCombatEffectState& State,const FGuLiCombatEffectContext& Context,
@@ -1381,6 +1497,13 @@ void UGuLiProjectilePoolSubsystem::RetireHybrid(const FGuLiCombatEffectState& St
     { if (!S->Hybrid->ResolveTarget(*Target,V->HitTarget)) { S->Hybrid->Suspend(TEXT("Flight hit lacks a stable target")); return; } V->bHit=true;V->DamageAt=S->Hybrid->GetObjectLogicalTick(Key); }
     S->FreezeRicochet(*V);
     if (Reason==EGuLiCombatEffectEndReason::Blocked) ++Stats.Blocked;
+    if (V->IsXuntianAirShot() && !V->bAdmitted)
+    {
+        // Keep the local collision result until the ledger can settle the admitted flight.
+        S->PresentLocalFlight(V->Geometry);
+        OnState.Broadcast(V->Geometry,true);
+        return;
+    }
     V->bTerminalPublished=S->Publish(*V,false); OnState.Broadcast(V->Geometry,true);
     // The shared logical step services every record before stepping the pool.
     // Retiring one slot changes only this record; transaction results are applied

@@ -10,6 +10,7 @@
 #include "Network/Private/GuLiHybridReflectedState.h"
 #include "Battle/Framework/GuLiBattleGameState.h"
 #include "Engine/World.h"
+#include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "Gameplay/Units/GuLiExternalControlRegistry.h"
 
 namespace
@@ -148,11 +149,21 @@ public:
         auto& State=P->GetMutableRuntimeState();
         if (auto* Carrier=Hybrid()->FindBoundActor(Record.Parent))
         {State.Carrier.Transform=Carrier->GetActorTransform();State.Carrier.Velocity=Carrier->GetVelocity();State.Carrier.Source.CanonicalEpoch=Epoch();State.Carrier.Source.MoveRevision=uint32(FMath::Max<uint64>(1,Tick));Runtime->CarrierActor=Carrier;}
-        Simulation()->AdvanceHybridAttack(*Runtime,uint32(Record.OwnerEpoch),Tick,double(Tick)/60.);
-        if (!Simulation()->AdvanceIndependentMember(*Runtime,float(Delta*2.),double(Tick)/60.)) {Hybrid()->Suspend(TEXT("Independent Wingman integrator failed"));return;}
-        P->SampleHybridPresentation(Tick, true);
-        P->ObserveHybridSimulation(Tick);
+        {
+            TRACE_CPUPROFILER_EVENT_SCOPE(GuLiWingman_AdvanceAttack);
+            Simulation()->AdvanceHybridAttack(*Runtime,uint32(Record.OwnerEpoch),Tick,double(Tick)/60.);
+        }
+        {
+            TRACE_CPUPROFILER_EVENT_SCOPE(GuLiWingman_AdvanceMotion);
+            if (!Simulation()->AdvanceIndependentMember(*Runtime,float(Delta*2.),double(Tick)/60.)) {Hybrid()->Suspend(TEXT("Independent Wingman integrator failed"));return;}
+        }
+        {
+            TRACE_CPUPROFILER_EVENT_SCOPE(GuLiWingman_SamplePresentation);
+            P->SampleHybridPresentation(Tick, true);
+            P->ObserveHybridSimulation(Tick);
+        }
         if (Tick%6 || Tick==LastPublished) return;
+        TRACE_CPUPROFILER_EVENT_SCOPE(GuLiWingman_PublishMotion);
         FGuLiHybridStateArchive A(700);uint32 Schema=1;A.Value(Schema);auto Pose=P->GetActorTransform();auto Velocity=State.Dynamics.Velocity;
         A.Value(Pose);A.Value(Velocity);TArray<uint8> Bytes;
         if (!A.Finish(Bytes) || !Hybrid()->PublishMotion(Record.Key,Bytes,Velocity.IsZero())) {Hybrid()->Suspend(TEXT("Wingman motion publication failed"));return;}

@@ -5,6 +5,14 @@
 
 enum class EGuLiSceneUISourceKind : uint8 { PawnRing, OutpostHalo, Presentation, OutlineActor };
 enum class EGuLiSceneUIChange : uint8 { Content, Pose, Membership };
+enum class EGuLiSceneUISourceAction : uint8 { Added, Changed, Removed };
+
+struct FGuLiSceneUISourceChange
+{
+	TWeakObjectPtr<UObject> Object;
+	EGuLiSceneUISourceKind Kind;
+	EGuLiSceneUISourceAction Action;
+};
 
 struct FGuLiSceneUISource
 {
@@ -26,6 +34,8 @@ public:
 	void UnregisterSource(const UObject* Source);
 	void NotifyChanged(UObject* Source, EGuLiSceneUIChange Change = EGuLiSceneUIChange::Content);
 	void GetSnapshot(TArray<FGuLiSceneUISource>& Out) const;
+	// Each local view owns its cursor. A new view or one that missed history takes a snapshot.
+	bool GetMembershipChanges(uint64 Since,TArray<FGuLiSceneUISourceChange>& Out) const;
 	uint64 GetSourceRevision(const UObject* Source) const;
     uint64 GetSourceRevision(const UObject* Source,EGuLiSceneUIChange Change) const;
     void GetSourceRevisions(const UObject* Source,uint64& Content,uint64& Pose) const;
@@ -35,12 +45,18 @@ public:
 	uint64 GetDiscoveryIterations() const { return DiscoveryIterations; }
 	UFUNCTION(BlueprintPure, Category="Scene UI|Diagnostics") FString GetRegistryStatsJson() const;
 	static void Notify(UObject* Source, EGuLiSceneUIChange Change = EGuLiSceneUIChange::Content);
+	static void NotifyOutlineMeshesChanged(AActor* Actor);
 private:
 	void ActorSpawned(AActor* Actor);
 	void DiscoverActor(AActor* Actor);
 	void DiscoverPending();
 	UFUNCTION() void ActorEnded(AActor* Actor, EEndPlayReason::Type Reason);
+	void RemoveSources(const UObject* Source,bool bIncludeOwnedComponents);
+	void RecordMembership(const FGuLiSceneUISourceChange& Change);
+	void NotifyChildOutlines(AActor* Parent);
 	TArray<FGuLiSceneUISource> Sources;
+	static constexpr int32 MembershipHistoryLimit=512;
+	TArray<FGuLiSceneUISourceChange> MembershipHistory;
 	TArray<TWeakObjectPtr<AActor>> Pending;
 	FDelegateHandle SpawnHandle;
 	FTimerHandle PendingTimer;

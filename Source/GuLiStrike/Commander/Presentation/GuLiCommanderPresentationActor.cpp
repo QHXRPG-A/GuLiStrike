@@ -490,6 +490,7 @@ void AGuLiCommanderPresentationActor::ConfigureUnitInstanceComponent(
 
 void AGuLiCommanderPresentationActor::InitializeUnitInstanceBatches()
 {
+	UGuLiSceneUISourceRegistry::NotifyOutlineMeshesChanged(this);
 	UnitInstancesByBatch.Reset();
 	UnitInstanceBatchStates.Reset();
 	LoggedMissingUnitBatchTypes.Reset();

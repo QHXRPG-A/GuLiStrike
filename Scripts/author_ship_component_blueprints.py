@@ -196,7 +196,8 @@ def create_parts():
         cdo.set_editor_property('compatible_sockets', row['compatible_sockets'])
         cdo.set_editor_property('part_relative_transform', unreal.Transform())
         cdo.set_editor_property('part_display_name', row['display_name'])
-        cdo.set_editor_property('part_id', unreal.Name('None'))
+        if row['key'] in ('CIWS', 'Single_Barrel_Turret'):
+            cdo.set_editor_property('part_id', 'SC_' + row['key'])
         muzzle_names = [s['name'] for s in visual_migration.mesh_snapshot(unreal.load_asset(row['mesh']))['sockets']]
         if row['weapon']:
             cdo.set_editor_property('muzzle_socket_name', muzzle_names[0] if muzzle_names else unreal.Name('None'))
@@ -228,6 +229,8 @@ def validate_parts():
         assert json.loads(unreal.EditorAssetLibrary.get_metadata_tag(bp, 'GuLi.Spec.Groups')) == row['groups'], row['path']
         if row['weapon']:
             muzzle = cdo.get_editor_property('muzzle_socket_name')
+            if row['key'] in ('CIWS', 'Single_Barrel_Turret'):
+                assert str(cdo.get_editor_property('part_id')) == 'SC_' + row['key'], row['path']
             assert str(muzzle) == 'None' or asset.find_socket(muzzle), row['path']
         result[row['path']] = dict(valid=True, assigned_sockets=len(row['compatible_sockets']),
                                    missing_hull_sockets=[s for s in row['compatible_sockets'] if s not in hull_names])

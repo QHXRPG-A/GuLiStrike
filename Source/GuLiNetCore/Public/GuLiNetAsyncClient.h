@@ -105,9 +105,13 @@ public:
     virtual bool CanRunParallel() const {return false;}
 };
 
-/** Caller-thread lookup only; never serialized and never owns a record.
- * The directory retains exact-life records until its client is destroyed.
- * FindObject validates the client generation and key before reusing the address.
+struct ObjectLookupCounts
+{
+    std::uint64_t Queries=0,TreeSearches=0,CachedMisses=0;
+};
+
+/** Caller-thread lookup only. Positive addresses live for the client generation.
+ * An absent key is valid until a key is inserted in the same directory bucket.
  */
 class ObjectReadCursor
 {
@@ -116,7 +120,9 @@ public:
 private:
     friend class AsyncClientWorld;
     std::uint64_t Generation=0;
+    std::uint64_t MissRevision=0;
     ObjectKey Key;
+    std::uint16_t Bucket=0;
     const ObjectRecord* Record=nullptr;
 };
 
@@ -212,7 +218,7 @@ public:
     /** Current applied record, including tombstones. Missing objects are retried.
      * The returned pointer is for immediate caller-thread reads, not ownership.
      */
-    const ObjectRecord* FindObject(ObjectKey,ObjectReadCursor&) const;
+    const ObjectRecord* FindObject(ObjectKey,ObjectReadCursor&,ObjectLookupCounts* Counts=nullptr) const;
     const ObjectRecord* FindTeamCapability(Team,const std::string&) const;
     const std::map<std::string,std::size_t>& CommanderDefinitions() const;
     const ClientNumericView& NumericState() const;

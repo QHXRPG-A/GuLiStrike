@@ -87,9 +87,7 @@ static bool AppendGroundStartup(UWorld& World,FGuLiHybridManifestData& Data,FStr
 static bool AppendShipStartup(UWorld& World,FGuLiHybridManifestData& Data,FString& Error)
 {
     if (!FGuLiHybridAdapterRegistry::BindDefinition(Data,TEXT("player/ship"),TEXT("ShipPlayer"),Error)) return false;
-    const auto* ModeClass=World.GetWorldSettings()->DefaultGameMode.Get();
-    const auto* Mode=ModeClass?Cast<AGuLiBattleGameMode>(ModeClass->GetDefaultObject()):nullptr;
-    UClass* ShipClass=Mode?Mode->GetConfiguredRolePawnClass(EGuLiCommanderRole::Air):nullptr;
+    UClass* ShipClass=AGuLiBattleGameMode::GetMapRolePawnClass(World,EGuLiCommanderRole::Air);
     const auto* Ship=ShipClass?Cast<AGuLiStrikeShip>(ShipClass->GetDefaultObject()):nullptr;
     const auto* Hull=Ship?Ship->GetHullMeshComponent():nullptr;
     const UStaticMesh* Mesh=Hull?Hull->GetStaticMesh().Get():nullptr;
@@ -113,7 +111,7 @@ static bool AppendShipStartup(UWorld& World,FGuLiHybridManifestData& Data,FStrin
     FGuLiShipCompiledBuildRules UpgradeRules;
     if (!Catalog || !Catalog->Compile(UpgradeRules) || !UpgradeRules.Shared)
     {Error=TEXT("Invalid production Ship upgrade catalog: ")+UpgradeRules.Error;return false;}
-    if (Ship->IsXuntian() && !UGuLiXuntianGunnery::AddManifestRules(*Catalog,Data,Error)) return false;
+    if (Ship->IsXuntian() && !UGuLiXuntianGunnery::AddManifestRules(*Ship,*Catalog,Data,Error)) return false;
     if (!Assembly->ExportHybridCapabilityContracts(Data,Error)) return false;
     auto& UpgradeRule=Data.Rules.AddDefaulted_GetRef();UpgradeRule.Id=Assembly->UpgradeRule.ToString().ToLower();
     UpgradeRule.Kind=EGuLiHybridRuleKind::Upgrade;UpgradeRule.SourceDefinition=UpgradeRule.TargetDefinition=TEXT("player/ship");

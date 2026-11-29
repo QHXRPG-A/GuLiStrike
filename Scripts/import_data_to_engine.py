@@ -34,6 +34,7 @@ import traceback
 import sys
 
 from pathlib import Path
+from runpy import run_path
 import unreal
 
 PROJECT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir()).rstrip("/\\")
@@ -102,6 +103,13 @@ def mark(msg):
         f.write(str(msg) + "\n")
 
 
+def sync_ship_air_gun_rules(preflight=False):
+    root = Path(PROJECT)
+    rows = json.loads((root / 'Data/Json/DT_GuLiStrikeShip_Parts.json').read_bytes())
+    sync = run_path(str(root / 'Scripts/Network/ship_manifests.py'))['sync_air_guns']
+    return sync(root, rows, preflight=preflight)
+
+
 def preflight(manifest, selected):
     """Reject unloaded native schemas/resources before the first DataTable is changed."""
     issues = []
@@ -143,6 +151,8 @@ def preflight(manifest, selected):
         world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
         if world.get_path_name().split('.')[0]!='/Game/Maps/LVL_CommanderMassPrototype':
             raise RuntimeError('Ground tuning also exports its network configuration: open LVL_CommanderMassPrototype before import; no tables changed')
+    if 'DT_GuLiStrikeShip_Parts' in selected:
+        sync_ship_air_gun_rules(preflight=True)
     return {'tables': selected, 'native_schema': 'loaded fields verified', 'models': 'validated when referenced'}
 
 
@@ -247,7 +257,8 @@ def import_table(table_name, table_cfg):
         mark(f"dt-ready created={entry['created']}")
 
         if table_name in {'DT_GuLiStrikeGameTexts_Texts', 'DT_GuLiStrikeGroundHUD_Elements',
-                          'DT_GuLiStrikeRogueCards_Cards', 'DT_GuLiStrikeRogueCards_BarrageCamera', 'DT_GuLiStrikeShip_WingmanFlight'}:
+                          'DT_GuLiStrikeRogueCards_Cards', 'DT_GuLiStrikeRogueCards_BarrageCamera',
+                          'DT_GuLiStrikeShip_Parts', 'DT_GuLiStrikeShip_WingmanFlight'}:
             if dt.get_editor_property('row_struct') != row_struct:
                 raise RuntimeError(f'{table_name}: native row schema differs from the manifest')
             problems = unreal.GuLiDataTableImportLibrary.update_from_json(dt,json.dumps(src_rows,ensure_ascii=False))
@@ -591,7 +602,6 @@ try:
         report['wingman_profiles'] = wire_secondary_wingman_profiles()
 
     if any(e.get('asset') == 'DT_GuLiStrikeVfx_Effects' and e.get('imported') for e in report['tables']):
-        from runpy import run_path
         belly_authoring = run_path(f'{PROJECT}/Scripts/author_xuntian_belly.py')
         report['xuntian_impact_visuals_updated'] = belly_authoring['sync_impact_visuals']()
 
@@ -603,12 +613,18 @@ try:
         mark("ship-assign-begin")
         ship_bp = unreal.load_object(None, SHIP_BP_PATH)
         scdo = unreal.get_default_object(ship_bp.generated_class())
-        for prop_name, dt in imported_dts.items():
-            scdo.set_editor_property(prop_name, dt)
         report["ship_assigned"] = sorted(imported_dts)
-        ship_bp.modify()
-        report["ship_saved"] = bool(unreal.EditorAssetLibrary.save_loaded_asset(ship_bp, False))
+        changed = {prop: dt for prop, dt in imported_dts.items() if scdo.get_editor_property(prop) != dt}
+        if changed:
+            ship_bp.modify()
+            for prop, dt in changed.items():
+                scdo.set_editor_property(prop, dt)
+            if not unreal.EditorAssetLibrary.save_loaded_asset(ship_bp, False):
+                raise RuntimeError("Could not save the ship's table bindings")
+        report["ship_saved"] = bool(changed)
         mark("ship-assigned")
+        if 'part_data_table' in imported_dts:
+            report['ship_air_gun_manifests'] = sync_ship_air_gun_rules()
 
     # --- 游戏侧接线（飞船专属）：部件蓝图 PartId（= 资产名去 BP_ 前缀） ---
     ar = unreal.AssetRegistryHelpers.get_asset_registry()

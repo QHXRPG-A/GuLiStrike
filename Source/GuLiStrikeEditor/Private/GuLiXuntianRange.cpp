@@ -26,6 +26,7 @@ bool GuLiXuntianRange::Prepare(UWorld& World,FGuLiHybridManifestData& Manifest,c
     if (!UGuLiXuntianGunnery::BindRangeHull(Manifest,Error)) return false;
     const TCHAR* Names[]={TEXT("Start"),TEXT("High"),TEXT("Level"),TEXT("Low"),TEXT("Inside"),TEXT("Outside")};
     TArray<FTransform> Stations;
+    TArray<float> StationHealth;
     for (const TCHAR* Name:Names)
     {
         const FName Tag(*(FString(TEXT("GuLi.XuntianHUD."))+Name));
@@ -38,6 +39,15 @@ bool GuLiXuntianRange::Prepare(UWorld& World,FGuLiHybridManifestData& Manifest,c
         }
         if (!Found) { Error=TEXT("缺少巡天试飞标记 ")+Tag.ToString(); return false; }
         Stations.Add(Found->GetActorTransform());
+        float TargetHealth = 0;
+        for (FName ActorTag : Found->Tags)
+        {
+            FString Value = ActorTag.ToString();
+            if (!Value.RemoveFromStart(TEXT("GuLi.XuntianHUD.Health."))) continue;
+            if (TargetHealth != 0 || !LexTryParseString(TargetHealth, *Value) || !FMath::IsFinite(TargetHealth) || TargetHealth <= 0)
+            { Error = TEXT("巡天靶舰血量配置无效 ") + Tag.ToString(); return false; }
+        }
+        StationHealth.Add(TargetHealth);
     }
     auto* Carrier=Manifest.Objects.FindByPredicate([](const auto& O){return O.Definition==TEXT("player/ship") && O.Team==EGuLiTeam::Red;});
     if (!Carrier) {Error=TEXT("巡天红方席位缺失。");return false;}
@@ -47,7 +57,7 @@ bool GuLiXuntianRange::Prepare(UWorld& World,FGuLiHybridManifestData& Manifest,c
     {
         auto& O=Manifest.Objects.AddDefaulted_GetRef();
         O.Key=FGuLiHybridManifest::MakeStableKey(Manifest.MapPackage,EGuLiHybridObjectKind::Ship,FString(TEXT("xuntian/range/"))+Names[I]);
-        O.Definition=TargetDef; O.Health=Health; O.Ordinal=10+I; O.Team=EGuLiTeam::Blue;
+        O.Definition=TargetDef; O.Health=StationHealth[I] > 0 ? StationHealth[I] : Health; O.Ordinal=10+I; O.Team=EGuLiTeam::Blue;
         O.Location=Stations[I].GetLocation(); O.FacingYawDegrees=Stations[I].Rotator().Yaw;
     }
     int32 I=4;

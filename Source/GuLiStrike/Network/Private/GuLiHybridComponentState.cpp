@@ -8,6 +8,7 @@
 #include "Engine/SCS_Node.h"
 #include "ProfilingDebugging/CpuProfilerTrace.h"
 #include "Gameplay/Performance/GuLiHotspotOptions.h"
+#include "Gameplay/Ship/GuLiStrikeShip.h"
 #include "Engine/World.h"
 #include "UObject/UObjectGlobals.h"
 
@@ -287,11 +288,18 @@ bool FGuLiHybridComponentState::Advance(AActor& Actor,uint64 Tick,double Delta,F
     FBindings Bound;if (!Bindings(Actor,Bound,Context,false,true)) return false;
     {
         TRACE_CPUPROFILER_EVENT_SCOPE(GuLiSim_ComponentLogicalCallbacks);
+        [[maybe_unused]] const bool TraceShip=Bound.Num()>0 && Actor.IsA<AGuLiStrikeShip>();
         for (const auto& B:Bound)
         {
             if (!B.Component.IsValid()) return false;
-            if (B.Capability.AdvanceLogical && (!B.Capability.NeedsLogicalAdvance
-                || B.Capability.NeedsLogicalAdvance(*B.Component,Tick))) B.Capability.AdvanceLogical(*B.Component,Tick,Delta);
+            if (!B.Capability.AdvanceLogical) continue;
+            TRACE_CPUPROFILER_EVENT_SCOPE_TEXT_CONDITIONAL(B.Capability.Name,TraceShip);
+            if (B.Capability.NeedsLogicalAdvance)
+            {
+                TRACE_CPUPROFILER_EVENT_SCOPE_CONDITIONAL(GuLiSim_ShipComponentEligibility,TraceShip);
+                if (!B.Capability.NeedsLogicalAdvance(*B.Component,Tick)) continue;
+            }
+            B.Capability.AdvanceLogical(*B.Component,Tick,Delta);
         }
     }
     return true;

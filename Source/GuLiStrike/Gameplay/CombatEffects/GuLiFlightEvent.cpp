@@ -1,4 +1,5 @@
 #include "Gameplay/CombatEffects/GuLiFlightEvent.h"
+#include "Gameplay/Ship/Aiming/GuLiXuntianAirGun.h"
 #include "Serialization/BitReader.h"
 #include "Serialization/BitWriter.h"
 #include "UObject/CoreNet.h"
@@ -81,6 +82,19 @@ bool FGuLiFlightEvent::Serialize(FArchive& Ar)
         if(Type>MAX_uint16 || State.Kind!=EGuLiCombatEffectKind::LinearProjectile || bInstantGroundSegment
             || (bExplosiveFlight && (bHasMuzzle || State.Source.Kind!=EGuLiTargetKind::GroundActor || !FMath::IsFinite(ExplosiveRadius) || ExplosiveRadius<=0)))Ar.SetError();
     }
+	// Each record is bit-length framed. Older ship launches end here without a gun type.
+	if (State.Kind == EGuLiCombatEffectKind::LinearProjectile && State.Source.Kind == EGuLiTargetKind::Ship
+		&& State.Phase != EGuLiCombatEffectPhase::Finished)
+	{
+		using namespace GuLiXuntianAirGun;
+		uint8 Type = static_cast<uint8>(FromSlot(State.SlotId));
+		if (Ar.IsLoading() ? !Ar.AtEnd() : Type != 0)
+		{
+			Ar.SerializeBits(&Type, 2);
+			if (Type == 0 || Type > static_cast<uint8>(EType::SingleBarrel)) Ar.SetError();
+			else if (Ar.IsLoading()) State.SlotId = ToSlot(static_cast<EType>(Type));
+		}
+	}
 	return !Ar.IsError();
 }
 

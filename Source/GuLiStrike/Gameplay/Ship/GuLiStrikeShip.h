@@ -257,6 +257,12 @@ protected:
 	UPROPERTY(EditDefaultsOnly, Category="Ship")
 	TArray<FGuLiStrikeShipDefaultPart> DefaultParts;
 
+	/** 1 installs Group_04, 2 installs the mixed Group_05 battery. */
+	UPROPERTY(EditAnywhere, Category="巡天|防空炮组", meta=(ClampMin="1", ClampMax="2"))
+	int32 StartingAirGunLevel = 2;
+
+	FName GetStartingAirGunGroup() const;
+
 	/** 全部部件类的热切换目录 */
 	UPROPERTY(EditDefaultsOnly, Category="Ship")
 	TArray<TSubclassOf<UGuLiStrikeShipPartComponent>> PartCatalogue;
@@ -457,6 +463,7 @@ public:
 	/** The authored hull mesh whose bounds and sockets define the visible Ship body. */
 	UFUNCTION(BlueprintPure, Category="Ship|Components")
 	UStaticMeshComponent* GetHullMeshComponent() const { return HullMesh; }
+	const UDataTable* GetPartDataTable() const { return PartDataTable; }
 
 	UFUNCTION(BlueprintPure, Category="Ship|Aiming")
 	UGuLiShipAimComponent* GetShipAimComponent() const { return ShipAim; }

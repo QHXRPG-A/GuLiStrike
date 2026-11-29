@@ -216,19 +216,26 @@ struct AsyncClientWorld::State
     std::map<ObjectKey,ObjectRecord> Directory;
     ClientCensusIndex Census;
     // Directory assignments preserve addresses, and retirement retains a tombstone.
-    // This bounded, caller-thread cache never caches a miss or an authority decision.
-    mutable std::array<const ObjectRecord*,4096> ReadCache{};
-    const ObjectRecord* FindRecord(ObjectKey K) const
+    static constexpr std::size_t ReadBucketCount=4096;
+    mutable std::array<const ObjectRecord*,ReadBucketCount> ReadCache{};
+    std::array<std::uint64_t,ReadBucketCount> InsertionRevisions{};
+    static std::uint16_t ReadBucket(const ObjectKey& K)
     {
         std::uint32_t CacheHash=K.Generation^std::uint32_t(K.Kind);
         for (const auto Word:K.StableId.Words) CacheHash=(CacheHash^Word)*16777619u;
         CacheHash^=CacheHash>>16;
-        auto& Cached=ReadCache[CacheHash&(ReadCache.size()-1)];
+        return static_cast<std::uint16_t>(CacheHash&(ReadBucketCount-1));
+    }
+    const ObjectRecord* FindRecord(ObjectKey K,std::uint16_t Bucket,ObjectLookupCounts* LookupCounts=nullptr) const
+    {
+        auto& Cached=ReadCache[Bucket];
         if (Cached && Cached->Grant.Object==K) return Cached;
+        if (LookupCounts) ++LookupCounts->TreeSearches;
         const auto I=Directory.find(K);
         if (I==Directory.end()) return nullptr;
         return Cached=&I->second;
     }
+    const ObjectRecord* FindRecord(ObjectKey K) const {return FindRecord(K,ReadBucket(K));}
     ObjectRecord* FindRecord(ObjectKey K)
     {return const_cast<ObjectRecord*>(std::as_const(*this).FindRecord(K));}
     std::map<std::pair<Team,std::string>,std::set<ObjectKey>> CapabilityIndex;
@@ -758,7 +765,11 @@ void AsyncClientWorld::State::ApplyDelta(ReadDelta D)
         Census.Update(Previous,R);
         if (!Previous || Previous->Grant!=R.Grant) HashDirty=true;
         if (Previous) *Previous=std::move(R);
-        else Directory.emplace(K,std::move(R));
+        else
+        {
+            Directory.emplace(K,std::move(R));
+            ++InsertionRevisions[ReadBucket(K)];
+        }
     }
     }
     {TraceScope NumericScope("GuLiHybrid_ReadNumeric");
@@ -2110,14 +2121,29 @@ const std::string& AsyncClientWorld::DirectoryHash() const
 const std::map<ObjectKey,ObjectRecord>& AsyncClientWorld::Objects() const {return S->Directory;}
 const ClientCensusIndex& AsyncClientWorld::CensusIndex() const {S->CheckMain();return S->Census;}
 const ObjectRecord* AsyncClientWorld::FindObject(ObjectKey K) const {S->CheckMain();return S->FindRecord(K);}
-const ObjectRecord* AsyncClientWorld::FindObject(ObjectKey K,ObjectReadCursor& Cursor) const
+const ObjectRecord* AsyncClientWorld::FindObject(ObjectKey K,ObjectReadCursor& Cursor,ObjectLookupCounts* Counts) const
 {
     S->CheckMain();
-    if (Cursor.Generation==S->Generation && Cursor.Key==K && Cursor.Record) return Cursor.Record;
-    Cursor.Generation=S->Generation;Cursor.Key=K;
-    Cursor.Record=S->FindRecord(K);
-    // ApplyDelta assigns records in place; retirement retains a tombstone.
-    // A different client generation invalidates the address before dereference.
+    if (Counts) ++Counts->Queries;
+    if (Cursor.Generation==S->Generation && Cursor.Key==K)
+    {
+        if (Cursor.Record) return Cursor.Record;
+        if (Cursor.MissRevision==S->InsertionRevisions[Cursor.Bucket])
+        {
+            if (Counts) ++Counts->CachedMisses;
+            return nullptr;
+        }
+    }
+    else
+    {
+        Cursor.Generation=S->Generation;
+        Cursor.Key=K;
+        Cursor.Bucket=State::ReadBucket(K);
+    }
+    // Only insertion can turn an absent exact-life key into a record. ApplyDelta
+    // publishes the bucket revision before running any main-thread observers.
+    Cursor.Record=S->FindRecord(K,Cursor.Bucket,Counts);
+    Cursor.MissRevision=S->InsertionRevisions[Cursor.Bucket];
     return Cursor.Record;
 }
 const ObjectRecord* AsyncClientWorld::FindTeamCapability(Team T,const std::string& Name) const

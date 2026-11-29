@@ -1,0 +1,108 @@
+{
+  "schema": "xuntian-air-gun-tuning-v1",
+  "source": "data/Excel/GuLiStrikeShip.xlsx / Parts",
+  "data": {
+    "SC_CIWS": {
+      "data": {
+        "AirFireRateHz": 5.0,
+        "AirShotDamage": 10.0,
+        "AirTracerLengthScale": 0.25,
+        "AirTracerWidthScale": 1.0,
+        "AirBurstMinSeconds": 3.0,
+        "AirBurstMaxSeconds": 5.0,
+        "AirStartDelayMinSeconds": 0.0,
+        "AirStartDelayMaxSeconds": 0.0
+      },
+      "interval_seconds_from_float": 0.2,
+      "nominal_length_cm": 150.0,
+      "nominal_core_width_cm": 10.0
+    },
+    "SC_Single_Barrel_Turret": {
+      "data": {
+        "AirFireRateHz": 0.6666666666666666,
+        "AirShotDamage": 250.0,
+        "AirTracerLengthScale": 1.0,
+        "AirTracerWidthScale": 4.0,
+        "AirBurstMinSeconds": 0.0,
+        "AirBurstMaxSeconds": 0.0,
+        "AirStartDelayMinSeconds": 0.3,
+        "AirStartDelayMaxSeconds": 0.8
+      },
+      "interval_seconds_from_float": 1.4999999552965178,
+      "nominal_length_cm": 600.0,
+      "nominal_core_width_cm": 40.0
+    }
+  },
+  "source_and_export_sha256": {
+    "data/Excel/GuLiStrikeShip.xlsx": "4e86e90da8e03939f572bf90fb02d28243b785554a5e204edc22a797a95c01e8",
+    "data/Json/DT_GuLiStrikeShip_Parts.json": "1294c5cbdce0651b37e9ca82d76fa26b26edfaa9648961ed7d18cf938dd78338",
+    "data/Json/DT_GuLiStrikeShip_Parts.csv": "654c434578b4bf6dfc4f76f06c407455f92116faaba1c4354157a56ca12cf071",
+    "Source/GuLiStrike/Gameplay/Data/Generated/GuLiStrikeShipTableRows.h": "ed0d90fe3d3aea3c1f092e297807fcf7f1ef9c80f075c050e857cfb366695db3"
+  },
+  "excel_validation": {
+    "tables": 48,
+    "part_rows": 18,
+    "non_air_rows_changed": 0,
+    "json_csv_values_match": true
+  },
+  "native_static": {
+    "uht": "passed",
+    "msvc_zs": [
+      "GuLiBattleGameMode",
+      "GuLiHybridPlayerManifest",
+      "GuLiXuntianAirGun",
+      "GuLiCombatEffectPresentationSubsystem",
+      "GuLiCombatEffectLaserPresentation",
+      "GuLiXuntianGunnery",
+      "GuLiStrikeShip"
+    ]
+  },
+  "scene_before_import": {
+    "map": "/Game/Maps/LVL_CommanderMassPrototype.LVL_CommanderMassPrototype",
+    "default_game_mode": "/Script/GuLiStrike.GuLiCommanderGameMode",
+    "part_table": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "rows": 18,
+    "parts": {
+      "SC_CIWS": {
+        "AirFireRateHz": 5,
+        "AirShotDamage": 10,
+        "AirTracerLengthScale": null,
+        "AirTracerWidthScale": null
+      },
+      "SC_Single_Barrel_Turret": {
+        "AirFireRateHz": 1,
+        "AirShotDamage": 100,
+        "AirTracerLengthScale": null,
+        "AirTracerWidthScale": null
+      }
+    },
+    "catalog": "/Game/GuLiStrike/FX/CommanderWeapons/DA_CommanderCombatEffects.DA_CommanderCombatEffects",
+    "base_length_cm": 600.0,
+    "base_core_width_cm": 10.0,
+    "catalog_vfx_id": 4,
+    "vfx": {
+      "Name": "MachineGunTracer",
+      "Id": 4,
+      "Scale": "(X=1.000000,Y=1.000000,Z=1.000000)",
+      "ResourcePath": "/Game/GuLiStrike/FX/WingmanWeapons/NS_WingmanLaserPool_SmallBatches.NS_WingmanLaserPool_SmallBatches"
+    },
+    "stations_cm": {
+      "XuntianHUD_Start": [
+        -40000.0,
+        12000.0,
+        18899.977111467128
+      ],
+      "XuntianHUD_Level": [
+        -12000.0,
+        16000.0,
+        18899.977111467128
+      ]
+    }
+  },
+  "map_role": {
+    "actor_class": "/Game/GuLiStrike/Ship/BP_CombatAvatarFly01.BP_CombatAvatarFly01_C",
+    "table": "/Game/GuLiStrike/Data/DT_GuLiStrikeShip_Parts.DT_GuLiStrikeShip_Parts",
+    "air_gun_level": 2
+  },
+  "awaiting_fresh_editor": true
+}

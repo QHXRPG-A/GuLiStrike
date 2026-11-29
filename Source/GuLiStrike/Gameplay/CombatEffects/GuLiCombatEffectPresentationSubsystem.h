@@ -51,6 +51,8 @@ struct FGuLiLocalCombatEffect
 	bool bLaunchVisualOffsetResolved = false;
 	int32 NextGunShotOrdinal = 0;
 	int32 LaserSlot = INDEX_NONE;
+	FVector2f LaserScale = FVector2f(1.f, 1.f); // length, core width
+	FLinearColor LaserTintOverride = FLinearColor::Transparent;
 	float LaserMuzzleUntil = 0;
 	float LaserFadeUntil = 0;
 	// Ground trace lives independently of the projectile's terminal state. No wire fields.
@@ -203,6 +205,7 @@ struct FGuLiLaserRenderBlock
 	TArray<FVector2D> Sizes, MuzzleSizes;
 	TArray<FLinearColor> Colors, MuzzleColors;
 	FBox Bounds = FBox(ForceInit);
+	float BoundsPadding = 20.f;
 	bool bVisible = false;
 	TArray<int32> UsedSlots, PreviousUsedSlots;
 	TArray<FGuLiLaserUploadedRow> UploadedRows;
@@ -217,6 +220,7 @@ class GULISTRIKE_API UGuLiCombatEffectPresentationSubsystem : public UTickableWo
 public:
 	virtual bool ShouldCreateSubsystem(UObject* Outer) const override;
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
+	virtual void OnWorldBeginPlay(UWorld& InWorld) override;
 	virtual void Deinitialize() override;
 	virtual void Tick(float DeltaTime) override;
 	virtual bool IsTickable() const override;
@@ -375,6 +379,8 @@ private:
 	TMap<FGuid,FUpgradeReceipt> UpgradeReceipts;
 	TWeakObjectPtr<class AGuLiSoldierStateReplicator> UpgradeRoster;
 	TMap<int32, TArray<int32>> FreeLaserSlots;
+	FLinearColor SingleBarrelLaserTint = FLinearColor(FColor(0xB0,0x8A,0xE8));
+	TMap<FName, FVector2f> XuntianTracerScales;
 	TSet<FGuid> LaserVisualIds;
 	TMap<EGuLiTargetKind, FPoseProvider> PoseProviders;
 	TMap<EGuLiTargetKind, FMuzzleProvider> MuzzleProviders;

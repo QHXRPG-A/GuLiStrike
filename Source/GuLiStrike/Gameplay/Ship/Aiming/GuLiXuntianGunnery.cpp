@@ -8,9 +8,6 @@
 #include "Gameplay/CombatEffects/GuLiCombatEffectRuntimeSubsystem.h"
 #include "Gameplay/CombatEffects/GuLiGroundWarningSubsystem.h"
 #include "Gameplay/Ship/GuLiStrikeWeaponPart.h"
-#include "Gameplay/CombatEffects/GuLiProjectilePoolSubsystem.h"
-#include "Gameplay/Data/Generated/GuLiVfxIds.h"
-#include "Battle/Framework/GuLiBattlePlayerState.h"
 #include "Network/GuLiHybridManifest.h"
 #include "Network/GuLiHybridAdapterRegistry.h"
 #include "Network/Private/GuLiHybridComponentState.h"
@@ -25,8 +22,7 @@
 
 namespace
 {
-struct FBatteryProfile { FName Skill; float Damage, Interval, Speed, TurnRate; };
-const FBatteryProfile Air{TEXT("Xuntian.AirGuns"), 10, .105f, 30500, 43};
+constexpr double AirTurnRate = 43.;
 constexpr double BellyTurnRate = 26.;
 
 FTransform RefBone(const FReferenceSkeleton& Ref, int32 Index)
@@ -93,7 +89,7 @@ bool UGuLiXuntianGunnery::BindRangeHull(FGuLiHybridManifestData& Data,FString& E
     return Class && FGuLiHybridAdapterRegistry::BindDefinition(Data,TEXT("range/xuntian_target"),TEXT("XuntianRangeHull"),Error)
         && FGuLiHybridComponentState::BindDefinitionLayout(Data,TEXT("range/xuntian_target"),*Class,Error);
 }
-bool UGuLiXuntianGunnery::AddManifestRules(const UGuLiShipBuildCatalog& Catalog, FGuLiHybridManifestData& Data, FString& Error)
+bool UGuLiXuntianGunnery::AddManifestRules(const AGuLiStrikeShip& Vessel, const UGuLiShipBuildCatalog& Catalog, FGuLiHybridManifestData& Data, FString& Error)
 {
     auto AddDamage = [&](FName Skill, float Damage) -> FGuLiHybridRuleEntry&
     {
@@ -107,7 +103,16 @@ bool UGuLiXuntianGunnery::AddManifestRules(const UGuLiShipBuildCatalog& Catalog,
         Rule.CooldownTicks = 0;
         return Rule;
     };
-    AddDamage(Air.Skill, Air.Damage);
+    for (FName PartId : {GuLiXuntianAirGun::CIWSPart, GuLiXuntianAirGun::SingleBarrelPart})
+    {
+        GuLiXuntianAirGun::FProfile Profile;
+        if (!Profile.Read(Vessel.PartDataTable, PartId))
+        {
+            Error = TEXT("Missing or invalid Xuntian air gun Parts row: ") + PartId.ToString();
+            return false;
+        }
+        AddDamage(Profile.Slot, Profile.Damage);
+    }
     int32 Count = 0;
     for (const auto& Group : Catalog.Groups)
         for (const auto& Capability : Group.Capabilities)
@@ -131,11 +136,18 @@ bool UGuLiXuntianGunnery::AddManifestRules(const UGuLiShipBuildCatalog& Catalog,
 }
 void UGuLiXuntianGunnery::SetTrigger(bool Down)
 {
+    if (bTrigger == Down) return;
     bTrigger = Down;
-    if (!Down) for (auto& Gun : Mounts) Gun.Salvo.bScheduled = false;
+    if (!Down)
+        for (auto& Gun : Mounts)
+        {
+            Gun.Salvo.bScheduled = false;
+            Gun.bAirStartedThisPress = false;
+        }
 }
 void UGuLiXuntianGunnery::ResetControls()
 {
+    SetTrigger(false);
     for (auto& Gun : Mounts) { Gun.Salvo.bScheduled = false; Gun.Salvo.Remaining = 0; }
     bTrigger = bHasAim = bViewStarted = bGroundHint = bGround = bAimingAtSurface = false;
     ViewPitch = InitialViewPitch;
@@ -163,7 +175,10 @@ void FGuLiXuntianBatteryState::SerializeAim(FGuLiHybridStateArchive& Ar)
 void FGuLiXuntianBatteryState::Serialize(FGuLiHybridStateArchive& Ar, bool bHasSalvos)
 {
     SerializeAim(Ar);
-    Ar.Value(Cooldown); Ar.Value(NextAir); Ar.Value(NextGround);
+    // Ship v8/v9 checkpoints contain the retired whole-bank scheduler ahead of the bores.
+    double OldCooldown = 0;
+    int32 OldAirIndex = 0, OldGroundIndex = 0;
+    Ar.Value(OldCooldown); Ar.Value(OldAirIndex); Ar.Value(OldGroundIndex);
     Ar.Array(Bores,128,[bHasSalvos](auto& A, auto& B)
     {
         A.Value(B.Socket); A.Value(B.Aim); A.Value(B.Barrel);
@@ -175,14 +190,13 @@ void FGuLiXuntianBatteryState::Serialize(FGuLiHybridStateArchive& Ar, bool bHasS
         }
         if (B.Socket.IsNone() || B.Barrel<0 || B.Barrel>=16) A.Reject();
     });
-    if (Cooldown<0 || Cooldown>1 || NextAir<0 || NextAir>=128 || NextGround<0 || NextGround>=128) Ar.Reject();
+    if (OldCooldown<0 || OldCooldown>1 || OldAirIndex<0 || OldAirIndex>=128 || OldGroundIndex<0 || OldGroundIndex>=128) Ar.Reject();
 }
 void UGuLiXuntianGunnery::ReadState(FGuLiXuntianBatteryState& S, bool Full) const
 {
     S.Point=AimPoint; S.MinAngle=GroundMinDepression; S.MaxAngle=GroundMaxDepression;
     S.bGround=bGround; S.bHasAim=bHasAim;
     if (!Full) return;
-    S.Cooldown=Cooldown; S.NextAir=NextAir; S.NextGround=NextGround;
     S.Bores.Reset(Mounts.Num());
     for (const auto& M:Mounts) S.Bores.Add({M.Socket,M.Aim,M.Barrel,M.Salvo});
 }
@@ -190,7 +204,7 @@ void UGuLiXuntianGunnery::RestoreState(const FGuLiXuntianBatteryState& S, bool F
 {
     ApplyRemoteAim(S.Point,S.bGround,S.MinAngle,S.MaxAngle); bHasAim=S.bHasAim;
     if (!Full) return;
-    bTrigger=false; Cooldown=S.Cooldown; NextAir=S.NextAir; NextGround=S.NextGround;
+    SetTrigger(false);
     RestartMountCache(); RefreshMounts();
     for (auto& M:Mounts)
         if (const auto* B=S.Bores.FindByPredicate([&](const auto& E){return E.Socket==M.Socket;}))
@@ -223,6 +237,7 @@ void UGuLiXuntianGunnery::RefreshMounts()
         const FTransform Pivot = RefBone(Ref, Hinge);
         FGuLiXuntianMount Gun;
         Gun.Socket = Entry.SocketName; Gun.Part = Part; Gun.Mesh = Mesh; Gun.bGround = bBelly;
+        if (!bBelly && !Gun.AirGun.Read(Ship()->PartDataTable, Part->PartId)) continue;
         Gun.RestVisual = Mesh->GetRelativeTransform(); Gun.Hinge = Pivot.GetLocation();
         Gun.HingeAxes = Pivot.GetRotation();
         for (int32 Index = 1; Index <= 16; ++Index)
@@ -309,7 +324,7 @@ void UGuLiXuntianGunnery::UpdateGun(FGuLiXuntianMount& G, double Delta)
     Desired=Limit(Desired);
     const FQuat Wanted=FQuat::FindBetweenNormals(LocalRest,G.Frame.InverseTransformVectorNoScale(Desired));
     const double Distance=G.Aim.AngularDistance(Wanted);
-    const double Step=FMath::DegreesToRadians((G.bGround ? BellyTurnRate : Air.TurnRate))*Delta;
+    const double Step=FMath::DegreesToRadians((G.bGround ? BellyTurnRate : AirTurnRate))*Delta;
     G.Aim=FQuat::Slerp(G.Aim,Wanted,Distance>UE_SMALL_NUMBER?FMath::Min(1.,Step/Distance):1.).GetNormalized();
     G.Direction=Limit(G.Frame.TransformVectorNoScale(G.Aim.RotateVector(LocalRest)).GetSafeNormal());
     G.Aim=FQuat::FindBetweenNormals(LocalRest,G.Frame.InverseTransformVectorNoScale(G.Direction));
@@ -362,41 +377,6 @@ void UGuLiXuntianGunnery::Advance(double Delta, bool bAllowFire)
 {
     RefreshMounts();
     for (auto& G : Mounts) UpdateGun(G,Delta);
-    Cooldown = FMath::Max(0.,Cooldown-Delta);
     AdvanceBelly(Delta, bAllowFire);
-    if (bAllowFire && !bGround && bHasAim && bTrigger && Cooldown <= UE_SMALL_NUMBER && FireAir())
-        Cooldown = Air.Interval;
-}
-bool UGuLiXuntianGunnery::FireAir()
-{
-    auto* Pool = GetWorld()->GetSubsystem<UGuLiProjectilePoolSubsystem>();
-    auto* Ledger = GetWorld()->GetSubsystem<UGuLiDamageLedgerSubsystem>();
-    auto* Health = Ship()->GetCombatHealthComponent();
-    const auto* PS = Ship()->GetPlayerState<AGuLiBattlePlayerState>();
-    if (!Pool || !Ledger || !PS || !Health->IsAlive() || !Ship()->CanAcceptServerIntent()) return false;
-    const FBatteryProfile& Profile = Air;
-    int32& Next = NextAir;
-    for (int32 I=0; I<Mounts.Num(); ++I)
-    {
-        const int32 Index = (Next + I) % Mounts.Num();
-        auto& G = Mounts[Index];
-        if (!G.Part.IsValid() || G.bGround || !G.bReachable) continue;
-        FGuLiPooledProjectileLaunch Shot;
-        auto& C = Shot.Context;
-        C.Source = Health->GetTargetHandle();
-        C.Target = Focus; C.MatchEpoch = Ledger->GetMatchEpoch(); C.SkillId = Profile.Skill;
-        C.ShotId = C.RootEventId = FGuid::NewGuid();
-        C.WeaponBinding.MatchEpoch = C.MatchEpoch; C.WeaponBinding.Team = Health->GetCombatTeam();
-        C.WeaponBinding.OwnerPlayerGuid = PS->GetPlayerGuid(); C.WeaponBinding.Domain = EGuLiWeaponDomain::ShipMounted;
-        C.WeaponBinding.SubjectId = TEXT("5002"); C.WeaponBinding.SlotId = Profile.Skill;
-        C.Damage = Profile.Damage; C.LoadoutRevision = Ship()->GetLoadoutRevision();
-        Shot.Position = G.Muzzle; Shot.Direction = G.Direction; Shot.Speed = Profile.Speed;
-        Shot.MaximumDistance = Reach; Shot.Lifetime = Reach / Shot.Speed; Shot.ServerTime = GetWorld()->GetTimeSeconds();
-        Shot.PlayerBulletVfxId = GuLiVfxIds::PlayerBullet;
-        if (!Pool->Launch(Shot).IsValid()) return false;
-        G.Barrel = (G.Barrel + 1) % G.Bores.Num();
-        Next = (Index+1) % Mounts.Num();
-        return true;
-    }
-    return false;
+    AdvanceAir(Delta, bAllowFire);
 }

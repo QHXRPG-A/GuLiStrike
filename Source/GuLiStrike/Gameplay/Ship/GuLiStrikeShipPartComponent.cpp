@@ -57,8 +57,7 @@ void UGuLiStrikeShipPartComponent::DestroyVisualMesh()
 	VisualMeshComponent = nullptr;
 	if (IsValid(Previous))
 	{
-		if (auto* Policy = GetWorld() ? GetWorld()->GetSubsystem<UGuLiCommanderLODSubsystem>() : nullptr)
-			Policy->UnregisterMesh(Previous);
+		UGuLiCommanderLODSubsystem::ForgetMesh(Previous);
 		Previous->DestroyComponent();
 	}
 }

@@ -17,6 +17,7 @@ public:
     virtual UClass* GetDefaultPawnClassForController_Implementation(AController* Controller) override;
     bool EnsureHybridCommanderPawn(APlayerController& Controller);
     UClass* GetConfiguredRolePawnClass(EGuLiCommanderRole AssignedRole) const { return ResolveConfiguredPawnClass(AssignedRole); }
+    static UClass* GetMapRolePawnClass(const UWorld& World, EGuLiCommanderRole Role);
 protected:
     UPROPERTY(EditDefaultsOnly,Category="Battle|Spawning")
     TMap<EGuLiCommanderRole,TSubclassOf<APawn>> RolePawnClasses;

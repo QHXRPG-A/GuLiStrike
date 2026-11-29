@@ -6,6 +6,7 @@
 #include "Network/GuLiNetworkSettings.h"
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
+#include "GameFramework/WorldSettings.h"
 
 AGuLiBattleGameMode::AGuLiBattleGameMode()
 {
@@ -19,6 +20,14 @@ AGuLiBattleGameMode::AGuLiBattleGameMode()
 // Object grants own combat births. Engine login/death callbacks cannot create
 // another carrier, assign a seat or start a local respawn timer.
 void AGuLiBattleGameMode::RestartPlayer(AController*) {}
+
+UClass* AGuLiBattleGameMode::GetMapRolePawnClass(const UWorld& World, EGuLiCommanderRole Role)
+{
+    const auto* Settings = World.GetWorldSettings();
+    const UClass* ModeClass = Settings ? Settings->DefaultGameMode.Get() : nullptr;
+    const auto* Mode = ModeClass ? Cast<AGuLiBattleGameMode>(ModeClass->GetDefaultObject()) : nullptr;
+    return Mode ? Mode->GetConfiguredRolePawnClass(Role) : nullptr;
+}
 
 UClass* AGuLiBattleGameMode::ResolveConfiguredPawnClass(const EGuLiCommanderRole AssignedRole) const
 {

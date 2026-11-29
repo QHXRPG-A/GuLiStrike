@@ -1,5 +1,11 @@
 # GuLiStrike Excel 数据维护
 
+## 巡天防空炮
+
+在 `data/Excel/GuLiStrikeShip.xlsx` 的 `Parts` 表编辑 `SC_CIWS` 和 `SC_Single_Barrel_Turret`。每门炮的 `AirFireRateHz` 为每秒发数，每 1.5 秒一发填 `0.6666666666666666`。`AirShotDamage` 为单发伤害。`AirTracerLengthScale` 和 `AirTracerWidthScale` 分别乘在僚机对空弹的长度和弹芯宽度上。
+
+运行 `python Tools/DataPipeline/export_data_from_excel.py` 后，在主原型地图通过 `Scripts/import_data_to_engine.py` 定向导入 `DT_GuLiStrikeShip_Parts`。导入器核对正式部件表与三份对局清单，伤害变更时重新导出并验证 200、600 和 NoSurvivors 的命中规则。新对局按地图配置的巡天部件表读取弹体尺寸。
+
 ## 僚机飞行性能
 
 在 `data/Excel/GuLiStrikeShip.xlsx` 的 `WingmanFlight` 表编辑 `DefaultWingman`。三个字段分别是最大速度（m/s）、最大转向率（°/s）和机体表面安全余量（m）。默认值为 48、120、10。编队在构造运行配置时将米换算成厘米，攻击动作速度应在编队许可的速度范围内。

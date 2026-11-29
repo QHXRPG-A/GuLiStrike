@@ -4,8 +4,6 @@ Run after importing the Fields, Vfx and Texts tables. Use build_trails=True when
 """
 import csv
 import json
-import os
-import tempfile
 from pathlib import Path
 from runpy import run_path
 import unreal
@@ -109,26 +107,13 @@ def sync_impact_visuals():
 
 
 def export_manifests():
-    dest = ROOT/'Config/Hybrid'
-    verified = {}
-    with tempfile.TemporaryDirectory(dir=dest) as stage:
-        for key,population,trial in [('200',200,False),('600',600,False),('NoSurvivors',600,True)]:
-            filename = 'RuntimeManifest-'+key+'.json'
-            path = Path(stage)/filename
-            result = json.loads(unreal.GuLiHybridAuthoringLibrary.export_runtime_manifest(population,str(path),trial))
-            assert result['success'], result
-            result = json.loads(unreal.GuLiHybridAuthoringLibrary.validate_runtime_manifest(str(path)))
-            assert result['success'], result
-            document=json.loads(path.read_text(encoding='utf-8-sig'))
-            rules = {r['id']:r for r in document['rules']}
-            for tier,base in enumerate([80,100,120],1):
-                field = 'XuntianBellyL'+str(tier)
-                ground=next(r for k,r in rules.items() if k.startswith('settle/effect/runtime/') and k.endswith(field))
-                assert float(ground['damage'])==base and abs(float(rules[ground['id']+'/air']['damage'])-base*.7)<.001, ground
-            verified[filename]=len(rules)
-        for filename in verified:
-            os.replace(Path(stage)/filename,dest/filename)
-    return verified
+    def verify(rules):
+        for tier,base in enumerate([80,100,120],1):
+            field = 'XuntianBellyL'+str(tier)
+            ground=next(r for k,r in rules.items() if k.startswith('settle/effect/runtime/') and k.endswith(field))
+            assert float(ground['damage'])==base and abs(float(rules[ground['id']+'/air']['damage'])-base*.7)<.001, ground
+
+    return run_path(str(ROOT/'Scripts/Network/ship_manifests.py'))['export_manifests'](ROOT, verify)
 
 
 def author(build_trails=False):

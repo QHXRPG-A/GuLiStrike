@@ -76,7 +76,7 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 			Block.Sizes[I]=Block.MuzzleSizes[I]=FVector2D::ZeroVector;
 		}
 		Block.UsedSlots.Reset();
-		Block.Bounds = FBox(ForceInit); Block.bVisible = false;
+		Block.Bounds = FBox(ForceInit); Block.BoundsPadding = 20.f; Block.bVisible = false;
 	}
 	EGuLiTeam LocalTeam = EGuLiTeam::Unassigned;
 	for (FConstPlayerControllerIterator It = GetWorld()->GetPlayerControllerIterator(); It; ++It)
@@ -105,10 +105,11 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 		Visual.RenderLocation = Head;
 		auto& Block = LaserBlocks[Visual.LaserSlot / LaserBlockSize]; const int32 Index = Visual.LaserSlot % LaserBlockSize;
 		const FVector Direction = Visual.bHasPrediction ? FVector(Visual.Prediction.Velocity).GetSafeNormal() : FVector(State.LaunchDirection).GetSafeNormal();
-		const float AuthoredLength = Catalog->LaserLength * Block.BaseScale.X;
+		const float AuthoredLength = Catalog->LaserLength * Block.BaseScale.X * Visual.LaserScale.X;
+		const float CoreWidth = Catalog->LaserCoreWidth * Block.BaseScale.Y * Visual.LaserScale.Y;
 		const float Length = FMath::Min(AuthoredLength, static_cast<float>(FVector::Distance(Head, State.LaunchLocation)));
 		FBox EffectBounds(ForceInit); EffectBounds += Head; EffectBounds += Head-Direction*Length;
-		const float Radius=Catalog->LaserCoreWidth*3.f*Block.BaseScale.Y;
+		const float Radius=CoreWidth*3.f;
 		FGuLiCommanderLODQuery DetailQuery; DetailQuery.Bounds=EffectBounds.ExpandBy(FMath::Max(1.f,Radius));
 		DetailQuery.CurrentLevel=Visual.FlightDetailLevel; DetailQuery.LastChangeWorldSeconds=Visual.FlightDetailChangedAt;
 		FGuLiCommanderLODDecision Detail; Detail.bVisible=true; Detail.TargetLevel=EGuLiCommanderLODLevel::Full;
@@ -118,13 +119,16 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 		const bool bBoltVisible=Detail.bVisible;
 		FVector Muzzle = State.LaunchLocation;
 		FGuLiCombatShotCue Cue; Cue.Source = State.Source; Cue.MuzzleOffset = State.MuzzleOffset;
-		const bool bMuzzleVisible = LocalNow < Visual.LaserMuzzleUntil && ResolveMuzzlePosition(Cue, Muzzle)
+		const bool bMuzzleVisible = LocalNow < Visual.LaserMuzzleUntil
+			&& (State.Source.Kind == EGuLiTargetKind::Ship || ResolveMuzzlePosition(Cue, Muzzle))
 			&& (!bBoltVisible || GuLiClientPresentation::DistanceDetail(GetWorld(), Muzzle) != EGuLiCommanderLODLevel::Minimal)
-			&& IsVisibleBounds(FBox(Muzzle-FVector(Catalog->LaserCoreWidth*3.f*Block.BaseScale.Y+30.f), Muzzle+FVector(Catalog->LaserCoreWidth*3.f*Block.BaseScale.Y+30.f)));
+			&& IsVisibleBounds(FBox(Muzzle-FVector(Radius+30.f), Muzzle+FVector(Radius+30.f)));
 		if (!bBoltVisible && !bMuzzleVisible) continue;
+		Block.BoundsPadding = FMath::Max(Block.BoundsPadding, Radius);
 		Block.UsedSlots.Add(Index);
 		FLinearColor Tint = LocalTeam == EGuLiTeam::Unassigned ? FLinearColor::White
 			: (State.SourceTeam == LocalTeam ? Catalog->FriendlyLaserTint : Catalog->EnemyLaserTint);
+		if (Visual.LaserTintOverride.A > 0) Tint = Visual.LaserTintOverride;
 		const float Fade = bFinished ? FMath::Clamp((Visual.LaserFadeUntil - LocalNow) / 0.04f, 0.0f, 1.0f) : 1.0f;
 		Tint.R *= Catalog->LaserIntensity; Tint.G *= Catalog->LaserIntensity; Tint.B *= Catalog->LaserIntensity; Tint.A = Fade;
 		Block.Directions[Index] = Direction;
@@ -132,7 +136,7 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 		{
 			Block.Positions[Index] = Head - Direction * (Length * 0.5f);
 			// The analytic material's central half is the authored core; the outside supplies a soft halo.
-			Block.Sizes[Index] = FVector2D(Catalog->LaserCoreWidth * 2.0f * Block.BaseScale.Y,
+			Block.Sizes[Index] = FVector2D(CoreWidth * 2.0f,
 				FMath::Max(0.2f * Block.BaseScale.X, Length));
 			Block.Colors[Index] = Tint; Block.Bounds += Head; Block.Bounds += Head - Direction * Length;
 			++Counters.LaserVisible;
@@ -140,7 +144,7 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 		if (bMuzzleVisible)
 		{
 			Block.MuzzlePositions[Index] = Muzzle + Direction * 15.0f;
-			Block.MuzzleSizes[Index] = FVector2D(Catalog->LaserCoreWidth * 3.0f * Block.BaseScale.Y, 6.0f * Block.BaseScale.X);
+			Block.MuzzleSizes[Index] = FVector2D(CoreWidth * 3.0f, 6.0f * Block.BaseScale.X);
 			Block.MuzzleColors[Index] = Tint; Block.MuzzleColors[Index].A = FMath::Clamp((Visual.LaserMuzzleUntil - LocalNow) / Catalog->LaserMuzzleSeconds, 0.0f, 1.0f);
 			Block.Bounds += Muzzle; Block.Bounds += Muzzle + Direction * 30.0f;
 		}
@@ -191,7 +195,7 @@ void UGuLiCombatEffectPresentationSubsystem::UpdateLaserPool(const float Now, co
 		Counters.NiagaraArrayUploads += 7;
 		if (auto* Capture=GetWorld()->GetSubsystem<UGuLiPerformanceSubsystem>()) Capture->Record(TEXT("Laser.ArrayUploads"),7);
 		}
-		const auto Bounds=Block.Bounds.ExpandBy(FMath::Max(Catalog->LaserCoreWidth*3.f*Block.BaseScale.Y,20.f));
+		const auto Bounds=Block.Bounds.ExpandBy(Block.BoundsPadding);
 		if (bActivate || Block.UploadedBounds!=Bounds) { Block.Component->SetSystemFixedBounds(Bounds); Block.UploadedBounds=Bounds; }
 		if (bActivate) Block.Component->Activate(true);
 	}

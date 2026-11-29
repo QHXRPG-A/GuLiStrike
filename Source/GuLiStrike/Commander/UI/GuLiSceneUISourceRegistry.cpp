@@ -29,7 +29,7 @@ void UGuLiSceneUISourceRegistry::Deinitialize()
 	GetWorld()->GetTimerManager().ClearTimer(PendingTimer);
 	for (const auto& Entry : Sources) if (auto* Actor = Cast<AActor>(Entry.Object.Get()))
 		Actor->OnEndPlay.RemoveDynamic(this, &ThisClass::ActorEnded);
-	Sources.Reset(); Pending.Reset(); Super::Deinitialize();
+	Sources.Reset(); MembershipHistory.Reset(); Pending.Reset(); Super::Deinitialize();
 }
 void UGuLiSceneUISourceRegistry::ActorSpawned(AActor* Actor)
 {
@@ -49,6 +49,8 @@ void UGuLiSceneUISourceRegistry::DiscoverActor(AActor* Actor)
 {
 	if (!IsValid(Actor)) return;
 	UGuLiCommanderLODSubsystem::NotifyActorChanged(Actor);
+	// The spawn notification may precede construction of the actor's meshes and health component.
+	NotifyOutlineMeshesChanged(Actor);
 	if (auto* Halo = Actor->FindComponentByClass<UGuLiOutpostPresentationComponent>())
 		RegisterSource(Halo, EGuLiSceneUISourceKind::OutpostHalo);
 }
@@ -60,33 +62,78 @@ void UGuLiSceneUISourceRegistry::DiscoverPending()
 void UGuLiSceneUISourceRegistry::ActorEnded(AActor* Actor, EEndPlayReason::Type)
 {
 	UGuLiCommanderLODSubsystem::ForgetActor(Actor);
-	Sources.RemoveAllSwap([Actor](const FGuLiSceneUISource& S)
-	{ const auto* Component = Cast<UActorComponent>(S.Object.Get()); return S.Object.Get() == Actor || (Component && Component->GetOwner() == Actor) || !S.Object.IsValid(); });
-	++MembershipRevision; ++ContentRevision; ++PoseRevision;
+	NotifyChildOutlines(Actor);
+	RemoveSources(Actor,true);
 }
 void UGuLiSceneUISourceRegistry::RegisterSource(UObject* Source, const EGuLiSceneUISourceKind Kind)
 {
 	if (!IsValid(Source) || Source->IsTemplate() || Source->GetWorld() != GetWorld()) return;
 	if (Sources.ContainsByPredicate([&](const auto& S) { return S.Object.Get() == Source && S.Kind == Kind; })) return;
-	++ContentRevision;Sources.Add({Source,Kind,NextGeneration++,ContentRevision,ContentRevision,PoseRevision}); ++MembershipRevision;
+	++ContentRevision;Sources.Add({Source,Kind,NextGeneration++,ContentRevision,ContentRevision,PoseRevision});
+	RecordMembership({Source,Kind,EGuLiSceneUISourceAction::Added});
 }
 void UGuLiSceneUISourceRegistry::UnregisterSource(const UObject* Source)
 {
-	if (Sources.RemoveAllSwap([Source](const auto& S) { return S.Object.Get() == Source || !S.Object.IsValid(); }))
-	{ ++MembershipRevision; ++ContentRevision; ++PoseRevision; }
+	RemoveSources(Source,false);
+}
+void UGuLiSceneUISourceRegistry::RemoveSources(const UObject* Source,bool bIncludeOwnedComponents)
+{
+	const int32 Removed=Sources.RemoveAll([&](const FGuLiSceneUISource& Entry)
+	{
+		const auto* Object=Entry.Object.Get();
+		const auto* Component=bIncludeOwnedComponents ? Cast<UActorComponent>(Object) : nullptr;
+		if (Object && Object!=Source && (!Component || Component->GetOwner()!=Source)) return false;
+		RecordMembership({Entry.Object,Entry.Kind,EGuLiSceneUISourceAction::Removed});
+		return true;
+	});
+	if (Removed) { ++ContentRevision; ++PoseRevision; }
+}
+void UGuLiSceneUISourceRegistry::RecordMembership(const FGuLiSceneUISourceChange& Change)
+{
+	// Revision 1 is the initial empty registry. Revision 2 occupies slot zero.
+	const int32 Slot=(MembershipRevision-1)%MembershipHistoryLimit;
+	if (MembershipHistory.Num()<MembershipHistoryLimit) MembershipHistory.Add(Change);
+	else MembershipHistory[Slot]=Change;
+	++MembershipRevision;
+}
+bool UGuLiSceneUISourceRegistry::GetMembershipChanges(uint64 Since,TArray<FGuLiSceneUISourceChange>& Out) const
+{
+	Out.Reset();
+	if (!Since || Since>MembershipRevision || MembershipRevision-Since>uint64(MembershipHistory.Num())) return false;
+	Out.Reserve(int32(MembershipRevision-Since));
+	for (;Since<MembershipRevision;++Since) Out.Add(MembershipHistory[(Since-1)%MembershipHistoryLimit]);
+	return true;
+}
+void UGuLiSceneUISourceRegistry::NotifyChildOutlines(AActor* Parent)
+{
+	if (!Parent) return;
+	TArray<AActor*> Children;
+	Parent->GetAllChildActors(Children,true);
+	for (auto* Child:Children)
+		if (Child) RecordMembership({Child,EGuLiSceneUISourceKind::OutlineActor,EGuLiSceneUISourceAction::Changed});
 }
 void UGuLiSceneUISourceRegistry::NotifyChanged(UObject* Source, const EGuLiSceneUIChange Change)
 {
 	if (!IsValid(Source) || Source->IsTemplate() || Source->GetWorld() != GetWorld()) return;
 	if (Change == EGuLiSceneUIChange::Membership)
 	{
-		++MembershipRevision;
-		if (auto* Actor = Cast<AActor>(Source)) UGuLiCommanderLODSubsystem::NotifyActorChanged(Actor);
-		else if (auto* Component = Cast<UActorComponent>(Source)) UGuLiCommanderLODSubsystem::NotifyActorChanged(Component->GetOwner());
+		auto* Actor=Cast<AActor>(Source);
+		if (auto* Component=Cast<UActorComponent>(Source))
+		{
+			Actor=Component->GetOwner();
+			if (Actor) RecordMembership({Actor,EGuLiSceneUISourceKind::OutlineActor,EGuLiSceneUISourceAction::Changed});
+		}
+		if (Actor) UGuLiCommanderLODSubsystem::NotifyActorChanged(Actor);
+		NotifyChildOutlines(Actor);
 	}
 	if (Change == EGuLiSceneUIChange::Pose) ++PoseRevision; else ++ContentRevision;
 	for (auto& Entry : Sources) if (Entry.Object.Get() == Source)
-    {++Entry.Revision;if (Change==EGuLiSceneUIChange::Pose) ++Entry.PoseRevision;else ++Entry.ContentRevision;}
+	{
+		++Entry.Revision;
+		if (Change==EGuLiSceneUIChange::Pose) ++Entry.PoseRevision;else ++Entry.ContentRevision;
+		if (Change==EGuLiSceneUIChange::Membership)
+			RecordMembership({Entry.Object,Entry.Kind,EGuLiSceneUISourceAction::Changed});
+	}
 }
 void UGuLiSceneUISourceRegistry::GetSnapshot(TArray<FGuLiSceneUISource>& Out) const
 {
@@ -96,6 +143,13 @@ void UGuLiSceneUISourceRegistry::Notify(UObject* Source, const EGuLiSceneUIChang
 {
 	if (Source && Source->GetWorld()) if (auto* Registry = Source->GetWorld()->GetSubsystem<UGuLiSceneUISourceRegistry>())
 		Registry->NotifyChanged(Source, Change);
+}
+
+void UGuLiSceneUISourceRegistry::NotifyOutlineMeshesChanged(AActor* Actor)
+{
+	if (!IsValid(Actor) || !Actor->GetWorld()) return;
+	if (auto* Registry=Actor->GetWorld()->GetSubsystem<UGuLiSceneUISourceRegistry>())
+		Registry->RecordMembership({Actor,EGuLiSceneUISourceKind::OutlineActor,EGuLiSceneUISourceAction::Changed});
 }
 
 uint64 UGuLiSceneUISourceRegistry::GetSourceRevision(const UObject* Source) const

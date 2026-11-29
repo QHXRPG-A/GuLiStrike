@@ -1,0 +1,180 @@
+{
+  "work": "WORK-20261128-001",
+  "date": "2026-11-28",
+  "map": "/Game/Maps/LVL_CommanderMassPrototype",
+  "entry": "无双·巡天 → 僚机对空（WingmanRange）",
+  "view": "当前操控巡天的 Hybrid 客户端",
+  "procedure": {
+    "input": "同一场对局、同一艘二级防空装配。按住左键，在空域内向指定方向转动准星，再按住 5 秒，松开后观察约 8 秒。每次结束后复原瞄准方向。",
+    "sources": [
+      "UGuLiXuntianGunnery::SetTrigger / EnhancedInput look action",
+      "每一正式防空挂点的 Socket_1、Socket_2、Socket_3（按实际存在的插槽）",
+      "UGuLiCombatEffectPresentationSubsystem::GetEffectStates"
+    ],
+    "comparison": "只统计新出现的 Xuntian.AirGuns 与 Xuntian.SingleBarrel。对每发弹，在同炮型挂点中找到最靠近出膛位置的炮口，计算方向夹角。以出膛时间、位置和方向组合识别修复前后各次轨迹，另用弹丸 GUID 和起始时间做独立回归。",
+    "settledWindow": "air_1、air_13、air_14、air_24、air_39 的炮口方向均进入最终姿态 0.3° 范围，再留 0.12 秒采样余量，然后统计至松键。",
+    "afterReleaseGraceSeconds": 0.12,
+    "scope": "仅比较操控端的结构化弹丸与炮口数据。未做屏幕读图或远端观察视角验收。"
+  },
+  "runs": {
+    "before": {
+      "holdBeforeTurnSeconds": 2.4,
+      "turnDegrees": 40,
+      "settledShotsByPart": {
+        "ciws": 203,
+        "singleBarrel": 24
+      },
+      "maxMuzzleOriginOffsetCmWhileSettled": 191.06,
+      "maxSampleIntervalSeconds": 0.099,
+      "shots": 649,
+      "stabilizedAfterSeconds": 0.981,
+      "samplesWhileSettled": 227,
+      "outliersOver5DegWhileSettled": 227,
+      "maxDegWhileSettled": 40.33,
+      "medianDegWhileSettled": 39.07,
+      "newShotsAfterRelease": 187,
+      "lastNewShotAfterReleaseSeconds": 3.385,
+      "recordedShotsByPart": {
+        "ciws": 556,
+        "singleBarrel": 93
+      },
+      "postReleaseObservationSeconds": 7.97,
+      "rawLocalFile": "Progress/Evidence/20261128-巡天防空炮转向轨迹/aim-before-trajectories.json"
+    },
+    "afterSameInput": {
+      "holdBeforeTurnSeconds": 2.4,
+      "turnDegrees": 40,
+      "settledShotsByPart": {
+        "ciws": 109,
+        "singleBarrel": 52
+      },
+      "maxMuzzleOriginOffsetCmWhileSettled": 0.0,
+      "maxSampleIntervalSeconds": 0.103,
+      "shots": 660,
+      "stabilizedAfterSeconds": 0.92,
+      "samplesWhileSettled": 161,
+      "outliersOver5DegWhileSettled": 0,
+      "maxDegWhileSettled": 0.0,
+      "medianDegWhileSettled": 0.0,
+      "newShotsAfterRelease": 0,
+      "lastNewShotAfterReleaseSeconds": 0,
+      "recordedShotsByPart": {
+        "ciws": 566,
+        "singleBarrel": 94
+      },
+      "postReleaseObservationSeconds": 7.99,
+      "rawLocalFile": "Progress/Evidence/20261128-巡天防空炮转向轨迹/aim-after-trajectories.json"
+    },
+    "afterLongReversed": {
+      "holdBeforeTurnSeconds": 6.0,
+      "turnDegrees": -45,
+      "settledShotsByPart": {
+        "ciws": 0,
+        "singleBarrel": 52
+      },
+      "maxMuzzleOriginOffsetCmWhileSettled": 0.0,
+      "maxSampleIntervalSeconds": 0.107,
+      "shots": 681,
+      "stabilizedAfterSeconds": 1.093,
+      "samplesWhileSettled": 52,
+      "outliersOver5DegWhileSettled": 0,
+      "maxDegWhileSettled": 0.0,
+      "medianDegWhileSettled": 0.0,
+      "newShotsAfterRelease": 0,
+      "lastNewShotAfterReleaseSeconds": 0,
+      "recordedShotsByPart": {
+        "ciws": 538,
+        "singleBarrel": 143
+      },
+      "postReleaseObservationSeconds": 7.95,
+      "rawLocalFile": "Progress/Evidence/20261128-巡天防空炮转向轨迹/aim-long-trajectories.json"
+    },
+    "afterFinalPatchSameInput": {
+      "holdBeforeTurnSeconds": 2.4,
+      "turnDegrees": 40,
+      "settledShotsByPart": {
+        "ciws": 60,
+        "singleBarrel": 51
+      },
+      "maxMuzzleOriginOffsetCmWhileSettled": 0.0,
+      "maxSampleIntervalSeconds": 0.12,
+      "shots": 636,
+      "stabilizedAfterSeconds": 0.972,
+      "samplesWhileSettled": 111,
+      "outliersOver5DegWhileSettled": 0,
+      "maxDegWhileSettled": 0.0,
+      "medianDegWhileSettled": 0.0,
+      "newShotsAfterRelease": 0,
+      "lastNewShotAfterReleaseSeconds": 0,
+      "recordedShotsByPart": {
+        "ciws": 537,
+        "singleBarrel": 99
+      },
+      "postReleaseObservationSeconds": 8.01,
+      "rawLocalFile": "Progress/Evidence/20261128-巡天防空炮转向轨迹/aim-final-trajectories.json"
+    }
+  },
+  "guidRegression": {
+    "script": "Scripts/validate_xuntian_air_gun_aim.py",
+    "runs": [
+      {
+        "running": false,
+        "holdSeconds": 2.4,
+        "yawDegrees": 40,
+        "settledShots": {
+          "Xuntian.AirGuns": 10,
+          "Xuntian.SingleBarrel": 39
+        },
+        "maxAngularErrorDegrees": 0.002,
+        "shotsAfterRelease": 0,
+        "passed": true
+      },
+      {
+        "running": false,
+        "holdSeconds": 6,
+        "yawDegrees": -45,
+        "settledShots": {
+          "Xuntian.AirGuns": 0,
+          "Xuntian.SingleBarrel": 39
+        },
+        "maxAngularErrorDegrees": 0,
+        "shotsAfterRelease": 0,
+        "passed": true
+      }
+    ]
+  },
+  "build": {
+    "target": "GuLiStrikeEditor Win64 Development",
+    "sourceEngine": "D:/UnrealEngine-5.7",
+    "exitCode": 0,
+    "hotPatchAppliedInExistingPIE": true,
+    "matchingPluginManifests": [
+      "GuLiFrameProfiler",
+      "GuLiMapAuthoring",
+      "Tripo3DUEBridge-UE5.7-Win64",
+      "UnrealMCPython",
+      "UnrealMCP",
+      "VibeUE"
+    ],
+    "coldEditorCommandletExitCode": 0,
+    "coldEditorReadback": {
+      "modules": {
+        "GuLiStrike": {
+          "filename": "UnrealEditor-GuLiStrike-8723.dll",
+          "loaded": true
+        },
+        "GuLiStrikeEditor": {
+          "filename": "UnrealEditor-GuLiStrikeEditor-8723.dll",
+          "loaded": true
+        },
+        "GuLiStrikeAnimGraph": {
+          "filename": "UnrealEditor-GuLiStrikeAnimGraph-8723.dll",
+          "loaded": true
+        }
+      },
+      "registeredPoolClass": "/Script/GuLiStrike.GuLiProjectilePoolSubsystem",
+      "buildId": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+      "sourcePartRows": 18
+    }
+  }
+}

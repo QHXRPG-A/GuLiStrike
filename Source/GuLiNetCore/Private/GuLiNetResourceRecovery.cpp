@@ -154,7 +154,7 @@ void ClientWorld::InterruptResourceRequests(Id Group,Revision Epoch)
     for (auto I=WorkFlows.begin();I!=WorkFlows.end();) if (Affected(I->second.Work.Request))
     {if (ReleaseApplicationResult) ReleaseApplicationResult(I->first);I=WorkFlows.erase(I);}else ++I;
     std::erase_if(KnownWork,[&](const auto& P){return Affected(P.second.Work.Request);});
-    std::erase_if(RetryWork,[&](const auto& P){return Affected(P.second.second);});
+    std::erase_if(RetryWork,[&](const auto& P){return Affected(P.second.Request);});
     for (auto I=SpawnWorkOrder.begin();I!=SpawnWorkOrder.end();)
     {
         std::erase_if(I->second,[&](const auto& P){return !RetryWork.contains(P.second)&&!WorkFlows.contains(P.second);});
