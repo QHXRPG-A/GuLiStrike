@@ -1,0 +1,267 @@
+{
+  "frame_rate": 24,
+  "size": [
+    512,
+    352
+  ],
+  "cases": {
+    "L2-Near": {
+      "paths": [
+        "/Game/_VFXResources/Niagara_System/NS_Explosion_04",
+        "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near"
+      ],
+      "radius_cm": 1200,
+      "area_scale": 2.5210084033613445,
+      "seed_offset": 4242,
+      "cache_frames": 175,
+      "last_live_frame": 173,
+      "frames": 98,
+      "emitter_peaks": {
+        "NE_Cloud_01": 40,
+        "NE_Cloud_02": 120,
+        "NE_GlowOut": 60,
+        "NE_CloudLine01": 30
+      },
+      "views": [
+        {
+          "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04",
+          "rendered_frames": 98,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            },
+            {
+              "frame": 9,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near",
+          "rendered_frames": 98,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            },
+            {
+              "frame": 9,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            }
+          ]
+        }
+      ],
+      "pitch_degrees": -65,
+      "framed_width_cm": 4440.0,
+      "camera_distance_cm": 10800,
+      "cache_rate": 48,
+      "gif": {
+        "filename": "Xuntian-L2-Near.gif",
+        "encoded_frames": 77,
+        "duration_ms": 4080,
+        "size": [
+          1028,
+          388
+        ]
+      }
+    },
+    "L2-MidFar": {
+      "paths": [
+        "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion2_Reduced",
+        "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar"
+      ],
+      "radius_cm": 1200,
+      "area_scale": 2.5210084033613445,
+      "seed_offset": 4242,
+      "cache_frames": 178,
+      "last_live_frame": 176,
+      "frames": 99,
+      "emitter_peaks": {
+        "NE_Cloud_01": 40,
+        "NE_Cloud_02": 120,
+        "NE_GlowOut": 60
+      },
+      "views": [
+        {
+          "path": "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion2_Reduced",
+          "rendered_frames": 99,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            },
+            {
+              "frame": 9,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            }
+          ]
+        },
+        {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar",
+          "rendered_frames": 99,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            },
+            {
+              "frame": 9,
+              "emitter": "NE_Cloud_01",
+              "count": 40
+            }
+          ]
+        }
+      ],
+      "pitch_degrees": -65,
+      "framed_width_cm": 4440.0,
+      "camera_distance_cm": 25600,
+      "cache_rate": 48,
+      "gif": {
+        "filename": "Xuntian-L2-MidFar.gif",
+        "encoded_frames": 88,
+        "duration_ms": 4120,
+        "size": [
+          1028,
+          388
+        ]
+      }
+    },
+    "L3-Near": {
+      "paths": [
+        "/Game/_VFXResources/Niagara_System/NS_Explosion_07",
+        "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near"
+      ],
+      "radius_cm": 1600,
+      "area_scale": 1.7897091722595078,
+      "seed_offset": 4242,
+      "cache_frames": 144,
+      "last_live_frame": 142,
+      "frames": 82,
+      "emitter_peaks": {
+        "NS_Cloud03": 20,
+        "NE_Cloud_01": 40,
+        "NE_Cloud_02": 308,
+        "NE_Cloud_01B": 50
+      },
+      "views": [
+        {
+          "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07",
+          "rendered_frames": 82,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            },
+            {
+              "frame": 9,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near",
+          "rendered_frames": 82,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            },
+            {
+              "frame": 9,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            }
+          ]
+        }
+      ],
+      "pitch_degrees": -65,
+      "framed_width_cm": 5920.0,
+      "camera_distance_cm": 10800,
+      "cache_rate": 48,
+      "gif": {
+        "filename": "Xuntian-L3-Near.gif",
+        "encoded_frames": 63,
+        "duration_ms": 3420,
+        "size": [
+          1028,
+          388
+        ]
+      }
+    },
+    "L3-MidFar": {
+      "paths": [
+        "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion3_Reduced",
+        "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar"
+      ],
+      "radius_cm": 1600,
+      "area_scale": 1.7897091722595078,
+      "seed_offset": 4242,
+      "cache_frames": 140,
+      "last_live_frame": 138,
+      "frames": 80,
+      "emitter_peaks": {
+        "NS_Cloud03": 20,
+        "NE_Cloud_02": 308
+      },
+      "views": [
+        {
+          "path": "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion3_Reduced",
+          "rendered_frames": 80,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            },
+            {
+              "frame": 9,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            }
+          ]
+        },
+        {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar",
+          "rendered_frames": 80,
+          "playback_samples": [
+            {
+              "frame": 3,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            },
+            {
+              "frame": 9,
+              "emitter": "NS_Cloud03",
+              "count": 20
+            }
+          ]
+        }
+      ],
+      "pitch_degrees": -65,
+      "framed_width_cm": 5920.0,
+      "camera_distance_cm": 25600,
+      "cache_rate": 48,
+      "gif": {
+        "filename": "Xuntian-L3-MidFar.gif",
+        "encoded_frames": 67,
+        "duration_ms": 3330,
+        "size": [
+          1028,
+          388
+        ]
+      }
+    }
+  },
+  "stage": "complete"
+}

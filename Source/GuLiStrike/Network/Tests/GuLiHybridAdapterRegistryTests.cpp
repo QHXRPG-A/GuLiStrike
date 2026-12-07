@@ -97,6 +97,20 @@ bool FGuLiHybridSmallPeerPayloadTests::RunTest(const FString&)
         GuLiNet::Bytes Fresh,Reused;size_t FreshReference=0,ReusedReference=0;
         const bool A=GuLiHybridPeerPayload::Pack(Message,Fresh,&FreshReference);
         const bool B=GuLiHybridPeerPayload::Pack(Message,Reused,&ReusedReference,&Context);
+        GuLiNet::Bytes Bounded;
+        size_t BoundedReference=0;
+        const bool PackedBounded=GuLiHybridPeerPayload::Pack(Message,Bounded,&BoundedReference,&Context,
+            GuLiHybridPeerPayload::ESearch::BoundedDictionarySavings);
+        TestEqual(TEXT("Synchronous search retains packet eligibility"),PackedBounded,A);
+        TestEqual(TEXT("Synchronous search retains reference accounting"),BoundedReference,FreshReference);
+        if (A && PackedBounded)
+        {
+            TestTrue(TEXT("Maximum extra wire bytes stay within the synchronous budget"),
+                Bounded.size()<=Fresh.size()+GuLiHybridPeerPayload::DictionarySavingsBudget(Message.Body.size()));
+            auto Decoded=Message;Decoded.Body=Bounded;
+            TestTrue(TEXT("Both synchronous codec choices recover all input bytes"),
+                GuLiHybridPeerPayload::Unpack(Decoded) && Decoded.Body==Message.Body);
+        }
         TestEqual(TEXT("Reset workspace preserves the packing decision"),B,A);
         TestEqual(TEXT("Reset workspace preserves reference byte accounting"),ReusedReference,FreshReference);
         if (A && B)

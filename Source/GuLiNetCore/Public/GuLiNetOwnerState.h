@@ -42,6 +42,7 @@ GULINETCORE_API ObjectKey TerritoryStateObject(std::uint32_t Territory);
 GULINETCORE_API Bytes EncodeOwnerWork(const OwnerWork& Work);
 GULINETCORE_API bool DecodeOwnerWork(std::span<const std::uint8_t> Bytes,OwnerWork& Work);
 GULINETCORE_API void WriteStateFragment(Writer& Out,const StateFragment& Value);
+GULINETCORE_API bool ReadStateFragmentHeader(Reader& In,StateKey& Key,std::uint32_t& Schema,Revision& Version);
 GULINETCORE_API bool ReadStateFragment(Reader& In,StateFragment& Value);
 
 // Client-side numeric rules. A plan is evaluated on an isolated value copy;

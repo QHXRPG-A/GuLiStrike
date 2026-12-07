@@ -29,6 +29,7 @@ struct FHistory
     ZSTD_CCtx* Encoder=nullptr;
     ZSTD_DCtx* Decoder=nullptr;
     GuLiNet::Bytes PendingWire,PendingPlain;
+    GuLiNet::Bytes EncodeWorkspace;
     FHistory()=default;
     FHistory(const FHistory&)=delete;
     FHistory& operator=(const FHistory&)=delete;
@@ -48,12 +49,16 @@ inline bool Pack(const GuLiNet::Message& M,FHistory& History,GuLiNet::Bytes& Out
     if (!History.Encoder)
     {
         History.Encoder=ZSTD_createCCtx();
-        if (!History.Encoder || ZSTD_isError(ZSTD_CCtx_setParameter(History.Encoder,ZSTD_c_compressionLevel,6))
+        // These ordered game-thread messages flush after each publication. Keep the
+        // same window and decoder contract while reducing the synchronous match search.
+        if (!History.Encoder || ZSTD_isError(ZSTD_CCtx_setParameter(History.Encoder,ZSTD_c_compressionLevel,3))
             || ZSTD_isError(ZSTD_CCtx_setParameter(History.Encoder,ZSTD_c_windowLog,WindowLog)))
         {History.Failed=true;return false;}
     }
-    GuLiNet::Bytes Encoded(ZSTD_compressBound(M.Body.size())+128);
-    ZSTD_inBuffer Input{M.Body.data(),M.Body.size(),0};ZSTD_outBuffer Output{Encoded.data(),Encoded.size(),0};
+    auto& Encoded=History.EncodeWorkspace;
+    const size_t Capacity=ZSTD_compressBound(M.Body.size())+128;
+    if (Encoded.size()<Capacity) Encoded.resize(Capacity);
+    ZSTD_inBuffer Input{M.Body.data(),M.Body.size(),0};ZSTD_outBuffer Output{Encoded.data(),Capacity,0};
     size_t Remaining;
     do
     {
@@ -61,9 +66,8 @@ inline bool Pack(const GuLiNet::Message& M,FHistory& History,GuLiNet::Bytes& Out
         if (ZSTD_isError(Remaining) || (Remaining && Output.pos==Output.size)) {History.Failed=true;return false;}
     } while (Remaining);
     if (Input.pos!=Input.size) {History.Failed=true;return false;}
-    Encoded.resize(Output.pos);
     GuLiNet::Writer W;W.U32(Tag);W.U8(1);W.U32(uint32(M.Body.size()));W.U64(History.Sequence);
-    W.U32(Checksum(M.Body));W.Blob(Encoded);
+    W.U32(Checksum(M.Body));W.Blob(std::span<const uint8>(Encoded.data(),Output.pos));
     if (!W.Good()) {History.Failed=true;return false;}
     Out=W.Take();return true;
 }

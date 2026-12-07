@@ -1,0 +1,5145 @@
+{
+  "map": "/Game/Maps/LVL_CommanderMassPrototype",
+  "date": "2026-12-05",
+  "reference": "30 s idle: median of 30 consecutive one-second FPS samples. Among all sliding one-second firing windows, use the largest number of actually presented explosions and the lowest FPS for ties.",
+  "rounds": {
+    "first_codec_changes": {
+      "path": "TestResults/XuntianBelly/105m/20261205-195106-gt-salvo-wire-release",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-wire-release",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 78.794,
+          "idle_worst": {
+            "start_s": 2.5317,
+            "fps": 70.39,
+            "bursts": 0,
+            "game_ms": 14.2,
+            "render_ms": 0.0,
+            "gpu_ms": 3.932
+          },
+          "idle_game_ms": 12.577,
+          "idle_gpu_ms": 3.953,
+          "busiest": {
+            "start_s": 27.5318,
+            "fps": 60.977,
+            "bursts": 3,
+            "game_ms": 16.38,
+            "render_ms": 0.0,
+            "gpu_ms": 5.148
+          },
+          "busiest_drop_fps": 17.817,
+          "worst": {
+            "start_s": 27.5838,
+            "fps": 59.651,
+            "bursts": 2,
+            "game_ms": 16.769,
+            "render_ms": 0.0,
+            "gpu_ms": 5.176
+          },
+          "worst_drop_fps": 19.143,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 77.386,
+          "idle_worst": {
+            "start_s": 12.3232,
+            "fps": 72.647,
+            "bursts": 0,
+            "game_ms": 13.771,
+            "render_ms": 0.0,
+            "gpu_ms": 3.93
+          },
+          "idle_game_ms": 12.851,
+          "idle_gpu_ms": 3.953,
+          "busiest": {
+            "start_s": 3.7248,
+            "fps": 69.864,
+            "bursts": 4,
+            "game_ms": 14.305,
+            "render_ms": 0.0,
+            "gpu_ms": 5.019
+          },
+          "busiest_drop_fps": 7.522,
+          "worst": {
+            "start_s": 7.5428,
+            "fps": 67.999,
+            "bursts": 1,
+            "game_ms": 14.672,
+            "render_ms": 0.0,
+            "gpu_ms": 5.122
+          },
+          "worst_drop_fps": 9.387,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 76.996,
+          "idle_worst": {
+            "start_s": 22.5971,
+            "fps": 70.223,
+            "bursts": 0,
+            "game_ms": 14.233,
+            "render_ms": 0.0,
+            "gpu_ms": 4.011
+          },
+          "idle_game_ms": 12.954,
+          "idle_gpu_ms": 3.959,
+          "busiest": {
+            "start_s": 27.1028,
+            "fps": 71.107,
+            "bursts": 4,
+            "game_ms": 14.047,
+            "render_ms": 0.0,
+            "gpu_ms": 4.997
+          },
+          "busiest_drop_fps": 5.889,
+          "worst": {
+            "start_s": 23.1534,
+            "fps": 66.141,
+            "bursts": 1,
+            "game_ms": 15.05,
+            "render_ms": 0.0,
+            "gpu_ms": 5.132
+          },
+          "worst_drop_fps": 10.855,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 79.231,
+          "idle_worst": {
+            "start_s": 3.5931,
+            "fps": 70.75,
+            "bursts": 0,
+            "game_ms": 14.139,
+            "render_ms": 0.0,
+            "gpu_ms": 3.992
+          },
+          "idle_game_ms": 12.622,
+          "idle_gpu_ms": 3.958,
+          "busiest": {
+            "start_s": 6.4217,
+            "fps": 67.672,
+            "bursts": 11,
+            "game_ms": 14.773,
+            "render_ms": 0.0,
+            "gpu_ms": 5.332
+          },
+          "busiest_drop_fps": 11.56,
+          "worst": {
+            "start_s": 18.9233,
+            "fps": 61.534,
+            "bursts": 6,
+            "game_ms": 15.32,
+            "render_ms": 0.0,
+            "gpu_ms": 5.536
+          },
+          "worst_drop_fps": 17.697,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 77.095,
+          "idle_worst": {
+            "start_s": 27.5922,
+            "fps": 71.233,
+            "bursts": 0,
+            "game_ms": 14.019,
+            "render_ms": 0.0,
+            "gpu_ms": 3.967
+          },
+          "idle_game_ms": 12.924,
+          "idle_gpu_ms": 3.957,
+          "busiest": {
+            "start_s": 3.637,
+            "fps": 67.875,
+            "bursts": 11,
+            "game_ms": 14.726,
+            "render_ms": 0.0,
+            "gpu_ms": 5.254
+          },
+          "busiest_drop_fps": 9.219,
+          "worst": {
+            "start_s": 10.9666,
+            "fps": 63.453,
+            "bursts": 1,
+            "game_ms": 15.784,
+            "render_ms": 0.0,
+            "gpu_ms": 5.862
+          },
+          "worst_drop_fps": 13.642,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 76.814,
+          "idle_worst": {
+            "start_s": 23.3048,
+            "fps": 71.875,
+            "bursts": 0,
+            "game_ms": 13.894,
+            "render_ms": 0.0,
+            "gpu_ms": 3.956
+          },
+          "idle_game_ms": 12.935,
+          "idle_gpu_ms": 3.958,
+          "busiest": {
+            "start_s": 15.3401,
+            "fps": 63.313,
+            "bursts": 9,
+            "game_ms": 15.8,
+            "render_ms": 0.0,
+            "gpu_ms": 5.278
+          },
+          "busiest_drop_fps": 13.501,
+          "worst": {
+            "start_s": 14.6435,
+            "fps": 45.339,
+            "bursts": 5,
+            "game_ms": 21.485,
+            "render_ms": 0.0,
+            "gpu_ms": 5.48
+          },
+          "worst_drop_fps": 31.475,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 14
+          }
+        }
+      ]
+    },
+    "background_editor": {
+      "path": "TestResults/XuntianBelly/105m/20261205-201617-gt-salvo-final",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-final",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 47.505,
+          "idle_worst": {
+            "start_s": 9.6214,
+            "fps": 39.564,
+            "bursts": 0,
+            "game_ms": 22.544,
+            "render_ms": 0.0,
+            "gpu_ms": 12.084
+          },
+          "idle_game_ms": 16.259,
+          "idle_gpu_ms": 11.852,
+          "busiest": {
+            "start_s": 27.6623,
+            "fps": 45.551,
+            "bursts": 4,
+            "game_ms": 14.973,
+            "render_ms": 0.0,
+            "gpu_ms": 12.932
+          },
+          "busiest_drop_fps": 1.953,
+          "worst": {
+            "start_s": 1.5935,
+            "fps": 45.215,
+            "bursts": 0,
+            "game_ms": 17.693,
+            "render_ms": 0.0,
+            "gpu_ms": 13.41
+          },
+          "worst_drop_fps": 2.29,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 48.138,
+          "idle_worst": {
+            "start_s": 24.9543,
+            "fps": 43.669,
+            "bursts": 0,
+            "game_ms": 16.653,
+            "render_ms": 0.0,
+            "gpu_ms": 12.048
+          },
+          "idle_game_ms": 15.469,
+          "idle_gpu_ms": 11.853,
+          "busiest": {
+            "start_s": 27.2909,
+            "fps": 45.858,
+            "bursts": 4,
+            "game_ms": 17.024,
+            "render_ms": 0.0,
+            "gpu_ms": 12.854
+          },
+          "busiest_drop_fps": 2.28,
+          "worst": {
+            "start_s": 19.4983,
+            "fps": 45.142,
+            "bursts": 0,
+            "game_ms": 14.814,
+            "render_ms": 0.0,
+            "gpu_ms": 12.851
+          },
+          "worst_drop_fps": 2.996,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 47.839,
+          "idle_worst": {
+            "start_s": 5.4831,
+            "fps": 46.508,
+            "bursts": 0,
+            "game_ms": 16.745,
+            "render_ms": 0.0,
+            "gpu_ms": 11.887
+          },
+          "idle_game_ms": 15.573,
+          "idle_gpu_ms": 11.866,
+          "busiest": {
+            "start_s": 21.5161,
+            "fps": 46.283,
+            "bursts": 3,
+            "game_ms": 17.52,
+            "render_ms": 0.0,
+            "gpu_ms": 12.983
+          },
+          "busiest_drop_fps": 1.556,
+          "worst": {
+            "start_s": 24.815,
+            "fps": 40.153,
+            "bursts": 2,
+            "game_ms": 17.159,
+            "render_ms": 0.0,
+            "gpu_ms": 12.928
+          },
+          "worst_drop_fps": 7.685,
+          "fire_passed": false,
+          "displayed_bursts": 41,
+          "impact_fields": 41,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 47.54,
+          "idle_worst": {
+            "start_s": 19.2486,
+            "fps": 45.959,
+            "bursts": 0,
+            "game_ms": 15.107,
+            "render_ms": 0.0,
+            "gpu_ms": 11.839
+          },
+          "idle_game_ms": 15.82,
+          "idle_gpu_ms": 11.864,
+          "busiest": {
+            "start_s": 15.7466,
+            "fps": 44.509,
+            "bursts": 9,
+            "game_ms": 17.173,
+            "render_ms": 0.0,
+            "gpu_ms": 13.439
+          },
+          "busiest_drop_fps": 3.031,
+          "worst": {
+            "start_s": 13.6865,
+            "fps": 43.204,
+            "bursts": 4,
+            "game_ms": 18.266,
+            "render_ms": 0.0,
+            "gpu_ms": 13.694
+          },
+          "worst_drop_fps": 4.336,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 14
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 48.846,
+          "idle_worst": {
+            "start_s": 19.9506,
+            "fps": 46.479,
+            "bursts": 0,
+            "game_ms": 16.525,
+            "render_ms": 0.0,
+            "gpu_ms": 11.677
+          },
+          "idle_game_ms": 15.262,
+          "idle_gpu_ms": 11.679,
+          "busiest": {
+            "start_s": 9.2106,
+            "fps": 45.301,
+            "bursts": 8,
+            "game_ms": 16.52,
+            "render_ms": 0.0,
+            "gpu_ms": 13.052
+          },
+          "busiest_drop_fps": 3.544,
+          "worst": {
+            "start_s": 28.7149,
+            "fps": 44.207,
+            "bursts": 2,
+            "game_ms": 15.787,
+            "render_ms": 0.0,
+            "gpu_ms": 13.456
+          },
+          "worst_drop_fps": 4.639,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 48.671,
+          "idle_worst": {
+            "start_s": 1.5669,
+            "fps": 46.753,
+            "bursts": 0,
+            "game_ms": 17.227,
+            "render_ms": 0.0,
+            "gpu_ms": 12.207
+          },
+          "idle_game_ms": 15.274,
+          "idle_gpu_ms": 11.694,
+          "busiest": {
+            "start_s": 24.8031,
+            "fps": 46.3,
+            "bursts": 11,
+            "game_ms": 17.041,
+            "render_ms": 0.0,
+            "gpu_ms": 13.15
+          },
+          "busiest_drop_fps": 2.371,
+          "worst": {
+            "start_s": 0.0204,
+            "fps": 30.058,
+            "bursts": 5,
+            "game_ms": 18.684,
+            "render_ms": 0.0,
+            "gpu_ms": 12.907
+          },
+          "worst_drop_fps": 18.613,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ]
+    },
+    "no_editor_comparison": {
+      "path": "TestResults/XuntianBelly/105m/20261205-203632-gt-salvo-game-viewport",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-game-viewport",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 103.473,
+          "idle_worst": {
+            "start_s": 9.4721,
+            "fps": 89.104,
+            "bursts": 0,
+            "game_ms": 10.888,
+            "render_ms": 7.374,
+            "gpu_ms": 3.459
+          },
+          "idle_game_ms": 9.005,
+          "idle_gpu_ms": 3.473,
+          "busiest": {
+            "start_s": 2.6594,
+            "fps": 90.424,
+            "bursts": 3,
+            "game_ms": 10.823,
+            "render_ms": 7.648,
+            "gpu_ms": 4.556
+          },
+          "busiest_drop_fps": 13.049,
+          "worst": {
+            "start_s": 2.6594,
+            "fps": 90.424,
+            "bursts": 3,
+            "game_ms": 10.823,
+            "render_ms": 7.648,
+            "gpu_ms": 4.556
+          },
+          "worst_drop_fps": 13.049,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 104.619,
+          "idle_worst": {
+            "start_s": 13.536,
+            "fps": 95.491,
+            "bursts": 0,
+            "game_ms": 9.94,
+            "render_ms": 6.723,
+            "gpu_ms": 3.511
+          },
+          "idle_game_ms": 8.872,
+          "idle_gpu_ms": 3.486,
+          "busiest": {
+            "start_s": 21.4888,
+            "fps": 96.674,
+            "bursts": 4,
+            "game_ms": 9.9,
+            "render_ms": 6.841,
+            "gpu_ms": 4.465
+          },
+          "busiest_drop_fps": 7.945,
+          "worst": {
+            "start_s": 1.4402,
+            "fps": 95.55,
+            "bursts": 1,
+            "game_ms": 9.875,
+            "render_ms": 6.93,
+            "gpu_ms": 4.698
+          },
+          "worst_drop_fps": 9.069,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 6
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 106.87,
+          "idle_worst": {
+            "start_s": 26.1619,
+            "fps": 95.875,
+            "bursts": 0,
+            "game_ms": 9.956,
+            "render_ms": 7.288,
+            "gpu_ms": 3.477
+          },
+          "idle_game_ms": 8.539,
+          "idle_gpu_ms": 3.487,
+          "busiest": {
+            "start_s": 26.6336,
+            "fps": 97.779,
+            "bursts": 4,
+            "game_ms": 9.837,
+            "render_ms": 6.992,
+            "gpu_ms": 4.481
+          },
+          "busiest_drop_fps": 9.091,
+          "worst": {
+            "start_s": 22.655,
+            "fps": 97.093,
+            "bursts": 0,
+            "game_ms": 9.797,
+            "render_ms": 6.876,
+            "gpu_ms": 4.672
+          },
+          "worst_drop_fps": 9.777,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 105.606,
+          "idle_worst": {
+            "start_s": 25.3223,
+            "fps": 95.033,
+            "bursts": 0,
+            "game_ms": 10.122,
+            "render_ms": 7.394,
+            "gpu_ms": 3.507
+          },
+          "idle_game_ms": 8.817,
+          "idle_gpu_ms": 3.507,
+          "busiest": {
+            "start_s": 5.743,
+            "fps": 92.111,
+            "bursts": 9,
+            "game_ms": 10.634,
+            "render_ms": 7.53,
+            "gpu_ms": 4.871
+          },
+          "busiest_drop_fps": 13.495,
+          "worst": {
+            "start_s": 2.4969,
+            "fps": 88.21,
+            "bursts": 8,
+            "game_ms": 11.151,
+            "render_ms": 7.778,
+            "gpu_ms": 4.891
+          },
+          "worst_drop_fps": 17.396,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 103.986,
+          "idle_worst": {
+            "start_s": 21.2686,
+            "fps": 98.026,
+            "bursts": 0,
+            "game_ms": 9.631,
+            "render_ms": 6.573,
+            "gpu_ms": 3.504
+          },
+          "idle_game_ms": 8.924,
+          "idle_gpu_ms": 3.502,
+          "busiest": {
+            "start_s": 21.4681,
+            "fps": 90.203,
+            "bursts": 11,
+            "game_ms": 10.8,
+            "render_ms": 7.343,
+            "gpu_ms": 4.819
+          },
+          "busiest_drop_fps": 13.783,
+          "worst": {
+            "start_s": 5.2681,
+            "fps": 87.715,
+            "bursts": 1,
+            "game_ms": 11.118,
+            "render_ms": 7.508,
+            "gpu_ms": 5.229
+          },
+          "worst_drop_fps": 16.271,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 107.308,
+          "idle_worst": {
+            "start_s": 2.4389,
+            "fps": 97.552,
+            "bursts": 0,
+            "game_ms": 9.839,
+            "render_ms": 7.283,
+            "gpu_ms": 3.48
+          },
+          "idle_game_ms": 8.535,
+          "idle_gpu_ms": 3.505,
+          "busiest": {
+            "start_s": 21.6635,
+            "fps": 88.951,
+            "bursts": 9,
+            "game_ms": 10.992,
+            "render_ms": 8.199,
+            "gpu_ms": 4.919
+          },
+          "busiest_drop_fps": 18.357,
+          "worst": {
+            "start_s": 21.9024,
+            "fps": 88.081,
+            "bursts": 6,
+            "game_ms": 11.109,
+            "render_ms": 8.208,
+            "gpu_ms": 4.998
+          },
+          "worst_drop_fps": 19.227,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ]
+    },
+    "latest_uncapped": {
+      "path": "TestResults/XuntianBelly/105m/20261205-205523-gt-salvo-directory-uncapped",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-directory-uncapped",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 110.312,
+          "idle_worst": {
+            "start_s": 28.8803,
+            "fps": 102.284,
+            "bursts": 0,
+            "game_ms": 9.161,
+            "render_ms": 6.597,
+            "gpu_ms": 3.487
+          },
+          "idle_game_ms": 8.187,
+          "idle_gpu_ms": 3.484,
+          "busiest": {
+            "start_s": 15.8679,
+            "fps": 94.237,
+            "bursts": 4,
+            "game_ms": 9.402,
+            "render_ms": 7.117,
+            "gpu_ms": 4.603
+          },
+          "busiest_drop_fps": 16.076,
+          "worst": {
+            "start_s": 16.4779,
+            "fps": 93.015,
+            "bursts": 1,
+            "game_ms": 9.57,
+            "render_ms": 7.001,
+            "gpu_ms": 4.8
+          },
+          "worst_drop_fps": 17.297,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 6
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 105.686,
+          "idle_worst": {
+            "start_s": 0.0083,
+            "fps": 100.563,
+            "bursts": 0,
+            "game_ms": 9.134,
+            "render_ms": 6.742,
+            "gpu_ms": 3.48
+          },
+          "idle_game_ms": 8.658,
+          "idle_gpu_ms": 3.485,
+          "busiest": {
+            "start_s": 12.3617,
+            "fps": 100.636,
+            "bursts": 3,
+            "game_ms": 9.375,
+            "render_ms": 7.1,
+            "gpu_ms": 4.632
+          },
+          "busiest_drop_fps": 5.049,
+          "worst": {
+            "start_s": 28.5687,
+            "fps": 91.707,
+            "bursts": 0,
+            "game_ms": 9.443,
+            "render_ms": 6.913,
+            "gpu_ms": 4.711
+          },
+          "worst_drop_fps": 13.979,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 106.601,
+          "idle_worst": {
+            "start_s": 20.2363,
+            "fps": 100.869,
+            "bursts": 0,
+            "game_ms": 9.23,
+            "render_ms": 6.608,
+            "gpu_ms": 3.466
+          },
+          "idle_game_ms": 8.623,
+          "idle_gpu_ms": 3.479,
+          "busiest": {
+            "start_s": 20.868,
+            "fps": 99.262,
+            "bursts": 4,
+            "game_ms": 9.593,
+            "render_ms": 6.93,
+            "gpu_ms": 4.55
+          },
+          "busiest_drop_fps": 7.339,
+          "worst": {
+            "start_s": 16.9267,
+            "fps": 95.571,
+            "bursts": 1,
+            "game_ms": 10.078,
+            "render_ms": 6.98,
+            "gpu_ms": 4.747
+          },
+          "worst_drop_fps": 11.03,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 109.974,
+          "idle_worst": {
+            "start_s": 28.1918,
+            "fps": 98.395,
+            "bursts": 0,
+            "game_ms": 9.62,
+            "render_ms": 6.716,
+            "gpu_ms": 3.505
+          },
+          "idle_game_ms": 8.248,
+          "idle_gpu_ms": 3.504,
+          "busiest": {
+            "start_s": 3.7331,
+            "fps": 97.022,
+            "bursts": 11,
+            "game_ms": 9.955,
+            "render_ms": 7.377,
+            "gpu_ms": 4.852
+          },
+          "busiest_drop_fps": 12.951,
+          "worst": {
+            "start_s": 11.9584,
+            "fps": 93.472,
+            "bursts": 4,
+            "game_ms": 10.422,
+            "render_ms": 7.38,
+            "gpu_ms": 5.112
+          },
+          "worst_drop_fps": 16.502,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 107.095,
+          "idle_worst": {
+            "start_s": 9.0544,
+            "fps": 96.928,
+            "bursts": 0,
+            "game_ms": 9.722,
+            "render_ms": 6.6,
+            "gpu_ms": 3.502
+          },
+          "idle_game_ms": 8.697,
+          "idle_gpu_ms": 3.495,
+          "busiest": {
+            "start_s": 6.4967,
+            "fps": 106.114,
+            "bursts": 11,
+            "game_ms": 8.922,
+            "render_ms": 7.506,
+            "gpu_ms": 4.853
+          },
+          "busiest_drop_fps": 0.981,
+          "worst": {
+            "start_s": 28.3592,
+            "fps": 94.653,
+            "bursts": 5,
+            "game_ms": 10.207,
+            "render_ms": 7.514,
+            "gpu_ms": 5.22
+          },
+          "worst_drop_fps": 12.442,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 107.16,
+          "idle_worst": {
+            "start_s": 8.4409,
+            "fps": 100.889,
+            "bursts": 0,
+            "game_ms": 9.252,
+            "render_ms": 6.597,
+            "gpu_ms": 3.488
+          },
+          "idle_game_ms": 8.607,
+          "idle_gpu_ms": 3.494,
+          "busiest": {
+            "start_s": 27.9013,
+            "fps": 88.714,
+            "bursts": 9,
+            "game_ms": 11.034,
+            "render_ms": 7.857,
+            "gpu_ms": 4.953
+          },
+          "busiest_drop_fps": 18.446,
+          "worst": {
+            "start_s": 12.0128,
+            "fps": 88.672,
+            "bursts": 3,
+            "game_ms": 10.697,
+            "render_ms": 7.813,
+            "gpu_ms": 5.151
+          },
+          "worst_drop_fps": 18.488,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 16
+          }
+        }
+      ]
+    },
+    "latest_75": {
+      "path": "TestResults/XuntianBelly/105m/20261205-210346-gt-salvo-directory-75fps",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-directory-75fps",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 75.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 74.064,
+          "idle_worst": {
+            "start_s": 9.0259,
+            "fps": 69.858,
+            "bursts": 0,
+            "game_ms": 11.663,
+            "render_ms": 7.031,
+            "gpu_ms": 4.144
+          },
+          "idle_game_ms": 9.688,
+          "idle_gpu_ms": 3.916,
+          "busiest": {
+            "start_s": 21.3664,
+            "fps": 72.987,
+            "bursts": 3,
+            "game_ms": 10.501,
+            "render_ms": 6.894,
+            "gpu_ms": 4.517
+          },
+          "busiest_drop_fps": 1.077,
+          "worst": {
+            "start_s": 26.3166,
+            "fps": 72.455,
+            "bursts": 0,
+            "game_ms": 10.882,
+            "render_ms": 7.416,
+            "gpu_ms": 4.66
+          },
+          "worst_drop_fps": 1.609,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 74.615,
+          "idle_worst": {
+            "start_s": 1.8891,
+            "fps": 73.01,
+            "bursts": 0,
+            "game_ms": 9.832,
+            "render_ms": 6.668,
+            "gpu_ms": 4.127
+          },
+          "idle_game_ms": 9.099,
+          "idle_gpu_ms": 3.957,
+          "busiest": {
+            "start_s": 21.9877,
+            "fps": 72.275,
+            "bursts": 2,
+            "game_ms": 10.444,
+            "render_ms": 6.878,
+            "gpu_ms": 4.665
+          },
+          "busiest_drop_fps": 2.34,
+          "worst": {
+            "start_s": 16.4971,
+            "fps": 72.148,
+            "bursts": 1,
+            "game_ms": 10.564,
+            "render_ms": 6.809,
+            "gpu_ms": 4.706
+          },
+          "worst_drop_fps": 2.467,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 74.552,
+          "idle_worst": {
+            "start_s": 13.2354,
+            "fps": 59.277,
+            "bursts": 0,
+            "game_ms": 10.466,
+            "render_ms": 6.678,
+            "gpu_ms": 3.847
+          },
+          "idle_game_ms": 9.238,
+          "idle_gpu_ms": 3.961,
+          "busiest": {
+            "start_s": 20.8678,
+            "fps": 73.145,
+            "bursts": 3,
+            "game_ms": 9.78,
+            "render_ms": 6.799,
+            "gpu_ms": 4.608
+          },
+          "busiest_drop_fps": 1.408,
+          "worst": {
+            "start_s": 9.8137,
+            "fps": 73.043,
+            "bursts": 2,
+            "game_ms": 10.181,
+            "render_ms": 6.854,
+            "gpu_ms": 4.604
+          },
+          "worst_drop_fps": 1.509,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 74.399,
+          "idle_worst": {
+            "start_s": 16.5631,
+            "fps": 72.45,
+            "bursts": 0,
+            "game_ms": 9.982,
+            "render_ms": 6.553,
+            "gpu_ms": 4.127
+          },
+          "idle_game_ms": 9.291,
+          "idle_gpu_ms": 3.947,
+          "busiest": {
+            "start_s": 24.5701,
+            "fps": 72.09,
+            "bursts": 11,
+            "game_ms": 11.142,
+            "render_ms": 7.334,
+            "gpu_ms": 4.807
+          },
+          "busiest_drop_fps": 2.309,
+          "worst": {
+            "start_s": 12.1619,
+            "fps": 71.964,
+            "bursts": 8,
+            "game_ms": 10.665,
+            "render_ms": 7.346,
+            "gpu_ms": 4.803
+          },
+          "worst_drop_fps": 2.436,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 74.437,
+          "idle_worst": {
+            "start_s": 0.4,
+            "fps": 71.51,
+            "bursts": 0,
+            "game_ms": 10.358,
+            "render_ms": 6.616,
+            "gpu_ms": 3.895
+          },
+          "idle_game_ms": 9.214,
+          "idle_gpu_ms": 3.897,
+          "busiest": {
+            "start_s": 21.3448,
+            "fps": 69.13,
+            "bursts": 10,
+            "game_ms": 11.559,
+            "render_ms": 7.301,
+            "gpu_ms": 4.825
+          },
+          "busiest_drop_fps": 5.307,
+          "worst": {
+            "start_s": 21.5916,
+            "fps": 68.674,
+            "bursts": 8,
+            "game_ms": 11.231,
+            "render_ms": 7.36,
+            "gpu_ms": 4.901
+          },
+          "worst_drop_fps": 5.762,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 74.572,
+          "idle_worst": {
+            "start_s": 25.0908,
+            "fps": 73.13,
+            "bursts": 0,
+            "game_ms": 10.054,
+            "render_ms": 6.626,
+            "gpu_ms": 4.054
+          },
+          "idle_game_ms": 9.24,
+          "idle_gpu_ms": 3.978,
+          "busiest": {
+            "start_s": 9.5307,
+            "fps": 72.488,
+            "bursts": 10,
+            "game_ms": 10.834,
+            "render_ms": 7.272,
+            "gpu_ms": 4.836
+          },
+          "busiest_drop_fps": 2.084,
+          "worst": {
+            "start_s": 2.0297,
+            "fps": 71.464,
+            "bursts": 0,
+            "game_ms": 11.019,
+            "render_ms": 7.397,
+            "gpu_ms": 5.214
+          },
+          "worst_drop_fps": 3.109,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ]
+    },
+    "latest_60": {
+      "path": "TestResults/XuntianBelly/105m/20261205-212145-gt-salvo-directory-60fps",
+      "map": "/Game/Maps/LVL_CommanderMassPrototype",
+      "phase_seconds": 30.0,
+      "warm_seconds": 10.0,
+      "all_engine_frames_foreground": true,
+      "label": "gt-salvo-directory-60fps",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 60.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "fx.Niagara.QualityLevel": 3.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 59.932,
+          "idle_worst": {
+            "start_s": 9.1693,
+            "fps": 57.791,
+            "bursts": 0,
+            "game_ms": 12.509,
+            "render_ms": 7.099,
+            "gpu_ms": 3.692
+          },
+          "idle_game_ms": 9.988,
+          "idle_gpu_ms": 4.238,
+          "busiest": {
+            "start_s": 15.5807,
+            "fps": 59.697,
+            "bursts": 4,
+            "game_ms": 9.889,
+            "render_ms": 6.931,
+            "gpu_ms": 5.076
+          },
+          "busiest_drop_fps": 0.235,
+          "worst": {
+            "start_s": 4.8991,
+            "fps": 58.425,
+            "bursts": 0,
+            "game_ms": 11.233,
+            "render_ms": 7.068,
+            "gpu_ms": 5.417
+          },
+          "worst_drop_fps": 1.507,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 59.995,
+          "idle_worst": {
+            "start_s": 25.8947,
+            "fps": 58.773,
+            "bursts": 0,
+            "game_ms": 10.389,
+            "render_ms": 6.474,
+            "gpu_ms": 3.923
+          },
+          "idle_game_ms": 9.533,
+          "idle_gpu_ms": 4.222,
+          "busiest": {
+            "start_s": 26.6758,
+            "fps": 59.757,
+            "bursts": 2,
+            "game_ms": 10.003,
+            "render_ms": 6.769,
+            "gpu_ms": 5.04
+          },
+          "busiest_drop_fps": 0.238,
+          "worst": {
+            "start_s": 26.6758,
+            "fps": 59.757,
+            "bursts": 2,
+            "game_ms": 10.003,
+            "render_ms": 6.769,
+            "gpu_ms": 5.04
+          },
+          "worst_drop_fps": 0.238,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 59.984,
+          "idle_worst": {
+            "start_s": 6.5689,
+            "fps": 58.324,
+            "bursts": 0,
+            "game_ms": 10.095,
+            "render_ms": 6.553,
+            "gpu_ms": 4.464
+          },
+          "idle_game_ms": 9.688,
+          "idle_gpu_ms": 4.269,
+          "busiest": {
+            "start_s": 27.5702,
+            "fps": 58.31,
+            "bursts": 4,
+            "game_ms": 9.632,
+            "render_ms": 6.737,
+            "gpu_ms": 4.754
+          },
+          "busiest_drop_fps": 1.674,
+          "worst": {
+            "start_s": 28.1087,
+            "fps": 58.308,
+            "bursts": 1,
+            "game_ms": 9.34,
+            "render_ms": 6.712,
+            "gpu_ms": 5.201
+          },
+          "worst_drop_fps": 1.675,
+          "fire_passed": true,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 59.989,
+          "idle_worst": {
+            "start_s": 16.2844,
+            "fps": 59.31,
+            "bursts": 0,
+            "game_ms": 10.232,
+            "render_ms": 6.446,
+            "gpu_ms": 3.833
+          },
+          "idle_game_ms": 9.652,
+          "idle_gpu_ms": 4.284,
+          "busiest": {
+            "start_s": 9.2059,
+            "fps": 58.31,
+            "bursts": 8,
+            "game_ms": 11.477,
+            "render_ms": 7.308,
+            "gpu_ms": 5.154
+          },
+          "busiest_drop_fps": 1.679,
+          "worst": {
+            "start_s": 9.1059,
+            "fps": 58.263,
+            "bursts": 6,
+            "game_ms": 11.475,
+            "render_ms": 7.278,
+            "gpu_ms": 5.179
+          },
+          "worst_drop_fps": 1.726,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 59.994,
+          "idle_worst": {
+            "start_s": 9.6214,
+            "fps": 59.452,
+            "bursts": 0,
+            "game_ms": 10.096,
+            "render_ms": 6.498,
+            "gpu_ms": 4.425
+          },
+          "idle_game_ms": 9.588,
+          "idle_gpu_ms": 4.278,
+          "busiest": {
+            "start_s": 9.3683,
+            "fps": 59.921,
+            "bursts": 10,
+            "game_ms": 10.862,
+            "render_ms": 7.266,
+            "gpu_ms": 4.826
+          },
+          "busiest_drop_fps": 0.073,
+          "worst": {
+            "start_s": 24.9799,
+            "fps": 59.527,
+            "bursts": 5,
+            "game_ms": 11.307,
+            "render_ms": 7.274,
+            "gpu_ms": 5.349
+          },
+          "worst_drop_fps": 0.467,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 59.985,
+          "idle_worst": {
+            "start_s": 10.5451,
+            "fps": 57.76,
+            "bursts": 0,
+            "game_ms": 10.465,
+            "render_ms": 6.725,
+            "gpu_ms": 4.49
+          },
+          "idle_game_ms": 9.681,
+          "idle_gpu_ms": 4.271,
+          "busiest": {
+            "start_s": 12.8503,
+            "fps": 59.529,
+            "bursts": 11,
+            "game_ms": 11.422,
+            "render_ms": 7.299,
+            "gpu_ms": 4.911
+          },
+          "busiest_drop_fps": 0.456,
+          "worst": {
+            "start_s": 5.4572,
+            "fps": 59.435,
+            "bursts": 1,
+            "game_ms": 11.255,
+            "render_ms": 7.345,
+            "gpu_ms": 5.449
+          },
+          "worst_drop_fps": 0.55,
+          "fire_passed": true,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ]
+    }
+  },
+  "initial_art_approval": "ARC-20261129-006",
+  "previous_game_thread_evidence": "Progress/Evidence/20261205-巡天腹炮游戏线程105米实射.json",
+  "trace_before": {
+    "folder": "TestResults/XuntianBelly/105m/20261205-193425-gt-continuous-stack",
+    "matched_round": {
+      "tier": 3,
+      "repeat": 1,
+      "idle_fps": 72.892,
+      "idle_worst": {
+        "start_s": 21.3892,
+        "fps": 67.05,
+        "bursts": 0,
+        "game_ms": 14.897,
+        "render_ms": 0.0,
+        "gpu_ms": 4.021
+      },
+      "idle_game_ms": 13.591,
+      "idle_gpu_ms": 4.027,
+      "busiest": {
+        "start_s": 9.6217,
+        "fps": 60.068,
+        "bursts": 10,
+        "game_ms": 16.592,
+        "render_ms": 0.0,
+        "gpu_ms": 5.481
+      },
+      "busiest_drop_fps": 12.825,
+      "worst": {
+        "start_s": 9.9432,
+        "fps": 58.996,
+        "bursts": 7,
+        "game_ms": 16.91,
+        "render_ms": 0.0,
+        "gpu_ms": 5.641
+      },
+      "worst_drop_fps": 13.897,
+      "fire_passed": false,
+      "displayed_bursts": 150,
+      "impact_fields": 150,
+      "launches_from_impact_and_inflight": 150,
+      "witness": {
+        "agl_m": 105.0,
+        "ship": [
+          -40000.0,
+          12000.0,
+          11399.977111467157
+        ],
+        "camera": [
+          -40000.0,
+          12000.0,
+          10199.977111467157
+        ],
+        "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+        "sockets": [
+          "bottom_0",
+          "bottom_2",
+          "bottom_3",
+          "bottom_4",
+          "bottom_5"
+        ],
+        "coverage": 5,
+        "asset": {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+          "height_to_hit_m": 105.0,
+          "camera_to_bounds_m": 77.0,
+          "radius_cm": 1600.0
+        },
+        "matched_components": 15
+      }
+    },
+    "idle": {
+      "window": {
+        "start_s": 21,
+        "fps": 72.803,
+        "bursts": 0,
+        "game_ms": 13.733,
+        "render_ms": 0.0,
+        "gpu_ms": 3.98
+      },
+      "trace_begin_seconds": 2848.245800299429,
+      "timer_frames": 74
+    },
+    "fire": {
+      "window": {
+        "start_s": 9.6217,
+        "fps": 60.068,
+        "bursts": 10,
+        "game_ms": 16.592,
+        "render_ms": 0.0,
+        "gpu_ms": 5.481
+      },
+      "trace_begin_seconds": 2876.876212290592,
+      "timer_frames": 61
+    },
+    "ranked_cpu": [
+      {
+        "name": "Slate::Prepass",
+        "extra_exclusive_ms": 0.228,
+        "extra_inclusive_ms": 0.2311,
+        "idle_inclusive_ms": 1.8924,
+        "fire_inclusive_ms": 2.1235,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "Slate_PaintSlowPath",
+        "extra_exclusive_ms": 0.1499,
+        "extra_inclusive_ms": 0.1465,
+        "idle_inclusive_ms": 2.2787,
+        "fire_inclusive_ms": 2.4252,
+        "fire_calls_per_frame": 2.951
+      },
+      {
+        "name": "GuLiSim_Shared/CombatEffects",
+        "extra_exclusive_ms": 0.1394,
+        "extra_inclusive_ms": 0.2081,
+        "idle_inclusive_ms": 0.0014,
+        "fire_inclusive_ms": 0.2095,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "GuLiCombatEffects_Presentation",
+        "extra_exclusive_ms": 0.1389,
+        "extra_inclusive_ms": 0.209,
+        "idle_inclusive_ms": 0.2815,
+        "fire_inclusive_ms": 0.4905,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "GuLiSim_ObjectFamily",
+        "extra_exclusive_ms": 0.1272,
+        "extra_inclusive_ms": 0.2345,
+        "idle_inclusive_ms": 0.4419,
+        "fire_inclusive_ms": 0.6764,
+        "fire_calls_per_frame": 85.738
+      },
+      {
+        "name": "ProcessUntilTasksComplete",
+        "extra_exclusive_ms": 0.1133,
+        "extra_inclusive_ms": 0.5759,
+        "idle_inclusive_ms": 1.8437,
+        "fire_inclusive_ms": 2.4196,
+        "fire_calls_per_frame": 6.885
+      },
+      {
+        "name": "UWorld_Tick",
+        "extra_exclusive_ms": 0.1119,
+        "extra_inclusive_ms": 2.0482,
+        "idle_inclusive_ms": 5.9017,
+        "fire_inclusive_ms": 7.9499,
+        "fire_calls_per_frame": 2.0
+      },
+      {
+        "name": "BP_CombatAvatarFly01_C",
+        "extra_exclusive_ms": 0.0987,
+        "extra_inclusive_ms": 0.0987,
+        "idle_inclusive_ms": 0.3192,
+        "fire_inclusive_ms": 0.4179,
+        "fire_calls_per_frame": 4.918
+      },
+      {
+        "name": "ABP_GroundMech_A4B2_C",
+        "extra_exclusive_ms": 0.0894,
+        "extra_inclusive_ms": 0.0896,
+        "idle_inclusive_ms": 0.2341,
+        "fire_inclusive_ms": 0.3237,
+        "fire_calls_per_frame": 7.869
+      },
+      {
+        "name": "NS_XuntianBellyL3_Near",
+        "extra_exclusive_ms": 0.0886,
+        "extra_inclusive_ms": 0.091,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.091,
+        "fire_calls_per_frame": 17.098
+      },
+      {
+        "name": "GuLiHybrid_MainLogicalBatch",
+        "extra_exclusive_ms": 0.086,
+        "extra_inclusive_ms": 0.8173,
+        "idle_inclusive_ms": 1.5808,
+        "fire_inclusive_ms": 2.3981,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "GuLiCombatEffects_ServiceRecords",
+        "extra_exclusive_ms": 0.0753,
+        "extra_inclusive_ms": 0.0754,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0754,
+        "fire_calls_per_frame": 1.967
+      },
+      {
+        "name": "GuLiHybrid_PumpPeerPackets",
+        "extra_exclusive_ms": 0.0562,
+        "extra_inclusive_ms": 0.056,
+        "idle_inclusive_ms": 0.1903,
+        "fire_inclusive_ms": 0.2463,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "NS_XuntianBlackSmoke",
+        "extra_exclusive_ms": 0.0539,
+        "extra_inclusive_ms": 0.0559,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0559,
+        "fire_calls_per_frame": 15.393
+      },
+      {
+        "name": "GuLiSim_Shared/CommanderMass",
+        "extra_exclusive_ms": 0.0407,
+        "extra_inclusive_ms": 0.0592,
+        "idle_inclusive_ms": 0.2944,
+        "fire_inclusive_ms": 0.3536,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "USkinnedMeshComponent_TickComponent",
+        "extra_exclusive_ms": 0.0384,
+        "extra_inclusive_ms": 0.0476,
+        "idle_inclusive_ms": 0.2354,
+        "fire_inclusive_ms": 0.283,
+        "fire_calls_per_frame": 119.672
+      },
+      {
+        "name": "Tick_Engine",
+        "extra_exclusive_ms": 0.037,
+        "extra_inclusive_ms": 2.3222,
+        "idle_inclusive_ms": 7.5889,
+        "fire_inclusive_ms": 9.9111,
+        "fire_calls_per_frame": 1.0
+      },
+      {
+        "name": "GuLiWingmanFlight_Publish",
+        "extra_exclusive_ms": 0.0342,
+        "extra_inclusive_ms": 0.0346,
+        "idle_inclusive_ms": 0.0032,
+        "fire_inclusive_ms": 0.0378,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "GuLiCommanderPresentation_Interpolation",
+        "extra_exclusive_ms": 0.0318,
+        "extra_inclusive_ms": 0.0345,
+        "idle_inclusive_ms": 0.4004,
+        "fire_inclusive_ms": 0.4348,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "BP_GroundMech_Light_C",
+        "extra_exclusive_ms": 0.0308,
+        "extra_inclusive_ms": 0.0815,
+        "idle_inclusive_ms": 0.2837,
+        "fire_inclusive_ms": 0.3652,
+        "fire_calls_per_frame": 1.967
+      },
+      {
+        "name": "NS_XuntianSilverGlow",
+        "extra_exclusive_ms": 0.0276,
+        "extra_inclusive_ms": 0.0293,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0293,
+        "fire_calls_per_frame": 7.066
+      },
+      {
+        "name": "GuLiCommander_StateTreeRun",
+        "extra_exclusive_ms": 0.0262,
+        "extra_inclusive_ms": 0.0262,
+        "idle_inclusive_ms": 0.112,
+        "fire_inclusive_ms": 0.1382,
+        "fire_calls_per_frame": 49.344
+      },
+      {
+        "name": "GuLiSim_ComponentLogicalCallbacks",
+        "extra_exclusive_ms": 0.0255,
+        "extra_inclusive_ms": 0.0263,
+        "idle_inclusive_ms": 0.0734,
+        "fire_inclusive_ms": 0.0996,
+        "fire_calls_per_frame": 46.23
+      },
+      {
+        "name": "NS_XuntianBlackSmoke_Reduced",
+        "extra_exclusive_ms": 0.0237,
+        "extra_inclusive_ms": 0.0265,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0265,
+        "fire_calls_per_frame": 8.59
+      },
+      {
+        "name": "FWaitingQueue_Unpark_SignalWaitingThread",
+        "extra_exclusive_ms": 0.0231,
+        "extra_inclusive_ms": 0.0231,
+        "idle_inclusive_ms": 0.0567,
+        "fire_inclusive_ms": 0.0797,
+        "fire_calls_per_frame": 32.0
+      },
+      {
+        "name": "Slate::TickPlatform",
+        "extra_exclusive_ms": 0.0225,
+        "extra_inclusive_ms": 0.0225,
+        "idle_inclusive_ms": 0.085,
+        "fire_inclusive_ms": 0.1075,
+        "fire_calls_per_frame": 0.984
+      },
+      {
+        "name": "GuLiHybrid_ReliableHistoryPack",
+        "extra_exclusive_ms": 0.0216,
+        "extra_inclusive_ms": 0.0216,
+        "idle_inclusive_ms": 0.1616,
+        "fire_inclusive_ms": 0.1832,
+        "fire_calls_per_frame": 17.803
+      },
+      {
+        "name": "GuLiCommander_StateTreeContext",
+        "extra_exclusive_ms": 0.0209,
+        "extra_inclusive_ms": 0.0209,
+        "idle_inclusive_ms": 0.0613,
+        "fire_inclusive_ms": 0.0822,
+        "fire_calls_per_frame": 49.344
+      }
+    ],
+    "worst_stack": [
+      {
+        "elapsed_s": 0.5421,
+        "ms": 29.158,
+        "top_exclusive": [
+          [
+            "Slate::Prepass",
+            2.835
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.865
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.243
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            1.021
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            1.008
+          ],
+          [
+            "UWorld_Tick",
+            0.984
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            0.82
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.733
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.696
+          ],
+          [
+            "GuLiSim_Shared/CombatEffects",
+            0.638
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiCommander_PublishMassPose",
+            1.008
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.933
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.827
+          ],
+          [
+            "GuLiSim_Shared/CombatEffects",
+            0.637
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.62
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            0.604
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.596
+          ],
+          [
+            "appCompressMemoryZLIB",
+            0.509
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "UWorld_Tick",
+            18.215,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine"
+            ]
+          ],
+          [
+            "Slate::Prepass",
+            2.851,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows"
+            ]
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            2.72,
+            [
+              "GuLiHybrid_ApplyCompletedWork",
+              "GuLiHybrid_MainApplyBatch",
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSharedSimulation"
+            ]
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            1.974,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.71,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.085,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.763,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.273,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "UWorld_Tick",
+            0.184,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine"
+            ]
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.051,
+            [
+              "GuLiHybrid_MainApplyBatch",
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderMass"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.049,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.044,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.7469,
+        "ms": 26.752,
+        "top_exclusive": [
+          [
+            "Slate::Prepass",
+            2.235
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.978
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            1.854
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.417
+          ],
+          [
+            "appCompressMemoryZLIB",
+            1.395
+          ],
+          [
+            "UWorld_Tick",
+            1.381
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            1.056
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            1.001
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.965
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.946
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiHybrid_NetworkTick",
+            1.638
+          ],
+          [
+            "appCompressMemoryZLIB",
+            1.277
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.001
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.964
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.924
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.849
+          ],
+          [
+            "UWorld_Tick",
+            0.703
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.579
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "UWorld_Tick",
+            14.315,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine"
+            ]
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            6.912,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick"
+            ]
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            4.032,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core"
+            ]
+          ],
+          [
+            "Slate::Prepass",
+            2.246,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.756,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.258,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.967,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core",
+              "GuLiHybrid_NetworkTick"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.703,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.468,
+            [
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSimulation",
+              "GuLiSim_Object/player/ground",
+              "GuLiSim_ObjectFamily"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.322,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.251,
+            [
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete",
+              "BP_GroundMech_Light_C",
+              "USkeletalMeshComponent_TickAnimation"
+            ]
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.211,
+            [
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete",
+              "BP_GroundMech_Light_C",
+              "USkeletalMeshComponent_TickAnimation",
+              "ABP_GroundMech_A4B2_C"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.501,
+        "ms": 24.005,
+        "top_exclusive": [
+          [
+            "Slate::Prepass",
+            2.673
+          ],
+          [
+            "Slate_PaintSlowPath",
+            2.04
+          ],
+          [
+            "GuLiSim_Shared/CombatEffects",
+            1.365
+          ],
+          [
+            "UWorld_Tick",
+            0.951
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.819
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.745
+          ],
+          [
+            "GuLiCombatEffects_Presentation",
+            0.572
+          ],
+          [
+            "Slate::TickPlatform",
+            0.543
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.541
+          ],
+          [
+            "ProcessUntilTasksComplete",
+            0.515
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiSim_Shared/CombatEffects",
+            1.364
+          ],
+          [
+            "Slate::TickPlatform",
+            0.508
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.477
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.473
+          ],
+          [
+            "GuLiPose_Confirm",
+            0.401
+          ],
+          [
+            "GuLiHybrid_ReadObservers",
+            0.341
+          ],
+          [
+            "GuLiCombatEffects_Presentation",
+            0.301
+          ],
+          [
+            "UWorld_Tick",
+            0.273
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "UWorld_Tick",
+            12.629,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine"
+            ]
+          ],
+          [
+            "Slate::Prepass",
+            2.685,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows"
+            ]
+          ],
+          [
+            "GuLiSim_Shared/CombatEffects",
+            1.694,
+            [
+              "GuLiHybrid_ApplyCompletedWork",
+              "GuLiHybrid_MainApplyBatch",
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSharedSimulation"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.548,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.871,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.859,
+            [
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete",
+              "GuLiCommanderPresentationActor",
+              "GuLiCommanderPresentation_RebuildLocalInstances"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.593,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "UWorld_Tick",
+            0.227,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.7736,
+        "ms": 23.854,
+        "top_exclusive": [
+          [
+            "GuLiHybrid_NetworkTick",
+            2.54
+          ],
+          [
+            "Slate::Prepass",
+            2.02
+          ],
+          [
+            "appCompressMemoryZLIB",
+            1.936
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.517
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            1.052
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            1.01
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.934
+          ],
+          [
+            "UWorld_Tick",
+            0.584
+          ],
+          [
+            "GuLiLinearFlight_Publish",
+            0.36
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.348
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiHybrid_NetworkTick",
+            2.325
+          ],
+          [
+            "appCompressMemoryZLIB",
+            1.818
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.976
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.918
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.819
+          ],
+          [
+            "GuLiLinearFlight_Publish",
+            0.36
+          ],
+          [
+            "GuLiHybrid_MainReceipt",
+            0.305
+          ],
+          [
+            "GuLiTargetSnapshot_ReadAdapters",
+            0.234
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            7.103,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick"
+            ]
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            5.037,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core"
+            ]
+          ],
+          [
+            "Slate::Prepass",
+            2.032,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            1.376,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.937,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core",
+              "GuLiHybrid_NetworkTick"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.663,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.233,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "appCompressMemoryZLIB",
+            0.06,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core",
+              "GuLiHybrid_NetworkTick",
+              "FCompression::CompressMemory"
+            ]
+          ],
+          [
+            "appCompressMemoryZLIB",
+            0.059,
+            [
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick",
+              "GuLiHybrid_ApplyCompletedWork",
+              "FCompression::CompressMemory"
+            ]
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.048,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick",
+              "GuLiHybrid_ApplyCompletedWork"
+            ]
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.029,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick",
+              "GuLiHybrid_ApplyCompletedWork"
+            ]
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.026,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "GuLiHybrid_WorldTick",
+              "GuLiHybrid_ApplyCompletedWork"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.4579,
+        "ms": 22.98,
+        "top_exclusive": [
+          [
+            "Slate_PaintSlowPath",
+            3.688
+          ],
+          [
+            "Slate::Prepass",
+            3.461
+          ],
+          [
+            "UWorld_Tick",
+            0.666
+          ],
+          [
+            "ProcessUntilTasksComplete",
+            0.606
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.568
+          ],
+          [
+            "GuLiProjectilePool_WorldSweep",
+            0.482
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.437
+          ],
+          [
+            "GuLiSceneUI_Update",
+            0.403
+          ],
+          [
+            "GuLiCombatEffects_Presentation",
+            0.395
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.393
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "Slate_PaintSlowPath",
+            1.912
+          ],
+          [
+            "Slate::Prepass",
+            0.623
+          ],
+          [
+            "GuLiProjectilePool_WorldSweep",
+            0.482
+          ],
+          [
+            "GuLiProjectilePool_NarrowPhase",
+            0.329
+          ],
+          [
+            "GuLiTargetSnapshot_Sort",
+            0.324
+          ],
+          [
+            "GuLiProjectilePool_Candidates",
+            0.272
+          ],
+          [
+            "GuLiProjectilePool",
+            0.249
+          ],
+          [
+            "GuLiLinearFlight_SubmitDamage",
+            0.226
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "Slate::Prepass",
+            3.478,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            3.188,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.92,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ],
+          [
+            "Slate_PaintSlowPath",
+            0.677,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Slate::Tick (Time and Widgets)",
+              "Slate::DrawWindows",
+              "Slate::DrawWindow"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "idle_render_control": {
+    "extra_editor": {
+      "path": "TestResults/XuntianBelly/CPU/20261205-202654-idle-render-diagnosis",
+      "fps": 48.63455251509128,
+      "passes": [
+        {
+          "name": "SceneRender",
+          "delta": 6.5509,
+          "old": [
+            2.269,
+            11.581,
+            3.973
+          ],
+          "new": [
+            8.82,
+            34.095,
+            6.01
+          ]
+        },
+        {
+          "name": "LumenScreenProbeGather",
+          "delta": 2.5339,
+          "old": [
+            0.207,
+            0.435,
+            1.973
+          ],
+          "new": [
+            2.74,
+            3.261,
+            4.0
+          ]
+        },
+        {
+          "name": "EditorPrimitives",
+          "delta": 2.2878,
+          "old": [
+            0.026,
+            0.026,
+            1.973
+          ],
+          "new": [
+            2.314,
+            2.314,
+            7.0
+          ]
+        },
+        {
+          "name": "SlateUI Title = %s",
+          "delta": 0.0474,
+          "old": [
+            0.566,
+            0.58,
+            2.959
+          ],
+          "new": [
+            0.614,
+            0.627,
+            3.0
+          ]
+        }
+      ],
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "r.ScreenPercentage": 0.0,
+        "sg.ResolutionQuality": 0.0,
+        "r.ScreenPercentage.Default.Desktop.Mode": 1.0,
+        "r.ScreenPercentage.Default.Desktop": 0.0,
+        "r.SecondaryScreenPercentage.GameViewport": 0.0,
+        "r.VSync": 0.0,
+        "t.MaxFPS": 0.0,
+        "r.OneFrameThreadLag": 1.0,
+        "r.GTSyncType": 0.0,
+        "r.RHIThread.Enable": 0.0,
+        "r.AntiAliasingMethod": 1.0,
+        "r.Lumen.HardwareRayTracing": 1.0,
+        "r.Lumen.Reflections.HardwareRayTracing": 1.0,
+        "r.Nanite": 1.0,
+        "r.Shadow.Virtual.Enable": 1.0,
+        "r.RayTracing": 1.0,
+        "r.ViewDistanceScale": 1.0,
+        "r.TemporalAA.Upsampling": 1.0,
+        "r.TSR.History.ScreenPercentage": 200.0,
+        "r.Nanite.MaxPixelsPerEdge": 1.0,
+        "r.Editor.Viewport.OverridePIEScreenPercentage": 1.0,
+        "t.IdleWhenNotForeground": 0.0,
+        "r.DynamicRes.OperationMode": 0.0
+      }
+    },
+    "main_minimized": {
+      "path": "TestResults/XuntianBelly/CPU/20261205-203412-idle-render-diagnosis",
+      "fps": 107.89655956834662,
+      "passes": [
+        {
+          "name": "LumenScreenProbeGather",
+          "delta": 0.0052,
+          "old": [
+            0.207,
+            0.435,
+            1.973
+          ],
+          "new": [
+            0.212,
+            0.441,
+            2.0
+          ]
+        },
+        {
+          "name": "EditorPrimitives",
+          "delta": 0.0007,
+          "old": [
+            0.026,
+            0.026,
+            1.973
+          ],
+          "new": [
+            0.027,
+            0.027,
+            1.998
+          ]
+        },
+        {
+          "name": "SceneRender",
+          "delta": -0.088,
+          "old": [
+            2.269,
+            11.581,
+            3.973
+          ],
+          "new": [
+            2.181,
+            11.475,
+            3.998
+          ]
+        },
+        {
+          "name": "SlateUI Title = %s",
+          "delta": -0.5078,
+          "old": [
+            0.566,
+            0.58,
+            2.959
+          ],
+          "new": [
+            0.058,
+            0.072,
+            0.998
+          ]
+        }
+      ],
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "r.ScreenPercentage": 0.0,
+        "sg.ResolutionQuality": 0.0,
+        "r.ScreenPercentage.Default.Desktop.Mode": 1.0,
+        "r.ScreenPercentage.Default.Desktop": 0.0,
+        "r.SecondaryScreenPercentage.GameViewport": 0.0,
+        "r.VSync": 0.0,
+        "t.MaxFPS": 0.0,
+        "r.OneFrameThreadLag": 1.0,
+        "r.GTSyncType": 0.0,
+        "r.RHIThread.Enable": 0.0,
+        "r.AntiAliasingMethod": 1.0,
+        "r.Lumen.HardwareRayTracing": 1.0,
+        "r.Lumen.Reflections.HardwareRayTracing": 1.0,
+        "r.Nanite": 1.0,
+        "r.Shadow.Virtual.Enable": 1.0,
+        "r.RayTracing": 1.0,
+        "r.ViewDistanceScale": 1.0,
+        "r.TemporalAA.Upsampling": 1.0,
+        "r.TSR.History.ScreenPercentage": 200.0,
+        "r.Nanite.MaxPixelsPerEdge": 1.0,
+        "r.Editor.Viewport.OverridePIEScreenPercentage": 1.0,
+        "t.IdleWhenNotForeground": 0.0,
+        "r.DynamicRes.OperationMode": 0.0
+      }
+    },
+    "main_minimized_log_restored": {
+      "path": "TestResults/XuntianBelly/CPU/20261205-203437-idle-render-diagnosis",
+      "fps": 106.66320548314849,
+      "passes": [
+        {
+          "name": "LumenScreenProbeGather",
+          "delta": 0.006,
+          "old": [
+            0.207,
+            0.435,
+            1.973
+          ],
+          "new": [
+            0.213,
+            0.442,
+            2.0
+          ]
+        },
+        {
+          "name": "EditorPrimitives",
+          "delta": 0.0004,
+          "old": [
+            0.026,
+            0.026,
+            1.973
+          ],
+          "new": [
+            0.026,
+            0.026,
+            1.998
+          ]
+        },
+        {
+          "name": "SceneRender",
+          "delta": -0.0728,
+          "old": [
+            2.269,
+            11.581,
+            3.973
+          ],
+          "new": [
+            2.196,
+            11.504,
+            3.995
+          ]
+        },
+        {
+          "name": "SlateUI Title = %s",
+          "delta": -0.5079,
+          "old": [
+            0.566,
+            0.58,
+            2.959
+          ],
+          "new": [
+            0.058,
+            0.072,
+            0.998
+          ]
+        }
+      ],
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "r.ScreenPercentage": 0.0,
+        "sg.ResolutionQuality": 0.0,
+        "r.ScreenPercentage.Default.Desktop.Mode": 1.0,
+        "r.ScreenPercentage.Default.Desktop": 0.0,
+        "r.SecondaryScreenPercentage.GameViewport": 0.0,
+        "r.VSync": 0.0,
+        "t.MaxFPS": 0.0,
+        "r.OneFrameThreadLag": 1.0,
+        "r.GTSyncType": 0.0,
+        "r.RHIThread.Enable": 0.0,
+        "r.AntiAliasingMethod": 1.0,
+        "r.Lumen.HardwareRayTracing": 1.0,
+        "r.Lumen.Reflections.HardwareRayTracing": 1.0,
+        "r.Nanite": 1.0,
+        "r.Shadow.Virtual.Enable": 1.0,
+        "r.RayTracing": 1.0,
+        "r.ViewDistanceScale": 1.0,
+        "r.TemporalAA.Upsampling": 1.0,
+        "r.TSR.History.ScreenPercentage": 200.0,
+        "r.Nanite.MaxPixelsPerEdge": 1.0,
+        "r.Editor.Viewport.OverridePIEScreenPercentage": 1.0,
+        "t.IdleWhenNotForeground": 0.0,
+        "r.DynamicRes.OperationMode": 0.0
+      }
+    }
+  },
+  "network": {
+    "wire": {
+      "file": "TestResults/XuntianBelly/CPU/20261205-salvo-wire-traffic.json",
+      "duration": 18.004,
+      "samples": 19,
+      "population": 594,
+      "local_soldiers": 301,
+      "sent_kb_s": 572.381,
+      "sent_packets_s": 735.563,
+      "input_mb_s": 4.572,
+      "history_messages_s": 1281.556,
+      "compressed_percent_of_input": 7.018,
+      "history_compressed_percent_of_input": 4.481,
+      "errors": {
+        "peer_payload_decode_failures": 0,
+        "datagram_send_failures": 0,
+        "datagram_rejected_packets": 0,
+        "receive_queue_overflows": 0
+      }
+    },
+    "final": {
+      "file": "TestResults/XuntianBelly/CPU/20261205-salvo-final-traffic.json",
+      "duration": 18.009,
+      "samples": 19,
+      "population": 595,
+      "local_soldiers": 301,
+      "sent_kb_s": 667.68,
+      "sent_packets_s": 832.544,
+      "input_mb_s": 5.093,
+      "history_messages_s": 1424.316,
+      "compressed_percent_of_input": 7.894,
+      "history_compressed_percent_of_input": 5.285,
+      "errors": {
+        "peer_payload_decode_failures": 0,
+        "datagram_send_failures": 0,
+        "datagram_rejected_packets": 0,
+        "receive_queue_overflows": 0
+      }
+    },
+    "directory": {
+      "file": "TestResults/XuntianBelly/CPU/20261205-salvo-directory-traffic.json",
+      "duration": 18.0,
+      "samples": 19,
+      "population": 595,
+      "local_soldiers": 301,
+      "sent_kb_s": 644.871,
+      "sent_packets_s": 832.381,
+      "input_mb_s": 4.884,
+      "history_messages_s": 1357.599,
+      "compressed_percent_of_input": 7.84,
+      "history_compressed_percent_of_input": 5.244,
+      "errors": {
+        "peer_payload_decode_failures": 0,
+        "datagram_send_failures": 0,
+        "datagram_rejected_packets": 0,
+        "receive_queue_overflows": 0
+      }
+    }
+  },
+  "build": {
+    "engine": "D:/UnrealEngine-5.7",
+    "target": "GuLiStrikeEditor Win64 Development",
+    "engine_and_project_build_id": "e2f98afe-ccc7-498e-ae00-6a1ee9d5b5f6",
+    "exit_code": 0,
+    "tests": {
+      "tests": [
+        "GuLiStrike.Commander.Network.RosterCache",
+        "GuLiStrike.Commander.Network.SoldierFastArrayContract",
+        "GuLiStrike.Network.ObjectStateEnvelope",
+        "GuLiStrike.CombatEffects.HybridFieldWireCache",
+        "GuLiStrike.Scale020.GroundWarningPoolingAndRadius",
+        "GuLiStrike.CombatEffects.NetworkOrderAndCleanup",
+        "GuLiStrike.Network.ReflectedState",
+        "GuLiStrike.Network.SmallPeerPayload",
+        "GuLiStrike.Network.ReliableHistory",
+        "GuLiStrike.Network.PeerPayload"
+      ],
+      "completed": [
+        "[2026.12.05-12.53.20:758][741]LogAutomationController: Display: Test Completed. Result={成功} Name={HybridFieldWireCache} Path={GuLiStrike.CombatEffects.HybridFieldWireCache}",
+        "[2026.12.05-12.53.22:152][743]LogAutomationController: Display: Test Completed. Result={成功} Name={NetworkOrderAndCleanup} Path={GuLiStrike.CombatEffects.NetworkOrderAndCleanup}",
+        "[2026.12.05-12.53.22:378][745]LogAutomationController: Display: Test Completed. Result={成功} Name={RosterCache} Path={GuLiStrike.Commander.Network.RosterCache}",
+        "[2026.12.05-12.53.22:400][747]LogAutomationController: Display: Test Completed. Result={成功} Name={SoldierFastArrayContract} Path={GuLiStrike.Commander.Network.SoldierFastArrayContract}",
+        "[2026.12.05-12.53.22:431][749]LogAutomationController: Display: Test Completed. Result={成功} Name={ObjectStateEnvelope} Path={GuLiStrike.Network.ObjectStateEnvelope}",
+        "[2026.12.05-12.53.22:460][751]LogAutomationController: Display: Test Completed. Result={成功} Name={PeerPayload} Path={GuLiStrike.Network.PeerPayload}",
+        "[2026.12.05-12.53.22:644][753]LogAutomationController: Display: Test Completed. Result={成功} Name={ReflectedState} Path={GuLiStrike.Network.ReflectedState}",
+        "[2026.12.05-12.53.22:662][755]LogAutomationController: Display: Test Completed. Result={成功} Name={ReliableHistory} Path={GuLiStrike.Network.ReliableHistory}",
+        "[2026.12.05-12.53.22:745][757]LogAutomationController: Display: Test Completed. Result={成功} Name={SmallPeerPayload} Path={GuLiStrike.Network.SmallPeerPayload}",
+        "[2026.12.05-12.53.22:980][759]LogAutomationController: Display: Test Completed. Result={成功} Name={GroundWarningPoolingAndRadius} Path={GuLiStrike.Scale020.GroundWarningPoolingAndRadius}"
+      ],
+      "passed": true
+    }
+  },
+  "visuals": {
+    "L2": [
+      "NS_XuntianBellyL2_Near",
+      "NS_XuntianBellyL2_MidFar"
+    ],
+    "L3": [
+      "NS_XuntianBellyL3_Near",
+      "NS_XuntianBellyL3_MidFar"
+    ],
+    "changed_art": false
+  },
+  "historical_eleven_bursts": {
+    "file": "TestResults/XuntianBelly/105m/20261205-184809-game-thread-release/L3-3-fire.csv",
+    "fps": 64.052,
+    "idle_fps": 76.592,
+    "highest_cpu_frames": [
+      {
+        "game_ms": 45.6532,
+        "gpu_ms": 5.4944,
+        "bursts": 0
+      },
+      {
+        "game_ms": 25.807,
+        "gpu_ms": 5.1676,
+        "bursts": 0
+      },
+      {
+        "game_ms": 23.094,
+        "gpu_ms": 5.1582,
+        "bursts": 0
+      }
+    ],
+    "has_per_frame_call_stacks": false
+  },
+  "trace_latest": {
+    "folder": "TestResults/XuntianBelly/105m/20261205-211708-gt-salvo-post-stack",
+    "matched_round": {
+      "tier": 3,
+      "repeat": 1,
+      "idle_fps": 106.298,
+      "idle_worst": {
+        "start_s": 7.2438,
+        "fps": 98.336,
+        "bursts": 0,
+        "game_ms": 9.569,
+        "render_ms": 6.681,
+        "gpu_ms": 3.468
+      },
+      "idle_game_ms": 8.647,
+      "idle_gpu_ms": 3.482,
+      "busiest": {
+        "start_s": 18.316,
+        "fps": 98.304,
+        "bursts": 11,
+        "game_ms": 9.901,
+        "render_ms": 7.497,
+        "gpu_ms": 4.839
+      },
+      "busiest_drop_fps": 7.994,
+      "worst": {
+        "start_s": 28.3654,
+        "fps": 88.913,
+        "bursts": 3,
+        "game_ms": 10.916,
+        "render_ms": 7.644,
+        "gpu_ms": 5.242
+      },
+      "worst_drop_fps": 17.385,
+      "fire_passed": false,
+      "displayed_bursts": 150,
+      "impact_fields": 150,
+      "launches_from_impact_and_inflight": 150,
+      "witness": {
+        "agl_m": 105.0,
+        "ship": [
+          -40000.0,
+          12000.0,
+          11399.977111467157
+        ],
+        "camera": [
+          -40000.0,
+          12000.0,
+          10199.977111467157
+        ],
+        "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+        "sockets": [
+          "bottom_0",
+          "bottom_2",
+          "bottom_3",
+          "bottom_4",
+          "bottom_5"
+        ],
+        "coverage": 5,
+        "asset": {
+          "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+          "height_to_hit_m": 105.00000000000001,
+          "camera_to_bounds_m": 77.00000000000001,
+          "radius_cm": 1600.0
+        },
+        "matched_components": 15
+      }
+    },
+    "idle": {
+      "window": {
+        "start_s": 19,
+        "fps": 106.172,
+        "bursts": 0,
+        "game_ms": 8.652,
+        "render_ms": 6.572,
+        "gpu_ms": 3.497
+      },
+      "trace_begin_seconds": 1485.2660234002924,
+      "timer_frames": 107
+    },
+    "fire": {
+      "window": {
+        "start_s": 18.316,
+        "fps": 98.304,
+        "bursts": 11,
+        "game_ms": 9.901,
+        "render_ms": 7.497,
+        "gpu_ms": 4.839
+      },
+      "trace_begin_seconds": 1524.589722089766,
+      "timer_frames": 99
+    },
+    "ranked_cpu": [
+      {
+        "name": "GuLiCombatEffects_Presentation",
+        "extra_exclusive_ms": 0.1302,
+        "extra_inclusive_ms": 0.2031,
+        "idle_inclusive_ms": 0.2207,
+        "fire_inclusive_ms": 0.4238,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "NS_XuntianBellyL3_Near",
+        "extra_exclusive_ms": 0.0711,
+        "extra_inclusive_ms": 0.073,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.073,
+        "fire_calls_per_frame": 17.121
+      },
+      {
+        "name": "Tick_Core",
+        "extra_exclusive_ms": 0.0708,
+        "extra_inclusive_ms": 0.0544,
+        "idle_inclusive_ms": 0.7391,
+        "fire_inclusive_ms": 0.7935,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "ProcessUntilTasksComplete",
+        "extra_exclusive_ms": 0.0649,
+        "extra_inclusive_ms": 0.2264,
+        "idle_inclusive_ms": 1.7645,
+        "fire_inclusive_ms": 1.9909,
+        "fire_calls_per_frame": 6.98
+      },
+      {
+        "name": "GuLiSim_Shared/CombatEffects",
+        "extra_exclusive_ms": 0.0576,
+        "extra_inclusive_ms": 0.0822,
+        "idle_inclusive_ms": 0.0009,
+        "fire_inclusive_ms": 0.0831,
+        "fire_calls_per_frame": 0.606
+      },
+      {
+        "name": "UWorld_Tick",
+        "extra_exclusive_ms": 0.0497,
+        "extra_inclusive_ms": 0.8222,
+        "idle_inclusive_ms": 4.9563,
+        "fire_inclusive_ms": 5.7784,
+        "fire_calls_per_frame": 2.0
+      },
+      {
+        "name": "NS_XuntianBlackSmoke",
+        "extra_exclusive_ms": 0.0483,
+        "extra_inclusive_ms": 0.0499,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0499,
+        "fire_calls_per_frame": 14.798
+      },
+      {
+        "name": "GuLiSim_ObjectFamily",
+        "extra_exclusive_ms": 0.0417,
+        "extra_inclusive_ms": 0.079,
+        "idle_inclusive_ms": 0.3072,
+        "fire_inclusive_ms": 0.3862,
+        "fire_calls_per_frame": 52.253
+      },
+      {
+        "name": "GuLiHybrid_MainLogicalBatch",
+        "extra_exclusive_ms": 0.0395,
+        "extra_inclusive_ms": 0.3173,
+        "idle_inclusive_ms": 1.0943,
+        "fire_inclusive_ms": 1.4116,
+        "fire_calls_per_frame": 0.616
+      },
+      {
+        "name": "GuLiSceneUI_Update",
+        "extra_exclusive_ms": 0.035,
+        "extra_inclusive_ms": 0.0426,
+        "idle_inclusive_ms": 0.3081,
+        "fire_inclusive_ms": 0.3507,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "GuLiWingmanFlight_Publish",
+        "extra_exclusive_ms": 0.0347,
+        "extra_inclusive_ms": 0.0351,
+        "idle_inclusive_ms": 0.0029,
+        "fire_inclusive_ms": 0.038,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "GuLiCombatEffects_ServiceRecords",
+        "extra_exclusive_ms": 0.0303,
+        "extra_inclusive_ms": 0.0304,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0304,
+        "fire_calls_per_frame": 1.596
+      },
+      {
+        "name": "Slate::Prepass",
+        "extra_exclusive_ms": 0.0245,
+        "extra_inclusive_ms": 0.0253,
+        "idle_inclusive_ms": 0.3729,
+        "fire_inclusive_ms": 0.3982,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "NS_XuntianSilverGlow",
+        "extra_exclusive_ms": 0.0228,
+        "extra_inclusive_ms": 0.0241,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0241,
+        "fire_calls_per_frame": 7.697
+      },
+      {
+        "name": "NS_XuntianBlackSmoke_Reduced",
+        "extra_exclusive_ms": 0.0213,
+        "extra_inclusive_ms": 0.0228,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0228,
+        "fire_calls_per_frame": 8.808
+      },
+      {
+        "name": "Slate::AddLineElements",
+        "extra_exclusive_ms": 0.0187,
+        "extra_inclusive_ms": 0.0187,
+        "idle_inclusive_ms": 0.0132,
+        "fire_inclusive_ms": 0.0319,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "GuLiSim_Shared/CommanderMass",
+        "extra_exclusive_ms": 0.0186,
+        "extra_inclusive_ms": 0.0263,
+        "idle_inclusive_ms": 0.2009,
+        "fire_inclusive_ms": 0.2271,
+        "fire_calls_per_frame": 0.606
+      },
+      {
+        "name": "BP_CombatAvatarFly01_C",
+        "extra_exclusive_ms": 0.0177,
+        "extra_inclusive_ms": 0.0177,
+        "idle_inclusive_ms": 0.2986,
+        "fire_inclusive_ms": 0.3162,
+        "fire_calls_per_frame": 5.0
+      },
+      {
+        "name": "GuLiCommanderPresentation_Interpolation",
+        "extra_exclusive_ms": 0.0177,
+        "extra_inclusive_ms": 0.0191,
+        "idle_inclusive_ms": 0.3739,
+        "fire_inclusive_ms": 0.3929,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "DeferredRenderUpdates_GameThread",
+        "extra_exclusive_ms": 0.0165,
+        "extra_inclusive_ms": 0.1394,
+        "idle_inclusive_ms": 0.4617,
+        "fire_inclusive_ms": 0.6011,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "FViewport_Draw",
+        "extra_exclusive_ms": 0.0161,
+        "extra_inclusive_ms": 0.0212,
+        "idle_inclusive_ms": 0.3006,
+        "fire_inclusive_ms": 0.3218,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "ABP_GroundMech_A4B2_C",
+        "extra_exclusive_ms": 0.0142,
+        "extra_inclusive_ms": 0.0144,
+        "idle_inclusive_ms": 0.2087,
+        "fire_inclusive_ms": 0.223,
+        "fire_calls_per_frame": 6.465
+      },
+      {
+        "name": "GuLiCommander_StateTreeRun",
+        "extra_exclusive_ms": 0.0142,
+        "extra_inclusive_ms": 0.0142,
+        "idle_inclusive_ms": 0.0751,
+        "fire_inclusive_ms": 0.0893,
+        "fire_calls_per_frame": 30.404
+      },
+      {
+        "name": "GuLiHybrid_LinearFlightService",
+        "extra_exclusive_ms": 0.0132,
+        "extra_inclusive_ms": 0.0086,
+        "idle_inclusive_ms": 0.1365,
+        "fire_inclusive_ms": 0.1451,
+        "fire_calls_per_frame": 4.04
+      },
+      {
+        "name": "Slate::Tick (Time and Widgets)",
+        "extra_exclusive_ms": 0.0132,
+        "extra_inclusive_ms": 0.1354,
+        "idle_inclusive_ms": 1.1157,
+        "fire_inclusive_ms": 1.2511,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "GuLiHybrid_PumpPeerPackets",
+        "extra_exclusive_ms": 0.0129,
+        "extra_inclusive_ms": 0.0128,
+        "idle_inclusive_ms": 0.1644,
+        "fire_inclusive_ms": 0.1772,
+        "fire_calls_per_frame": 0.99
+      },
+      {
+        "name": "NiagaraComponent",
+        "extra_exclusive_ms": 0.0129,
+        "extra_inclusive_ms": 0.1027,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.1027,
+        "fire_calls_per_frame": 62.606
+      },
+      {
+        "name": "GuLiClientFlightPrediction",
+        "extra_exclusive_ms": 0.012,
+        "extra_inclusive_ms": 0.0186,
+        "idle_inclusive_ms": 0.0405,
+        "fire_inclusive_ms": 0.0591,
+        "fire_calls_per_frame": 335.384
+      },
+      {
+        "name": "FWaitingQueue_Unpark_SignalWaitingThread",
+        "extra_exclusive_ms": 0.0112,
+        "extra_inclusive_ms": 0.0112,
+        "idle_inclusive_ms": 0.0533,
+        "fire_inclusive_ms": 0.0645,
+        "fire_calls_per_frame": 30.182
+      },
+      {
+        "name": "NS_WingmanGroundFlight_SphereTrail",
+        "extra_exclusive_ms": 0.011,
+        "extra_inclusive_ms": 0.0122,
+        "idle_inclusive_ms": 0,
+        "fire_inclusive_ms": 0.0122,
+        "fire_calls_per_frame": 2.98
+      }
+    ],
+    "worst_stack": [
+      {
+        "elapsed_s": 0.8034,
+        "ms": 23.468,
+        "top_exclusive": [
+          [
+            "Tick_Core",
+            6.947
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            3.145
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.864
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.719
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.651
+          ],
+          [
+            "UWorld_Tick",
+            0.497
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.384
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.382
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.355
+          ],
+          [
+            "Slate::Prepass",
+            0.353
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "Tick_Core",
+            6.797
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            2.986
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.795
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.698
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.642
+          ],
+          [
+            "GuLiLinearFlight_Publish",
+            0.273
+          ],
+          [
+            "GuLiHybrid_ProjectLedger",
+            0.23
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.184
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "Tick_Core",
+            11.032,
+            [
+              "FEngineLoop::Tick",
+              "Frame"
+            ]
+          ],
+          [
+            "GuLiHybrid_NetworkTick",
+            4.069,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core"
+            ]
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.865,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core",
+              "GuLiHybrid_NetworkTick"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.7715,
+        "ms": 17.708,
+        "top_exclusive": [
+          [
+            "GuLiHybrid_NetworkTick",
+            1.888
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.419
+          ],
+          [
+            "GuLiPose_Confirm",
+            0.785
+          ],
+          [
+            "UWorld_Tick",
+            0.764
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.73
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.567
+          ],
+          [
+            "GuLiCommanderPresentation_Interpolation",
+            0.567
+          ],
+          [
+            "GuLiHybrid_MainDispatchJob",
+            0.528
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.502
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.454
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiHybrid_NetworkTick",
+            1.729
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.22
+          ],
+          [
+            "GuLiHybrid_ApplyCompletedWork",
+            0.709
+          ],
+          [
+            "GuLiPose_Confirm",
+            0.523
+          ],
+          [
+            "GuLiHybrid_PumpPeerPackets",
+            0.498
+          ],
+          [
+            "GuLiHybrid_ReliableHistoryPack",
+            0.492
+          ],
+          [
+            "GuLiLinearFlight_Publish",
+            0.447
+          ],
+          [
+            "GuLiHybrid_MainDispatchJob",
+            0.346
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "GuLiHybrid_NetworkTick",
+            2.507,
+            [
+              "FEngineLoop::Tick",
+              "Frame",
+              "Tick_Core"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.199,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.14,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.034,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.025,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.022,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.7397,
+        "ms": 16.919,
+        "top_exclusive": [
+          [
+            "GuLiCommander_SoldierCombat",
+            2.511
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            1.021
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.54
+          ],
+          [
+            "Slate::Prepass",
+            0.497
+          ],
+          [
+            "UWorld_Tick",
+            0.477
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.471
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.468
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.442
+          ],
+          [
+            "ProcessUntilTasksComplete",
+            0.44
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.328
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiCommander_SoldierCombat",
+            2.511
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.904
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.54
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.471
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.442
+          ],
+          [
+            "GuLiHybrid_ControlPointMembership",
+            0.326
+          ],
+          [
+            "GuLiCommander_CommitBehaviorRequests",
+            0.296
+          ],
+          [
+            "GuLiTargetSnapshot_ReadAdapters",
+            0.279
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "GuLiSim_Shared/CommanderMass",
+            4.146,
+            [
+              "GuLiHybrid_ApplyCompletedWork",
+              "GuLiHybrid_MainApplyBatch",
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSharedSimulation"
+            ]
+          ],
+          [
+            "GuLiCommander_SoldierCombat",
+            2.511,
+            [
+              "GuLiHybrid_MainApplyBatch",
+              "GuLiHybrid_MainDispatchJob",
+              "GuLiHybrid_MainLogicalBatch",
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderMass"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.6333,
+        "ms": 16.264,
+        "top_exclusive": [
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            1.856
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.738
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.634
+          ],
+          [
+            "USkinnedMeshComponent_TickComponent",
+            0.583
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.582
+          ],
+          [
+            "GuLiSim_Shared/CommanderTasks",
+            0.552
+          ],
+          [
+            "UWorld_Tick",
+            0.545
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.532
+          ],
+          [
+            "ABP_GroundMech_A4B2_C",
+            0.404
+          ],
+          [
+            "GuLiCommander_SoldierCombat",
+            0.392
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            1.739
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.738
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.582
+          ],
+          [
+            "GuLiSim_Shared/CommanderTasks",
+            0.551
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.532
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.518
+          ],
+          [
+            "USkinnedMeshComponent_TickComponent",
+            0.419
+          ],
+          [
+            "GuLiCommander_SoldierCombat",
+            0.392
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            1.856,
+            [
+              "FEngineLoop::Tick",
+              "Frame"
+            ]
+          ]
+        ]
+      },
+      {
+        "elapsed_s": 0.2319,
+        "ms": 16.193,
+        "top_exclusive": [
+          [
+            "GuLiCommander_StateTreeRun",
+            2.143
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            1.101
+          ],
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            1.081
+          ],
+          [
+            "UWorld_Tick",
+            0.637
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.626
+          ],
+          [
+            "GuLiCombatEffects_Presentation",
+            0.476
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.469
+          ],
+          [
+            "GuLiSim_ObjectFamily",
+            0.385
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.383
+          ],
+          [
+            "GuLiCommander_CommitBehaviorRequests",
+            0.346
+          ]
+        ],
+        "extra_vs_median": [
+          [
+            "GuLiCommander_StateTreeRun",
+            2.143
+          ],
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            0.965
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.902
+          ],
+          [
+            "GuLiSim_Shared/CommanderMass",
+            0.51
+          ],
+          [
+            "GuLiCommander_StateTreeContext",
+            0.469
+          ],
+          [
+            "GuLiCommander_PublishMassPose",
+            0.383
+          ],
+          [
+            "GuLiCommander_CommitBehaviorRequests",
+            0.346
+          ],
+          [
+            "GuLiCommander_StateTreeEligibility",
+            0.267
+          ]
+        ],
+        "longest_leaves": [
+          [
+            "FEngineLoop_UpdateTimeAndHandleMaxTickRate",
+            1.081,
+            [
+              "FEngineLoop::Tick",
+              "Frame"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.962,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.039,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.039,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.036,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.034,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.03,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ],
+          [
+            "BP_CombatAvatarFly01_C",
+            0.027,
+            [
+              "Frame",
+              "Tick_Engine",
+              "UWorld_Tick",
+              "TickCompletionEvents",
+              "ProcessUntilTasksComplete"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.018,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.013,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.01,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ],
+          [
+            "GuLiCommander_StateTreeRun",
+            0.009,
+            [
+              "GuLiHybrid_MainSharedSimulation",
+              "GuLiSim_Shared/CommanderTasks",
+              "MassExecutor Run",
+              "MassExecutor_RunProcessorsView",
+              "GuLiCommanderMassStateTreeProcessor_0"
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+}

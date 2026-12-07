@@ -26,6 +26,8 @@ public:
 	virtual void Deinitialize() override;
 	UFUNCTION(BlueprintCallable, Category="VFX")
 	bool GetDefinition(int32 VfxId, FGuLiStrikeVfxEffectsRow& Definition);
+	/** Borrowed for the current lookup. Review overrides or world teardown can invalidate it. */
+	const FGuLiStrikeVfxEffectsRow* FindDefinition(int32 VfxId);
 	/** Set LoadIfNeeded=false after an asynchronous load to avoid introducing a synchronous load. */
 	UFUNCTION(BlueprintCallable, Category="VFX", meta=(DeterminesOutputType="ExpectedClass"))
 	UObject* LoadResource(int32 VfxId, TSubclassOf<UObject> ExpectedClass, bool LoadIfNeeded = true);

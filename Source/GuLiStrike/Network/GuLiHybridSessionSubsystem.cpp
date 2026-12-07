@@ -57,6 +57,8 @@ struct UGuLiHybridSessionSubsystem::FState
     TSharedPtr<FMailbox, ESPMode::ThreadSafe> Mailbox;
     std::map<GuLiNet::Id, std::shared_ptr<GuLiNet::PeerChannel>> Channels;
     std::map<GuLiNet::Id, std::shared_ptr<GuLiHybridReliablePayload::FPeerHistory>> PayloadHistories;
+    GuLiHybridPeerPayload::FDeflateContext SynchronousCompressor;
+    GuLiHybridPeerPayload::FDeflateContext SmallSynchronousCompressor{Z_BEST_SPEED};
     std::map<GuLiNet::Id, GuLiNet::Id> PairKeys;
     std::shared_ptr<const GuLiNet::MotionObjectTable> MotionObjects;
     struct FMotionSlot
@@ -502,7 +504,9 @@ bool UGuLiHybridSessionSubsystem::QueuePeerPayload(const FGuid& Peer,const GuLiN
         else
         {
             GuLiNet::Bytes Packed;
-            const bool PackedBody=bPrepared?bPacked:GuLiHybridPeerPayload::Pack(Core,Packed,&ReferenceBytes);
+            auto& Compressor=Core.Body.size()<=4096?State->SmallSynchronousCompressor:State->SynchronousCompressor;
+            const bool PackedBody=bPrepared?bPacked:GuLiHybridPeerPayload::Pack(Core,Packed,&ReferenceBytes,&Compressor,
+                GuLiHybridPeerPayload::ESearch::BoundedDictionarySavings);
             if (bPrepared && bPacked) Packed.assign(Prepared.GetData(),Prepared.GetData()+Prepared.Num());
             if (PackedBody)
             {
@@ -518,8 +522,12 @@ bool UGuLiHybridSessionSubsystem::QueuePeerPayload(const FGuid& Peer,const GuLiN
             bool Valid=R.U32(Count) && Count<=4096;
             for (uint32 I=0;Valid && I<Count;++I)
             {
-                GuLiNet::StateFragment F;Valid=GuLiNet::ReadStateFragment(R,F);
-                if (Valid && F.Key.Capability=="object" && F.Version==1) Births.push_back(F.Key.Object);
+                GuLiNet::StateKey Key;
+                uint32 Schema;
+                GuLiNet::Revision Version;
+                std::span<const uint8> Payload;
+                Valid=GuLiNet::ReadStateFragmentHeader(R,Key,Schema,Version) && R.BlobView(Payload);
+                if (Valid && Key.Capability=="object" && Version==1) Births.push_back(Key.Object);
             }
             if (Valid && R.Done()) for (const auto& Key:Births)
             {

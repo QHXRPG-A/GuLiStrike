@@ -21,6 +21,7 @@ public:
 	void AddBlast(const FVector& Location, float Radius);
 	void Publish(double Now);
 	virtual FPrimitiveSceneProxy* CreateSceneProxy() override;
+	virtual void SendRenderDynamicData_Concurrent() override;
 	virtual FBoxSphereBounds CalcBounds(const FTransform& LocalToWorld) const override;
 	UFUNCTION(BlueprintPure, Category="Ship|Presentation") int32 GetActiveBlastCount() const { return Blasts.Num(); }
 	UFUNCTION(BlueprintPure, Category="Ship|Presentation") int64 GetPublishedBlastCount() const { return PublishedBlasts; }

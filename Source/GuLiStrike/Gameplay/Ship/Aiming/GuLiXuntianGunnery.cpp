@@ -312,8 +312,21 @@ void UGuLiXuntianGunnery::UpdateGun(FGuLiXuntianMount& G, double Delta)
     G.bHasGeometry=true;
     const bool Tracking=bHasAim && G.bGround==bGround;
     const FQuat Hull=Ship()->GetActorQuat();
-    FVector Desired=Tracking ? BoreTo(G,AimPoint) : G.RestForward;
-    G.bReachable=Tracking && (!G.bGround || GroundMargin(G,AimPoint,Desired,Hull,GroundMinDepression,GroundMaxDepression)>=0);
+    FVector Desired=G.RestForward;
+    G.bReachable=false;
+    if (Tracking)
+    {
+        if (G.SolvedBarrel!=G.Barrel || G.SolvedPoint!=AimPoint || !G.SolvedFrame.Equals(G.Frame,0.)
+            || !G.SolvedHull.Equals(Hull,0.) || G.SolvedMinDepression!=GroundMinDepression || G.SolvedMaxDepression!=GroundMaxDepression)
+        {
+            G.SolvedDirection=BoreTo(G,AimPoint);
+            G.bSolvedReachable=!G.bGround || GroundMargin(G,AimPoint,G.SolvedDirection,Hull,GroundMinDepression,GroundMaxDepression)>=0;
+            G.SolvedBarrel=G.Barrel;G.SolvedPoint=AimPoint;G.SolvedFrame=G.Frame;G.SolvedHull=Hull;
+            G.SolvedMinDepression=GroundMinDepression;G.SolvedMaxDepression=GroundMaxDepression;
+        }
+        Desired=G.SolvedDirection;
+        G.bReachable=G.bSolvedReachable;
+    }
     auto Limit=[&](FVector D)
     {
         if (!G.bGround) return D;

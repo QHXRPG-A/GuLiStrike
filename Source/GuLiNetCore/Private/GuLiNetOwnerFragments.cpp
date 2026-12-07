@@ -44,9 +44,13 @@ ObjectKey MiningClusterObject(std::uint32_t N) {return {ObjectKind::ResourceNode
 ObjectKey TerritoryStateObject(std::uint32_t N) {return {ObjectKind::Territory,StableId("GuLiTerritoryAccount/v1",std::to_string(N)),1};}
 void WriteStateFragment(Writer& W,const StateFragment& V)
 {W.Key(V.Key.Object);W.Text(V.Key.Capability);W.U32(V.Schema);W.U64(V.Version);W.Blob(V.Value);}
+bool ReadStateFragmentHeader(Reader& R,StateKey& Key,std::uint32_t& Schema,Revision& Version)
+{
+    return R.Key(Key.Object) && Key.Object.Valid() && R.Text(Key.Capability,512) && !Key.Capability.empty()
+        && R.U32(Schema) && Schema==1 && R.U64(Version);
+}
 bool ReadStateFragment(Reader& R,StateFragment& V)
-{return R.Key(V.Key.Object) && V.Key.Object.Valid() && R.Text(V.Key.Capability,512) && !V.Key.Capability.empty()
-    && R.U32(V.Schema) && V.Schema==1 && R.U64(V.Version) && R.Blob(V.Value);}
+{return ReadStateFragmentHeader(R,V.Key,V.Schema,V.Version) && R.Blob(V.Value);}
 Bytes EncodeOwnerWork(const OwnerWork& V)
 {
     TraceScope Scope("GuLiHybrid_CoreEncodeWork");

@@ -1,0 +1,35 @@
+{
+  "runs": 12,
+  "expansion_seconds": 0.5,
+  "directions": 16,
+  "results": {
+    "L2-Near": {
+      "target_cm": 1200.0,
+      "source_cm": 1183.86,
+      "candidate_cm": 1185.02,
+      "candidate_vs_source_percent": 0.1,
+      "within_target": true
+    },
+    "L2-MidFar": {
+      "target_cm": 1200.0,
+      "source_cm": 1181.02,
+      "candidate_cm": 1181.76,
+      "candidate_vs_source_percent": 0.06,
+      "within_target": true
+    },
+    "L3-Near": {
+      "target_cm": 1600.0,
+      "source_cm": 1563.84,
+      "candidate_cm": 1567.12,
+      "candidate_vs_source_percent": 0.21,
+      "within_target": true
+    },
+    "L3-MidFar": {
+      "target_cm": 1600.0,
+      "source_cm": 1557.14,
+      "candidate_cm": 1564.23,
+      "candidate_vs_source_percent": 0.45,
+      "within_target": true
+    }
+  }
+}

@@ -12,11 +12,6 @@ import tempfile
 
 SCRATCH = Path(tempfile.gettempdir())/'GuLiXuntianBlastGeometry'
 ROOT = Path(__file__).resolve().parents[2]
-SYSTEMS = (
-    '/Game/Stylized_Explosion_Pack_Vol1/VFX/N_Stylized_Explosion_1A_Classic_Explosion',
-    '/Game/_VFXResources/Niagara_System/NS_Explosion_04',
-    '/Game/_VFXResources/Niagara_System/NS_Explosion_07',
-)
 PRIMARY = (
     ('Explosion_Flipbook',),
     ('NE_Cloud_01', 'NE_Cloud_02'),
@@ -31,32 +26,53 @@ EXPANSION = .5
 def capture(label, scales=(1, 1, 1), runs=8, from_fields=True, frames=24):
     import unreal
     assert not unreal.WidgetService.is_pie_running()
-    assert runs > 0 and len(scales) == len(SYSTEMS) and frames >= HZ * EXPANSION
+    assert runs > 0 and len(scales) == len(PRIMARY) and frames >= HZ * EXPANSION
     SCRATCH.mkdir(parents=True,exist_ok=True)
-    for name in MESHES:
-        mesh=unreal.load_asset('/Game/_VFXResources/Static_Mesh/'+name)
-        vertices=set()
-        for section in range(mesh.get_num_sections(0)):
-            pts=unreal.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)[0]
-            vertices.update(p.to_tuple() for p in pts)
-        with (SCRATCH/(name+'.f32')).open('wb') as out:
-            array('f',(v for p in sorted(vertices) for v in p)).tofile(out)
     world=unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     cache_lib=unreal.NiagaraSimCacheFunctionLibrary
     params=unreal.NiagaraSimCacheCreateParameters()
     params.set_editor_property('attribute_capture_mode',unreal.NiagaraSimCacheAttributeCaptureMode.ALL)
     # Each sample stores position, sprite/mesh size, velocity, orientation, mesh index, and opacity.
-    meta={'label':label,'runs':runs,'fps':HZ,'frames':frames,'scale':[],'fields':[],'stride':15,'slices':[]}
+    meta={'label':label,'runs':runs,'fps':HZ,'frames':frames,'scale':[],'fields':[],'stride':15,'slices':[],'mesh_files':[]}
+    geometry_indices={}
     blank_rot=unreal.Quat(0,0,0,1)
-    registry = json.loads((ROOT/'Data/Json/DT_GuLiStrikeVfx_Effects.json').read_text(encoding='utf8'))
+    table = unreal.load_asset('/Game/GuLiStrike/Data/DT_GuLiStrikeVfx_Effects')
+    registry = json.loads(unreal.DataTableFunctionLibrary.export_data_table_to_json_string(table))
     with (SCRATCH/(label+'.f32')).open('wb') as output:
         offset=0
-        for tier,(path,names,scale) in enumerate(zip(SYSTEMS,PRIMARY,scales),1):
+        for tier,(names,scale) in enumerate(zip(PRIMARY,scales),1):
             impact=unreal.load_asset('/Game/GuLiStrike/FX/Xuntian/Belly/DA_XuntianBellyImpact'+str(tier))
             var=impact.activation_variants[0]
             row = next(row for row in registry if row['Id'] == var.vfx_id)
-            assert row['ResourcePath'].split('.', 1)[0] == path and set(row['Scale'].values()) == {1}, row
+            definition = unreal.GuLiVfxRegistrySubsystem.get_definition_without_world(var.vfx_id)
+            assert row['Name']==f'XuntianBellyExplosion{tier}' and definition.scale.to_tuple()==(1,1,1), row
             asset = unreal.load_asset(row['ResourcePath'])
+            path = asset.get_outermost().get_name()
+            slot_indices={}
+            if tier>1:
+                prefix=asset.get_path_name()+':'
+                for renderer in unreal.ObjectIterator(unreal.NiagaraRendererProperties):
+                    if not renderer.get_path_name().startswith(prefix) or renderer.get_class().get_name()!='NiagaraMeshRendererProperties':
+                        continue
+                    emitter=renderer.get_outer().get_name().rsplit('_',1)[0]
+                    if emitter not in names: continue
+                    indices=[]
+                    for slot in renderer.get_editor_property('Meshes'):
+                        mesh=slot.get_editor_property('Mesh')
+                        key=mesh.get_path_name()
+                        if key not in geometry_indices:
+                            geometry_indices[key]=len(geometry_indices)
+                            file=f'{label}-mesh-{geometry_indices[key]}.f32'
+                            vertices=set()
+                            for section in range(mesh.get_num_sections(0)):
+                                pts=unreal.ProceduralMeshLibrary.get_section_from_static_mesh(mesh,0,section)[0]
+                                vertices.update(p.to_tuple() for p in pts)
+                            with (SCRATCH/file).open('wb') as out:
+                                array('f',(v for p in sorted(vertices) for v in p)).tofile(out)
+                            meta['mesh_files'].append(file)
+                        indices.append(geometry_indices[key])
+                    slot_indices[emitter]=indices
+                assert set(slot_indices)==set(names), (path,slot_indices)
             parameter=str(var.scale_parameter_name) if from_fields else 'User.Area_Scale'
             scale=float(impact.radius)/impact.visual_reference_radius if from_fields else scale
             component_scale=scale if parameter=='None' else 1
@@ -98,10 +114,10 @@ def capture(label, scales=(1, 1, 1), runs=8, from_fields=True, frames=24):
                                     q=orientations[i] if len(orientations) else blank_rot
                                     color=colors[i] if len(colors) else None
                                     mesh_index=mesh_ids[i] if len(mesh_ids) else 0
-                                    assert 0<=mesh_index<len(MESHES)
+                                    assert 0<=mesh_index<len(slot_indices[name])
                                     data.extend((pos.x*component_scale,pos.y*component_scale,pos.z*component_scale,
                                         size.x*component_scale,size.y*component_scale,size.z*component_scale,vel.x,vel.y,vel.z,
-                                        q.x,q.y,q.z,q.w,mesh_index,color.a if color else 1))
+                                        q.x,q.y,q.z,q.w,slot_indices[name][mesh_index],color.a if color else 1))
                             data.tofile(output)
                             meta['slices'].append([tier,run,frame,name,offset,count])
                             offset+=count
@@ -155,8 +171,8 @@ def analyze(label):
     meta=json.loads((SCRATCH/(label+'.json')).read_text(encoding='utf8'))
     rows=np.memmap(SCRATCH/(label+'.f32'),dtype='float32',mode='r').reshape(-1,meta['stride'])
     meshes=[]
-    for name in MESHES:
-        v=np.fromfile(SCRATCH/(name+'.f32'),dtype='float32').reshape(-1,3).astype('float64')
+    for file in meta.get('mesh_files',[name+'.f32' for name in MESHES]):
+        v=np.fromfile(SCRATCH/file,dtype='float32').reshape(-1,3).astype('float64')
         meshes.append((v,float(np.linalg.norm(v,axis=1).max())))
     angles=2*math.pi*np.arange(16)/16
     headings=np.array([np.cos(angles),np.sin(angles),np.zeros(16)]).T

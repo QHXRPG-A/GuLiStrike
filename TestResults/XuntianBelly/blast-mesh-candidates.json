@@ -1,0 +1,148 @@
+{
+  "meshes": {
+    "Near": {
+      "SM_CloudSphere_03": {
+        "source_triangles": 30720,
+        "triangles": 1920,
+        "vertices": 1104,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near"
+      },
+      "SM_CloudSphere_04": {
+        "source_triangles": 7680,
+        "triangles": 960,
+        "vertices": 589,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near"
+      },
+      "SM_CloudSphere_02": {
+        "source_triangles": 7680,
+        "triangles": 960,
+        "vertices": 593,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_Near.SM_CloudSphere_02_Near"
+      }
+    },
+    "MidFar": {
+      "SM_CloudSphere_03": {
+        "source_triangles": 30720,
+        "triangles": 768,
+        "vertices": 462,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_MidFar.SM_CloudSphere_03_MidFar"
+      },
+      "SM_CloudSphere_04": {
+        "source_triangles": 7680,
+        "triangles": 384,
+        "vertices": 251,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_MidFar.SM_CloudSphere_04_MidFar"
+      },
+      "SM_CloudSphere_02": {
+        "source_triangles": 7680,
+        "triangles": 384,
+        "vertices": 255,
+        "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_MidFar.SM_CloudSphere_02_MidFar"
+      }
+    }
+  },
+  "systems": [
+    {
+      "source": "/Game/_VFXResources/Niagara_System/NS_Explosion_04",
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near",
+      "mesh_bindings": {
+        "NE_Cloud_01_0.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near"
+        ],
+        "NE_Cloud_02_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_Near.SM_CloudSphere_02_Near"
+        ],
+        "NE_CloudLine01_5.NiagaraMeshRendererProperties_0": [
+          "/Game/_VFXResources/Static_Mesh/SM_CloudLine_01.SM_CloudLine_01",
+          "/Game/_VFXResources/Static_Mesh/SM_CloudLine_02.SM_CloudLine_02"
+        ]
+      },
+      "emitters": [
+        "NE_Cloud_01",
+        "NE_Cloud_02",
+        "NE_GlowOut",
+        "NE_CloudLine01",
+        "NE_Ground_01"
+      ],
+      "compile_errors": [],
+      "compile_warnings": []
+    },
+    {
+      "source": "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion2_Reduced",
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar",
+      "mesh_bindings": {
+        "NE_Cloud_01_0.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_MidFar.SM_CloudSphere_03_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_MidFar.SM_CloudSphere_04_MidFar"
+        ],
+        "NE_Cloud_02_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_MidFar.SM_CloudSphere_03_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_MidFar.SM_CloudSphere_04_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_MidFar.SM_CloudSphere_02_MidFar"
+        ]
+      },
+      "emitters": [
+        "NE_Cloud_01",
+        "NE_Cloud_02",
+        "NE_GlowOut"
+      ],
+      "compile_errors": [],
+      "compile_warnings": []
+    },
+    {
+      "source": "/Game/_VFXResources/Niagara_System/NS_Explosion_07",
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near",
+      "mesh_bindings": {
+        "NS_Cloud03_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near"
+        ],
+        "NE_Cloud_01_1.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near"
+        ],
+        "NE_Cloud_02_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_Near.SM_CloudSphere_02_Near"
+        ],
+        "NE_Cloud_01B_5.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_Near.SM_CloudSphere_03_Near",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_Near.SM_CloudSphere_04_Near"
+        ]
+      },
+      "emitters": [
+        "NS_Cloud03",
+        "NE_Cloud_01",
+        "NE_Cloud_02",
+        "NE_Cloud_01B"
+      ],
+      "compile_errors": [],
+      "compile_warnings": []
+    },
+    {
+      "source": "/Game/GuLiStrike/FX/CombatExplosions/LOD/NS_XuntianBellyExplosion3_Reduced",
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar",
+      "mesh_bindings": {
+        "NS_Cloud03_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_MidFar.SM_CloudSphere_03_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_MidFar.SM_CloudSphere_04_MidFar"
+        ],
+        "NE_Cloud_02_2.NiagaraMeshRendererProperties_0": [
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_03_MidFar.SM_CloudSphere_03_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_04_MidFar.SM_CloudSphere_04_MidFar",
+          "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/Meshes/SM_CloudSphere_02_MidFar.SM_CloudSphere_02_MidFar"
+        ]
+      },
+      "emitters": [
+        "NS_Cloud03",
+        "NE_Cloud_02"
+      ],
+      "compile_errors": [],
+      "compile_warnings": []
+    }
+  ]
+}

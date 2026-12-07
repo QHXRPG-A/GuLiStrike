@@ -1,5 +1,7 @@
 """Build GuLiStrike's medium- and long-distance explosion and shell smoke systems."""
 import unreal
+from pathlib import Path
+from runpy import run_path
 
 
 DEST = '/Game/GuLiStrike/FX/CombatExplosions/LOD'
@@ -15,7 +17,7 @@ SYSTEMS = {
     'XuntianBellyExplosion1': ('/Game/Stylized_Explosion_Pack_Vol1/VFX/N_Stylized_Explosion_1A_Classic_Explosion',
                               ('Explosion_Flipbook', 'OmnidirectionalBurst'), ('Explosion_Flipbook',)),
     'XuntianBellyExplosion2': (PACK + 'NS_Explosion_04',
-                              ('NE_Cloud_01', 'NE_Cloud_02', 'NE_GlowOut'), ('NE_Cloud_01', 'NE_Cloud_02')),
+                              ('NE_Cloud_01', 'NE_Cloud_02', 'NE_GlowOut'), None),
     'XuntianBellyExplosion3': (PACK + 'NS_Explosion_07',
                               ('NS_Cloud03', 'NE_Cloud_02'), None),
 }
@@ -66,7 +68,7 @@ def build():
             raise RuntimeError(f'{key} source emitter contract has changed: {sorted(full)}')
         for suffix, keep in (('Reduced', reduced), ('Minimal', minimal)):
             if keep is None:
-                continue  # Both distance tiers reference the Reduced package in the catalog.
+                continue
             path = f'{DEST}/NS_{key}_{suffix}'
             asset = owned_variant(source, path)
             for emitter in niagara.list_emitters(path):
@@ -77,6 +79,10 @@ def build():
                 raise RuntimeError(f'Incomplete emitter set at {path}')
             compile_and_save(path, asset)
             result[path] = list(keep)
+    # The two Reduced sources feed the approved mesh variants. The catalog points to those final systems.
+    scripts = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())) / 'Scripts/Vfx'
+    for item in run_path(str(scripts / 'author_xuntian_blast_meshes.py'))['build']()['systems']:
+        result[item['system']] = item['emitters']
     return result
 
 

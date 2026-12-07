@@ -34,7 +34,8 @@ int32 AGuLiSoldierStateReplicator::ApplyAuthorityState(
 		// can never miss an epoch transition because the replicated value repeats.
 	}
 
-	TSet<FGuLiSoldierId> SnapshotIds;
+	// The 10 Hz local pose path usually publishes a single roster entry.
+	TSet<FGuLiSoldierId,DefaultKeyFuncs<FGuLiSoldierId>,TInlineSetAllocator<1>> SnapshotIds;
 	SnapshotIds.Reserve(InStates.Num());
 	int32 ChangedItemCount = 0;
 	TArray<FGuLiSoldierStateItem> ChangedStates;

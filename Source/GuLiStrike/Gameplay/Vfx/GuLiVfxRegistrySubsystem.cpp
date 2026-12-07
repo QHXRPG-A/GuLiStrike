@@ -92,15 +92,21 @@ bool UGuLiVfxRegistrySubsystem::EnsureCatalog()
 
 bool UGuLiVfxRegistrySubsystem::GetDefinition(int32 VfxId, FGuLiStrikeVfxEffectsRow& Definition)
 {
+	if (const auto* Found = FindDefinition(VfxId)) { Definition = *Found; return true; }
 	Definition = {};
-	if (VfxId == 0) return false;
-	if (EnsureCatalog()) if (const auto* Found = Definitions.Find(VfxId)) { Definition = *Found; return true; }
+	return false;
+}
+
+const FGuLiStrikeVfxEffectsRow* UGuLiVfxRegistrySubsystem::FindDefinition(int32 VfxId)
+{
+	if (VfxId == 0) return nullptr;
+	if (EnsureCatalog()) if (const auto* Found = Definitions.Find(VfxId)) return Found;
 	if (!ReportedFailures.Contains(VfxId))
 	{
 		ReportedFailures.Add(VfxId);
 		UE_LOG(LogGuLiVfx, Error, TEXT("Unknown VfxId %d; skipping presentation."), VfxId);
 	}
-	return false;
+	return nullptr;
 }
 
 #if WITH_EDITOR
@@ -234,8 +240,14 @@ float UGuLiVfxRegistrySubsystem::NiagaraFloat(const UNiagaraSystem* System, FNam
 
 FVector GuLiVfx::Scale(const UObject* Context, int32 VfxId, const FVector& DynamicScale)
 {
+	if (const UWorld* World = Context ? Context->GetWorld() : nullptr)
+		if (auto* Registry = World->GetSubsystem<UGuLiVfxRegistrySubsystem>())
+		{
+			const auto* Row = Registry->FindDefinition(VfxId);
+			return Row ? UGuLiVfxRegistrySubsystem::ComposeScale(Row->Scale, DynamicScale) : FVector::ZeroVector;
+		}
 	FGuLiStrikeVfxEffectsRow Definition;
-	return UGuLiVfxRegistrySubsystem::Query(Context, VfxId, Definition)
+	return UGuLiVfxRegistrySubsystem::GetDefinitionWithoutWorld(VfxId, Definition)
 		? UGuLiVfxRegistrySubsystem::ComposeScale(Definition.Scale, DynamicScale) : FVector::ZeroVector;
 }
 

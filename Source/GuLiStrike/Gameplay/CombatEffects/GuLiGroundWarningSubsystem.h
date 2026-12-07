@@ -65,6 +65,7 @@ public:
 	/** Idempotent create/update. Invalid or expired updates remove that ID and return false. */
 	UFUNCTION(BlueprintCallable, Category="Ground Warning") bool UpsertWarning(FGuid WarningId, const FGuLiGroundWarningParams& Params);
 	UFUNCTION(BlueprintCallable, Category="Ground Warning") void RemoveWarning(FGuid WarningId);
+	bool HasWarning(const FGuid& WarningId) const { return Entries.Contains(WarningId); }
 	UFUNCTION(BlueprintPure, Category="Ground Warning") int32 GetActiveWarningCount() const { return Entries.Num(); }
 	UFUNCTION(BlueprintPure, Category="Ground Warning") int32 GetActiveCircleCount() const;
 	void VisitPilotRims(TFunctionRef<void(TConstArrayView<FVector>, const FLinearColor&)> Visit) const;

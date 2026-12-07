@@ -2,7 +2,6 @@
 #include <algorithm>
 #include <charconv>
 #include <cmath>
-#include <cstdio>
 #include <limits>
 #include <utility>
 
@@ -11,8 +10,12 @@ namespace GuLiNet
 bool Id::Valid() const { return Words[0] || Words[1] || Words[2] || Words[3]; }
 std::string Id::ToString() const
 {
-    char Text[33]{};
-    std::snprintf(Text, sizeof(Text), "%08x%08x%08x%08x", Words[0], Words[1], Words[2], Words[3]);
+    constexpr char Digits[]="0123456789abcdef";
+    std::string Text(32,'0');
+    size_t Index=0;
+    for (const std::uint32_t Word:Words)
+        for (int Shift=28;Shift>=0;Shift-=4)
+            Text[Index++]=Digits[(Word>>Shift)&15];
     return Text;
 }
 bool Id::Parse(const std::string& Text, Id& Out)

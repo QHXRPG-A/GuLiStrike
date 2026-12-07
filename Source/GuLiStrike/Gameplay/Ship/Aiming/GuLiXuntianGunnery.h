@@ -46,6 +46,13 @@ struct FGuLiXuntianMount : FGuLiXuntianBoreGeometry
     FVector Hinge = FVector::ZeroVector;
     FQuat HingeAxes = FQuat::Identity;
     FTransform RestVisual, Frame;
+    // A stationary pilot can run several logical steps against the same physical bore.
+    FTransform SolvedFrame;
+    FQuat SolvedHull = FQuat::Identity;
+    FVector SolvedPoint = FVector::ZeroVector, SolvedDirection = FVector::ForwardVector;
+    int32 SolvedBarrel = INDEX_NONE;
+    float SolvedMinDepression = 0, SolvedMaxDepression = 0;
+    bool bSolvedReachable = false;
     bool bHasGeometry=false;
     FQuat Aim = FQuat::Identity;
     FVector Muzzle = FVector::ZeroVector, Direction = FVector::ForwardVector;

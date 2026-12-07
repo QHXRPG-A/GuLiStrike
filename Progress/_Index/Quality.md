@@ -31,7 +31,7 @@
 | Progress/DevelopmentDocumentation/20261011-同阵营固定分配与混合P2P架构.md | oversize | 55.5KB，建议阈值 30KB |
 | Progress/DevelopmentDocumentation/20261023-游骑兵MechaDestroyer替换与风格化.md | oversize | 39.2KB，建议阈值 30KB |
 | Progress/DevelopmentDocumentation/20261028-灼烧卡牌与能力系统解耦.md | oversize | 31.3KB，建议阈值 30KB |
-| Progress/DevelopmentDocumentation/GuLiStrike美术规范.md | oversize | 80.3KB，建议阈值 30KB |
+| Progress/DevelopmentDocumentation/GuLiStrike美术规范.md | oversize | 80.7KB，建议阈值 30KB |
 | Progress/Gameplay/战斗.md | oversize | 39.6KB，建议阈值 30KB |
 | Progress/Gameplay/游骑兵.md | oversize | 50.1KB，建议阈值 30KB |
 | Progress/Gameplay/飞船.md | oversize | 64.3KB，建议阈值 30KB |

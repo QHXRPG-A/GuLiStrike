@@ -66,6 +66,7 @@ struct FGuLiLocalCombatEffect
 	bool bActivationPlayed = false;
 	bool bSuppressOldBurst = false;
 	bool bPilotBlastArmed = false, bPilotBlastPlayed = false;
+	FVector LastFlightSystemVelocity = FVector::ZeroVector;
 	EGuLiCommanderLODLevel FlightDetailLevel=EGuLiCommanderLODLevel::Full;
 	double FlightDetailChangedAt=-1;
 };

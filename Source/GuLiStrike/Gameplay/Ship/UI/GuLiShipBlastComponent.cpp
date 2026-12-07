@@ -9,6 +9,7 @@
 #include "MeshElementCollector.h"
 #include "PrimitiveSceneProxy.h"
 #include "PrimitiveViewRelevance.h"
+#include "RenderingThread.h"
 #include "SceneManagement.h"
 #include "SceneView.h"
 
@@ -20,6 +21,7 @@ namespace
 	public:
 		FShipBlastProxy(const UPrimitiveComponent* Component, const TArray<FGuLiShipBlast>& InBlasts)
 			: FPrimitiveSceneProxy(Component), Blasts(InBlasts) { bWillEverBeLit = false; }
+		void SetBlasts(TArray<FGuLiShipBlast>&& InBlasts) { Blasts = MoveTemp(InBlasts); }
 		virtual SIZE_T GetTypeHash() const override { static uint8 Type; return reinterpret_cast<SIZE_T>(&Type); }
 		virtual uint32 GetMemoryFootprint() const override { return sizeof(*this) + Blasts.GetAllocatedSize(); }
 		virtual FPrimitiveViewRelevance GetViewRelevance(const FSceneView* View) const override
@@ -116,7 +118,8 @@ void UGuLiShipBlastComponent::Publish(double Now)
 	PendingBlasts = 0;
 	UpdateBounds();
 	MarkRenderTransformDirty();
-	MarkRenderStateDirty();
+	if (Blasts.IsEmpty() || !GetSceneProxy()) MarkRenderStateDirty();
+	else MarkRenderDynamicDataDirty();
 }
 
 FBoxSphereBounds UGuLiShipBlastComponent::CalcBounds(const FTransform& LocalToWorld) const
@@ -134,4 +137,15 @@ FBoxSphereBounds UGuLiShipBlastComponent::CalcBounds(const FTransform& LocalToWo
 FPrimitiveSceneProxy* UGuLiShipBlastComponent::CreateSceneProxy()
 {
 	return Blasts.IsEmpty() ? nullptr : new FShipBlastProxy(this, Blasts);
+}
+
+void UGuLiShipBlastComponent::SendRenderDynamicData_Concurrent()
+{
+	Super::SendRenderDynamicData_Concurrent();
+	if (auto* Proxy = static_cast<FShipBlastProxy*>(GetSceneProxy()))
+	{
+		ENQUEUE_RENDER_COMMAND(GuLiUpdatePilotBlasts)(
+			[Proxy, CurrentBlasts=Blasts](FRHICommandListImmediate&) mutable
+			{ Proxy->SetBlasts(MoveTemp(CurrentBlasts)); });
+	}
 }

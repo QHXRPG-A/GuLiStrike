@@ -12,6 +12,7 @@
 #include "Network/Private/GuLiHybridReflectedState.h"
 #include "Network/Private/GuLiHybridObjectConversions.h"
 #include "GuLiNetRuntimeEffectRecipe.h"
+#include "GuLiNetAsyncClient.h"
 #include "Battle/Framework/GuLiBattleGameState.h"
 #include "Battle/Combat/GuLiLogicalMissileSubsystem.h"
 #include "Engine/World.h"
@@ -20,6 +21,11 @@
 #include "UObject/GCObject.h"
 #include "HAL/IConsoleManager.h"
 #include "ProfilingDebugging/CpuProfilerTrace.h"
+#include <array>
+#include <bit>
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Misc/AutomationTest.h"
+#endif
 
 namespace GuLiEffectState
 {
@@ -30,6 +36,15 @@ struct FHit
     FGuLiHybridObjectKey Target;FGuid Event,Root;FVector Location=FVector::ZeroVector;
     uint64 StartedAt=0;bool Submitted=false,Resolved=false;
 };
+struct FEffectLedgerFacts
+{
+    FGuLiHybridObjectKey Key,Parent;
+    FGuid SpawnEvent,SimulationOwner;
+    uint8 LifeState=0;
+    FEffectLedgerFacts()=default;
+    explicit FEffectLedgerFacts(const FGuLiHybridObjectState& Object)
+        :Key(Object.Key),Parent(Object.Parent),SpawnEvent(Object.SpawnEvent),SimulationOwner(Object.SimulationOwner),LifeState(Object.LifeState) {}
+};
 struct FRecord
 {
     FGuLiHybridObjectKey Key,Source,Target;
@@ -37,6 +52,10 @@ struct FRecord
     FGuLiRuntimeCombatEffect Instance;
     TArray<FHit> Hits;
     TArray<FGuLiCombatEffectState> PendingPublic;
+    // Local until the directory echoes this exact validated birth. Never serialized or restored.
+    TSharedPtr<const TArray<uint8>> LocalBirth;
+    // The live directory validates the life key and generation on each lookup.
+    GuLiNet::ObjectReadCursor LifecycleLookup;
     bool Admitted=false,Finished=false,Published=false,TerminalPublished=false,RetirementSubmitted=false;
     uint64 RetirementAt=0;bool RetirementPrepared=false;
 };
@@ -45,23 +64,97 @@ struct FPiece { uint32 Epoch=0;double At=0;TArray<FRecord> Records;TArray<FCoold
 FGuid Event(const FGuLiHybridObjectKey& Key,const FString& Suffix)
 {return FGuLiHybridManifest::MakeStableKey(TEXT("/Game/GuLiStrike/EffectEvents"),EGuLiHybridObjectKind::Field,
     Key.StableId.ToString(EGuidFormats::Digits)+TEXT("/")+LexToString(Key.LifeGeneration)+Suffix).StableId;}
+enum class EFixedEvent : uint8 { Admission, Retirement, Field };
+FGuid FixedEvent(const FGuLiHybridObjectKey& Key,EFixedEvent Which)
+{
+    struct FEntry {FGuLiHybridObjectKey Key;FGuid Events[3];};
+    static thread_local FEntry Entries[64];
+    static constexpr const TCHAR* Suffixes[]={TEXT("/admission"),TEXT("/retirement"),TEXT("/field")};
+    auto& Entry=Entries[GetTypeHash(Key)%UE_ARRAY_COUNT(Entries)];
+    if (Entry.Key!=Key) {Entry={};Entry.Key=Key;}
+    const uint8 Index=static_cast<uint8>(Which);
+    auto& Id=Entry.Events[Index];
+    if (!Id.IsValid()) Id=Event(Key,Suffixes[Index]);
+    return Id;
+}
 template<class T> void Asset(FGuLiHybridStateArchive& A,TSoftObjectPtr<T>& Value)
 {
-    FString Path=Value.ToSoftObjectPath().ToString();A.String(Path,1024);
+    if (!A.IsReading() && Value.IsNull() && Value.ToSoftObjectPath().GetSubPathUtf8String().IsEmpty())
+    {
+        uint32 EmptyLength=0;
+        A.Value(EmptyLength);
+        return;
+    }
+    FString Path;
+    if (!A.IsReading()) Path=Value.ToSoftObjectPath().ToString();
+    A.String(Path,1024);
     if (!Path.IsEmpty() && !Path.StartsWith(TEXT("/Game/"))) A.Reject();
     if (A.IsReading() && A.Good()) Value=TSoftObjectPtr<T>(FSoftObjectPath(Path));
+}
+template<class KeyType> struct TEncodedField
+{
+    KeyType Key{};
+    TArray<uint8> Bytes;
+    template<class T> void Write(FGuLiHybridStateArchive& Archive,T& Value,const KeyType& CurrentKey)
+    {
+        if (Bytes.IsEmpty() || Key!=CurrentKey)
+        {
+            FGuLiHybridStateArchive Field;
+            if (!FGuLiHybridReflectedState::Value(Field,Value) || !Field.Finish(Bytes))
+            {Archive.Reject();return;}
+            Key=CurrentKey;
+        }
+        Archive.WriteEncodedField(Bytes);
+    }
+};
+void TargetHandle(FGuLiHybridStateArchive& Archive,FGuLiTargetHandle& Handle)
+{
+    if (Archive.IsReading()) {FGuLiHybridReflectedState::Value(Archive,Handle);return;}
+    // Salvos repeatedly publish the same source and target. Keep the exact reflected
+    // wire encoding, including the kind, authority, local ID and life generation.
+    static thread_local TEncodedField<FGuLiTargetHandle> Entries[8];
+    Entries[GetTypeHash(Handle)%UE_ARRAY_COUNT(Entries)].Write(Archive,Handle,Handle);
+}
+void Motion(FGuLiHybridStateArchive& Archive,FGuLiCombatEffectState& State)
+{
+    if (Archive.IsReading()) {FGuLiHybridReflectedState::Value(Archive,State.Motion);return;}
+    // All eleven motion fields are floats. Bitwise keys also distinguish the two signed zeros.
+    // The size and trivial-copy requirements of bit_cast guard changes to this reflected layout.
+    using FMotionBits=std::array<uint32,11>;
+    static thread_local TEncodedField<FMotionBits> Flight,Field;
+    auto& Last=State.Kind==EGuLiCombatEffectKind::SpellField?Field:Flight;
+    Last.Write(Archive,State.Motion,std::bit_cast<FMotionBits>(State.Motion));
+}
+void CombatContext(FGuLiHybridStateArchive& Archive,FGuLiCombatEffectContext& Context)
+{
+    if (Archive.IsReading()) {FGuLiHybridReflectedState::Value(Archive,Context);return;}
+    // Each shell publishes its provenance at birth, on corrections and at impact.
+    // Keep a local representation solely as the cache key. Only reflected bytes go on the wire.
+    // Equality includes display-case name indices and float bits. Padding can only cause a miss.
+    static_assert(std::is_trivially_copyable_v<FGuLiCombatEffectContext>);
+    struct FEntry {uint8 Key[sizeof(FGuLiCombatEffectContext)]{};TArray<uint8> Bytes;};
+    static thread_local FEntry Entries[64];
+    auto& Entry=Entries[GetTypeHash(Context.ShotId)%UE_ARRAY_COUNT(Entries)];
+    if (Entry.Bytes.IsEmpty() || FMemory::Memcmp(Entry.Key,&Context,sizeof(Context))!=0)
+    {
+        FGuLiHybridStateArchive Field;
+        if (!FGuLiHybridReflectedState::Value(Field,Context) || !Field.Finish(Entry.Bytes))
+        {Archive.Reject();return;}
+        FMemory::Memcpy(Entry.Key,&Context,sizeof(Context));
+    }
+    Archive.WriteEncodedField(Entry.Bytes);
 }
 void State(FGuLiHybridStateArchive& A,FGuLiCombatEffectState& S)
 {
     A.Value(S.MatchEpoch);A.Value(S.EffectId);A.Enum(S.Kind,2);A.Enum(S.Phase,3);A.Enum(S.EndReason,6);
-    FGuLiHybridReflectedState::Value(A,S.Source);FGuLiHybridReflectedState::Value(A,S.Target);A.Enum(S.SourceTeam,2);
+    TargetHandle(A,S.Source);TargetHandle(A,S.Target);A.Enum(S.SourceTeam,2);
     Asset(A,S.ProjectileDefinition);Asset(A,S.GroundWarningStyle);Asset(A,S.FieldDefinition);
     A.Value(S.GuidanceBatchId);FVector Center=S.GuidanceCenter;A.Value(Center);if (A.IsReading()) S.GuidanceCenter=Center;
     A.Value(S.GuidanceRadius);
     FVector Position=S.Location,Velocity=S.Velocity,Launch=S.LaunchLocation,Target=S.LastTargetLocation,Direction=S.LaunchDirection;
     A.Value(Position);A.Value(Velocity);A.Value(Launch);A.Value(Target);A.Value(Direction);
     if (A.IsReading()) {S.Location=Position;S.Velocity=Velocity;S.LaunchLocation=Launch;S.LastTargetLocation=Target;S.LaunchDirection=Direction;}
-    FGuLiHybridReflectedState::Value(A,S.Motion);A.Value(S.SlotId);A.Value(S.MuzzleOffset);A.Value(S.FireRateHz);
+    Motion(A,S);A.Value(S.SlotId);A.Value(S.MuzzleOffset);A.Value(S.FireRateHz);
     // Old checkpoints store the fixed-point flag as a single byte (0 or 1).
     uint8 PointFlags = (S.bFixedPoint ? 1 : 0) | (S.GroundStrike.IsEnabled() ? 2 : 0) | (S.bHasWarningGroundPoint ? 4 : 0);
     A.Value(PointFlags);
@@ -81,7 +174,7 @@ void State(FGuLiHybridStateArchive& A,FGuLiCombatEffectState& S)
 void Record(FGuLiHybridStateArchive& A,FRecord& R)
 {
     A.Value(R.Key);A.Value(R.Source);A.Value(R.Target);A.Value(R.Admission);A.Value(R.Retirement);
-    auto& I=R.Instance;State(A,I.State);FGuLiHybridReflectedState::Value(A,I.Context);
+    auto& I=R.Instance;State(A,I.State);CombatContext(A,I.Context);
     A.Enum(I.Timing,2);A.Value(I.Interval);A.Value(I.Duration);A.Value(I.FadeSeconds);A.Value(I.FrozenRadius);A.Value(I.FrozenDelay);
     A.Value(I.StopDistance);A.Value(I.OrbitRadius);A.Value(I.CooldownSeconds);A.Value(I.GunSpeed);A.Value(I.GunLifetime);
     A.Value(I.GunSweepRadius);A.Value(I.GunRange);A.Value(I.VariantCount);A.Value(I.DeliveredPulses);A.Value(I.LastCorrection);
@@ -94,8 +187,8 @@ void Record(FGuLiHybridStateArchive& A,FRecord& R)
      if (!H.Target.IsValid() || !H.Event.IsValid() || !H.Root.IsValid() || (H.Resolved && !H.Submitted)) W.Reject();});
     TSet<FGuid> Events;for (const auto& H:R.Hits) {if (Events.Contains(H.Event)) A.Reject();Events.Add(H.Event);}
     if (!R.Key.IsValid() || R.Key.Kind!=EGuLiHybridObjectKind::Field || !R.Source.IsValid()
-        || R.Admission!=Event(R.Key,TEXT("/admission")) || R.Retirement!=Event(R.Key,TEXT("/retirement"))
-        || (I.State.EffectId!=R.Key.StableId && I.State.EffectId!=Event(R.Key,TEXT("/field")))
+        || R.Admission!=FixedEvent(R.Key,EFixedEvent::Admission) || R.Retirement!=FixedEvent(R.Key,EFixedEvent::Retirement)
+        || (I.State.EffectId!=R.Key.StableId && I.State.EffectId!=FixedEvent(R.Key,EFixedEvent::Field))
         || I.Context.SkillId.IsNone() || I.Context.Damage<=0 || I.Context.MatchEpoch!=I.State.MatchEpoch
         || I.Interval<=0 || I.Duration<0 || I.FrozenRadius<0 || I.DeliveredPulses<0 || I.HomingTurnRate<0
         || (R.TerminalPublished && !R.Finished) || (R.RetirementPrepared && !R.Finished)
@@ -121,6 +214,73 @@ bool Decode(TConstArrayView<uint8> Bytes,FPiece& P)
 {FGuLiHybridStateArchive A(Bytes,MaximumBytes);Piece(A,P);return A.Done();}
 }
 
+#if WITH_DEV_AUTOMATION_TESTS
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGuLiEffectFieldWireCacheTest,"GuLiStrike.CombatEffects.HybridFieldWireCache",
+    EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+bool FGuLiEffectFieldWireCacheTest::RunTest(const FString& Parameters)
+{
+    auto Check=[this](const TCHAR* Case,auto& Value,auto Write)
+    {
+        FGuLiHybridStateArchive Reference,Cached;
+        TArray<uint8> Expected,Actual;
+        FGuLiHybridReflectedState::Value(Reference,Value);
+        Write(Cached);
+        TestTrue(Case,Reference.Finish(Expected) && Cached.Finish(Actual) && Actual==Expected);
+    };
+    FGuLiCombatEffectState State;
+    for (const FString Path:{FString(),FString(TEXT("/Game/GuLiStrike/FX/Example.Example")),
+        FString(TEXT("/Game/GuLiStrike/FX/Example.Example:Inner"))})
+    {
+        TSoftObjectPtr<UObject> Asset{FSoftObjectPath(Path)};
+        FGuLiHybridStateArchive Expected,Actual;
+        FString OriginalPath=Asset.ToSoftObjectPath().ToString();
+        Expected.String(OriginalPath,1024);GuLiEffectState::Asset(Actual,Asset);
+        TArray<uint8> OldBytes,NewBytes;
+        TestTrue(TEXT("Null, top-level and subobject paths retain wire spelling"),
+            Expected.Finish(OldBytes) && Actual.Finish(NewBytes) && OldBytes==NewBytes);
+        FGuLiHybridStateArchive Reader(NewBytes);
+        TSoftObjectPtr<UObject> ReadBack;
+        GuLiEffectState::Asset(Reader,ReadBack);
+        TestTrue(TEXT("Asset path round trip"),Reader.Done() && ReadBack.ToSoftObjectPath().ToString()==OriginalPath);
+    }
+    auto WriteMotion=[&](auto& A){GuLiEffectState::Motion(A,State);};
+    Check(TEXT("initial flight settings"),State.Motion,WriteMotion);
+    Check(TEXT("repeated flight settings"),State.Motion,WriteMotion);
+    State.Motion.VerticalCurve=-0.0f;
+    Check(TEXT("different signed zero"),State.Motion,WriteMotion);
+    State.Motion.Speed=3200.f;
+    Check(TEXT("different authored speed"),State.Motion,WriteMotion);
+    State.Kind=EGuLiCombatEffectKind::SpellField;
+    Check(TEXT("field settings"),State.Motion,WriteMotion);
+    FGuLiTargetHandle Handle;
+    auto WriteHandle=[&](auto& A){GuLiEffectState::TargetHandle(A,Handle);};
+    Check(TEXT("empty ground target"),Handle,WriteHandle);
+    Handle.Kind=EGuLiTargetKind::Ship;Handle.AuthorityId=FGuid(1,2,3,4);Handle.Generation=1;
+    Check(TEXT("pilot handle"),Handle,WriteHandle);
+    Check(TEXT("repeated pilot handle"),Handle,WriteHandle);
+    ++Handle.Generation;
+    Check(TEXT("new life generation"),Handle,WriteHandle);
+    FGuLiCombatEffectContext Context;
+    auto WriteContext=[&](auto& A){GuLiEffectState::CombatContext(A,Context);};
+    Context.ShotId=FGuid(1,2,3,4);Context.Source=Handle;Context.SkillId=TEXT("XuntianBellyL3");
+    Check(TEXT("new shell provenance"),Context,WriteContext);
+    Check(TEXT("republished provenance"),Context,WriteContext);
+    ++Context.MatchEpoch;Context.WeaponBinding.SlotId=TEXT("different_slot");Context.Damage=17.5f;
+    Check(TEXT("same shot with updated provenance"),Context,WriteContext);
+    Context.RootEventId=FGuid(5,6,7,8);
+    Check(TEXT("changed root event"),Context,WriteContext);
+    FGuLiHybridObjectKey Key;Key.Kind=EGuLiHybridObjectKind::Field;Key.StableId=Context.ShotId;
+    for (int32 Generation=1;Generation<=2;++Generation)
+    {
+        Key.LifeGeneration=Generation;
+        TestEqual(TEXT("admission identity"),GuLiEffectState::FixedEvent(Key,GuLiEffectState::EFixedEvent::Admission),GuLiEffectState::Event(Key,TEXT("/admission")));
+        TestEqual(TEXT("retirement identity"),GuLiEffectState::FixedEvent(Key,GuLiEffectState::EFixedEvent::Retirement),GuLiEffectState::Event(Key,TEXT("/retirement")));
+        TestEqual(TEXT("field identity"),GuLiEffectState::FixedEvent(Key,GuLiEffectState::EFixedEvent::Field),GuLiEffectState::Event(Key,TEXT("/field")));
+    }
+    return true;
+}
+#endif
+
 /** All effect mechanisms share the same independent authority and final-result lifetime. */
 struct FGuLiHybridEffectRuntime final:FGCObject
 {
@@ -128,6 +288,7 @@ struct FGuLiHybridEffectRuntime final:FGCObject
     TWeakObjectPtr<UGuLiCombatEffectRuntimeSubsystem> Runtime;
     TWeakObjectPtr<UGuLiHybridWorldSubsystem> Hybrid;
     FGuLiHybridManifestData Manifest;
+    TSet<FString> FieldAdmissionRules;
     TMap<FGuid,FRecord> Records;
     TMap<FGuid,FGuid> ByPresentation;
     bool Restoring=false;
@@ -135,7 +296,8 @@ struct FGuLiHybridEffectRuntime final:FGCObject
     {
         if (Objects.Contains(R.Key)) return true;
         if (R.Admitted || !Objects.Contains(R.Source)) return false;
-        FGuLiHybridObjectState Existing;return !Hybrid->GetObject(R.Key,Existing);
+        FGuid Owner;uint8 Life;
+        return !Hybrid->GetObjectLifecycle(R.Key,Owner,Life);
     }
     bool UsesObject(const FGuLiHybridObjectKey& K) const
     {
@@ -212,9 +374,10 @@ struct FGuLiHybridEffectRuntime final:FGCObject
         auto Source=R.Source,Target=R.Target;A.Value(Source);A.Value(Target);GuLiEffectState::State(A,State);
         TArray<uint8> Private;if (!EncodeRecord(R,Private)) return false;A.Bytes(Private,GuLiNet::MaxMessageBytes-512);
         TArray<uint8> Bytes;if (!A.Finish(Bytes)) return false;
+        if (!Reliable) return Hybrid->PublishMotion(R.Key,Bytes);
         const auto Event=GuLiEffectState::Event(R.Key,TEXT("/public/")+State.EffectId.ToString(EGuidFormats::Digits)
             +TEXT("/")+LexToString(State.Sequence)+TEXT("/")+LexToString(uint8(State.Phase)));
-        return Reliable?Hybrid->PublishEffect(R.Key,Event,Bytes):Hybrid->PublishMotion(R.Key,Bytes);
+        return Hybrid->PublishEffect(R.Key,Event,Bytes);
     }
     bool Publish(FRecord& R,bool Reliable,bool Bootstrap=false)
     {
@@ -225,14 +388,14 @@ struct FGuLiHybridEffectRuntime final:FGCObject
         }
         return PublishState(R,R.Instance.State,Reliable,Bootstrap);
     }
-    bool Receive(const FGuLiHybridObjectState& O,TConstArrayView<uint8> Bytes,uint64 CapturedEpoch=0,TOptional<uint64> OwnerTick={})
+    bool Receive(const GuLiEffectState::FEffectLedgerFacts& O,TConstArrayView<uint8> Bytes,uint64 CapturedEpoch=0,TOptional<uint64> OwnerTick={})
     {
         FGuLiHybridStateArchive A(Bytes,GuLiNet::MaxMessageBytes-256);uint32 Version=0;FGuLiHybridObjectKey Source,Target;FGuLiCombatEffectState S;
         A.Value(Version);A.Value(Source);A.Value(Target);GuLiEffectState::State(A,S);
         TArray<uint8> Private;A.Bytes(Private,GuLiNet::MaxMessageBytes-512);
         if (!A.Done() || Version!=GuLiEffectRuntimeContract::Version || Source!=O.Parent
             || S.MatchEpoch!=(CapturedEpoch?CapturedEpoch:Epoch())
-            || (S.EffectId!=O.Key.StableId && S.EffectId!=GuLiEffectState::Event(O.Key,TEXT("/field")))
+            || (S.EffectId!=O.Key.StableId && S.EffectId!=GuLiEffectState::FixedEvent(O.Key,GuLiEffectState::EFixedEvent::Field))
             || !CacheRecord(O,Private,false)) return false;
         if (O.LifeState>=2 && S.Phase!=EGuLiCombatEffectPhase::Finished) return true;
         if (!ResolveStored(Source,S.Source) || (Target.IsValid() && !ResolveStored(Target,S.Target))) return false;
@@ -241,15 +404,16 @@ struct FGuLiHybridEffectRuntime final:FGCObject
     }
     bool EncodeRecord(const FRecord& R,TArray<uint8>& Bytes) const
     {
-        GuLiEffectState::FPiece P;P.Epoch=Epoch();P.At=Hybrid->GetLocalLogicalSeconds();auto Copy=R;
+        GuLiEffectState::FPiece P;P.Epoch=Epoch();P.At=Hybrid->GetLocalLogicalSeconds();
+        auto& Copy=P.Records.Add_GetRef(R);
         if (const auto* Live=Runtime->Effects.Find(R.Instance.State.EffectId)) Copy.Instance=*Live;
-        P.Records.Add(Copy);FGuLiHybridStateArchive A(GuLiNet::MaxMessageBytes-1024);GuLiEffectState::Piece(A,P);return A.Finish(Bytes);
+        FGuLiHybridStateArchive A(GuLiNet::MaxMessageBytes-1024);GuLiEffectState::Piece(A,P);return A.Finish(Bytes);
     }
-    bool CacheRecord(const FGuLiHybridObjectState& O,TConstArrayView<uint8> Bytes,bool Birth)
+    bool CacheRecord(const GuLiEffectState::FEffectLedgerFacts& O,TConstArrayView<uint8> Bytes,bool Birth)
     {
         GuLiEffectState::FPiece P;
         if (!GuLiEffectState::Decode(Bytes,P) || P.Epoch!=Epoch() || P.Records.Num()!=1 || !P.Cooldowns.IsEmpty()) return false;
-        auto R=P.Records[0];if (R.Key!=O.Key || R.Source!=O.Parent || R.Admission!=O.SpawnEvent) return false;
+        auto R=MoveTemp(P.Records[0]);if (R.Key!=O.Key || R.Source!=O.Parent || R.Admission!=O.SpawnEvent) return false;
         if (O.LifeState==3) return true;
         if (auto* Old=Records.Find(O.Key.StableId))
         {
@@ -270,16 +434,24 @@ struct FGuLiHybridEffectRuntime final:FGCObject
     bool CacheBirth(const FGuLiHybridObjectState& O)
     {
         const auto* Cap=O.Capabilities.Find(FName(UTF8_TO_TCHAR(GuLiNet::RuntimeEffectRecipe::Name)));
-        GuLiNet::RuntimeEffectRecipe::Recipe Recipe;
+        GuLiNet::RuntimeEffectRecipe::RecipeView Recipe;
         if (!Cap || Cap->Version!=GuLiNet::RuntimeEffectRecipe::Version
-            || !GuLiNet::RuntimeEffectRecipe::Decode(std::span<const uint8>(Cap->Data.GetData(),Cap->Data.Num()),Recipe)
+            || !GuLiNet::RuntimeEffectRecipe::DecodeView(std::span<const uint8>(Cap->Data.GetData(),Cap->Data.Num()),Recipe)
             || Recipe.Effect!=GuLiNetBridge::ToCore(O.Key) || Recipe.Source!=GuLiNetBridge::ToCore(O.Parent)
             || Recipe.Admission!=GuLiNetBridge::ToCore(O.SpawnEvent)) return false;
-        return CacheRecord(O,MakeArrayView(Recipe.State.data(),int32(Recipe.State.size())),true);
+        const auto Bytes=MakeArrayView(Recipe.State.data(),int32(Recipe.State.size()));
+        if (auto* Local=Records.Find(O.Key.StableId); Local && Local->LocalBirth && Local->Key==O.Key
+            && Local->Source==O.Parent && Local->Admission==O.SpawnEvent && Local->Instance.State.MatchEpoch==Epoch()
+            && Local->LocalBirth->Num()==Bytes.Num() && !FMemory::Memcmp(Local->LocalBirth->GetData(),Bytes.GetData(),Bytes.Num()))
+        {
+            Local->LocalBirth.Reset();
+            return true;
+        }
+        return CacheRecord(GuLiEffectState::FEffectLedgerFacts(O),Bytes,true);
     }
-    void Activate(FRecord& R,const FGuLiHybridObjectState& O)
+    void Activate(FRecord& R,const FGuid& SimulationOwner,uint8 LifeState)
     {
-        if (R.Finished || O.SimulationOwner!=Player() || O.LifeState!=1) return;
+        if (R.Finished || SimulationOwner!=Player() || LifeState!=1) return;
         if (R.Admitted && Runtime->Effects.Contains(R.Instance.State.EffectId)) return;
         if (!R.Admitted)
         {
@@ -294,23 +466,28 @@ struct FGuLiHybridEffectRuntime final:FGCObject
     }
     void Service()
     {
-        if (Restoring || !Runtime.IsValid() || !Hybrid.IsValid() || !Hybrid->GetFailure().IsEmpty()) return;
-        TArray<FGuid> Keys;Records.GetKeys(Keys);
+        if (Records.IsEmpty() || Restoring || !Runtime.IsValid() || !Hybrid.IsValid() || !Hybrid->GetFailure().IsEmpty()) return;
+        TRACE_CPUPROFILER_EVENT_SCOPE(GuLiCombatEffects_ServiceRecords);
+        const FGuid LocalPlayer=Player();
+        // A publish can re-enter the runtime. Snapshot identities, not the records themselves.
+        TArray<FGuid,TInlineAllocator<16>> Keys;
+        Keys.Reserve(Records.Num());
+        for (const auto& Entry:Records) Keys.Add(Entry.Key);
         for (const auto Id:Keys)
         {
             auto* R=Records.Find(Id);if (!R) continue;
-            FGuLiHybridObjectState O;
-            if (!Hybrid->GetObject(R->Key,O))
+            FGuid Owner;uint8 Life;
+            if (!Hybrid->GetObjectLifecycle(R->Key,Owner,Life,&R->LifecycleLookup))
             {
                 FGuLiHybridTransactionResult Result;
                 if (Hybrid->FindTransactionResult(R->Admission,Result) && !Result.IsCommitted())
                 {ByPresentation.Remove(R->Instance.State.EffectId);Runtime->Effects.Remove(R->Instance.State.EffectId);Records.Remove(Id);}
                 continue;
             }
-            if (O.LifeState==3)
+            if (Life==3)
             {ByPresentation.Remove(R->Instance.State.EffectId);Runtime->Effects.Remove(R->Instance.State.EffectId);Records.Remove(Id);continue;}
-            if (O.SimulationOwner!=Player()) continue;
-            if (!R->Admitted || (!R->Finished && !Runtime->Effects.Contains(R->Instance.State.EffectId))) Activate(*R,O);
+            if (Owner!=LocalPlayer) continue;
+            if (!R->Admitted || (!R->Finished && !Runtime->Effects.Contains(R->Instance.State.EffectId))) Activate(*R,Owner,Life);
             if (!R->Finished && (!R->Published || !R->PendingPublic.IsEmpty()) && !Hybrid->IsBattlePaused())
             {
                 if (const auto* Live=Runtime->Effects.Find(R->Instance.State.EffectId)) R->Instance=*Live;
@@ -339,6 +516,8 @@ struct FGuLiHybridEffectRuntime final:FGCObject
                     R->RetirementAt=Hybrid->GetObjectLogicalTick(R->Key);R->RetirementPrepared=true;
                     if (!Publish(*R,true)) {R->RetirementPrepared=false;continue;}
                 }
+                FGuLiHybridObjectState O;
+                if (!Hybrid->GetObjectView(R->Key,O) || O.SimulationOwner!=LocalPlayer || O.LifeState==3) continue;
                 FGuLiHybridObjectRequest Request;Request.Source=Request.Target=R->Key;Request.Event=R->Retirement;
                 Request.Operation=EGuLiHybridObjectOperation::Destroy;Request.Rule=FName(*(TEXT("retire/")+O.Definition.ToString()));
                 Request.ExpectedRelationRevision=O.RelationRevision;Request.OriginalAt=R->RetirementAt;
@@ -403,11 +582,11 @@ struct FGuLiHybridEffectRuntime final:FGCObject
             GuLiEffectState::FPiece P;if (!GuLiEffectState::Decode(Piece.Bytes,P)) return false;
             for (const auto& R:P.Records)
             {
-                FGuLiHybridObjectState Source,O;if (Found.Contains(R.Key) || !Hybrid->GetObject(R.Source,Source)) return false;
+                FGuLiHybridObjectState Source,O;if (Found.Contains(R.Key) || !Hybrid->GetObjectView(R.Source,Source)) return false;
                 const auto Rule=TEXT("admit/runtime/")+FGuLiHybridManifest::MakeDamageRuleId(Source.Definition.ToString(),R.Instance.Context.SkillId,R.Instance.Context.WeaponBinding.SlotId);
-                if (!Manifest.Rules.ContainsByPredicate([&](const auto& V){return V.Id==Rule && V.SpawnKind==EGuLiHybridObjectKind::Field;})
+                if (!FieldAdmissionRules.Contains(Rule)
                     || (R.Admitted && !Piece.Objects.Contains(R.Key))) return false;
-                if (Hybrid->GetObject(R.Key,O) && (O.SpawnEvent!=R.Admission || O.Parent!=R.Source)) return false;
+                if (Hybrid->GetObjectView(R.Key,O) && (O.SpawnEvent!=R.Admission || O.Parent!=R.Source)) return false;
                 Found.Add(R.Key);
             }
         }
@@ -472,9 +651,9 @@ struct FGuLiHybridEffectRuntime final:FGCObject
         if (Stage!=EGuLiHybridRestoreStage::Activate) return false;
         for (auto& Entry:Records)
         {
-            auto& R=Entry.Value;if (!Includes(Objects,R)) continue;FGuLiHybridObjectState O;
-            if (Hybrid->GetObject(R.Key,O))
-            {if (Objects.Contains(R.Key) && !R.Finished) Activate(R,O);if (R.Admitted) Publish(R,true,true);}
+            auto& R=Entry.Value;if (!Includes(Objects,R)) continue;FGuid Owner;uint8 Life;
+            if (Hybrid->GetObjectLifecycle(R.Key,Owner,Life))
+            {if (Objects.Contains(R.Key) && !R.Finished) Activate(R,Owner,Life);if (R.Admitted) Publish(R,true,true);}
         }
         Restoring=false;return true;
     }
@@ -482,7 +661,7 @@ struct FGuLiHybridEffectRuntime final:FGCObject
 
 class FGuLiHybridEffectAdapter final:public IGuLiHybridSimulationAdapter
 {
-    TWeakPtr<FGuLiHybridEffectRuntime> State;FGuLiHybridObjectState Object;
+    TWeakPtr<FGuLiHybridEffectRuntime> State;GuLiEffectState::FEffectLedgerFacts Object;
     bool Private(TConstArrayView<uint8> Bytes) const
     {FGuLiHybridStateArchive A(Bytes);uint32 V=0;FGuLiHybridObjectKey K;A.Value(V);A.Value(K);return A.Done() && V==Version() && K==Object.Key;}
 public:
@@ -490,14 +669,25 @@ public:
     UObject* LifetimeOwner() const override {const auto S=State.Pin();return S?S->Runtime.Get():nullptr;}
     uint32 Version() const override {return GuLiEffectRuntimeContract::Version;}
     TArray<FName> RequiredSharedStateSystems() const override {return {GuLiEffectState::System};}
-    bool Prepare(const FGuLiHybridObjectState& O) override {const auto S=State.Pin();if (!S || !S->Supported(O) || !S->CacheBirth(O)) return false;Object=O;return true;}
+    bool Prepare(const FGuLiHybridObjectState& O) override
+    {
+        const auto S=State.Pin();
+        if (!S || !S->Supported(O) || !S->CacheBirth(O)) return false;
+        Object=GuLiEffectState::FEffectLedgerFacts(O);return true;
+    }
     void SetAuthority(const FGuLiHybridObjectState& O,bool Local) override
-    {Object=O;const auto S=State.Pin();if (S && Local && !S->Restoring) if (auto* R=S->Records.Find(O.Key.StableId)) S->Activate(*R,O);}
+    {
+        Object=GuLiEffectState::FEffectLedgerFacts(O);const auto S=State.Pin();
+        if (S && Local && !S->Restoring)
+            if (auto* R=S->Records.Find(O.Key.StableId)) S->Activate(*R,O.SimulationOwner,O.LifeState);
+    }
+    // The shared CombatEffects system advances every live shell and field on its original clock.
+    uint32 AdvancePeriod() const override {return 0;}
     void Advance(uint64,double) override {}
     bool Execute(const FGuLiHybridCommand&,const FGuLiHybridCommandMember&) override {return false;}
     bool ApplyMotion(TConstArrayView<uint8> Bytes,uint64 OwnerTick) override
     {const auto S=State.Pin();return S && Object.SimulationOwner!=S->Player() && S->Receive(Object,Bytes,0,OwnerTick);}
-    void ApplyLedger(const FGuLiHybridObjectState& O,uint64,bool) override {Object=O;}
+    void ApplyLedger(const FGuLiHybridObjectState& O,uint64,bool) override {Object=GuLiEffectState::FEffectLedgerFacts(O);}
 
 
     bool Capture(TArray<uint8>& Bytes) const override
@@ -538,6 +728,10 @@ void UGuLiCombatEffectRuntimeSubsystem::InitializeHybrid(FSubsystemCollectionBas
     if (!H) return;HybridEffects=MakeShared<FGuLiHybridEffectRuntime>(*this,*H);FString Error;
     if (!FGuLiHybridManifest::Read(UGuLiNetworkSettings::Resolve(GetWorld()).ManifestFile,HybridEffects->Manifest,Error)
         || !FGuLiHybridAdapterRegistry::Validate(HybridEffects->Manifest,Error)) {H->Suspend(Error);return;}
+    // Preserve the spelling of the first case-insensitive match for the portable rule map.
+    for (const auto& Rule:HybridEffects->Manifest.Rules)
+        if (Rule.SpawnKind==EGuLiHybridObjectKind::Field && !HybridEffects->FieldAdmissionRules.Contains(Rule.Id))
+            HybridEffects->FieldAdmissionRules.Add(Rule.Id);
     if (!H->RegisterSharedStateSystem(GuLiEffectState::System,MakeShared<FGuLiHybridEffectSystem>(HybridEffects)))
         H->Suspend(TEXT("Combat effect checkpoint registration failed"));
 }
@@ -570,26 +764,28 @@ FGuid UGuLiCombatEffectRuntimeSubsystem::AdmitHybridEffect(FGuLiRuntimeCombatEff
 {
     auto S=HybridEffects;auto* H=S?S->Hybrid.Get():nullptr;FGuLiHybridObjectKey Source,Target;FGuLiHybridObjectState Parent;
     if (!H || H->IsBattlePaused() || !H->ResolveTarget(Instance.Context.Source,Source) || !H->HasSimulation(Source)
-        || !H->GetObject(Source,Parent) || (Instance.Context.Target.IsValid() && !H->ResolveTarget(Instance.Context.Target,Target))
+        || !H->GetObjectView(Source,Parent) || (Instance.Context.Target.IsValid() && !H->ResolveTarget(Instance.Context.Target,Target))
         || S->Records.Num()>=int32(GuLiEffectRuntimeContract::MaximumRecords)) return {};
     const auto Rule=TEXT("admit/runtime/")+FGuLiHybridManifest::MakeDamageRuleId(Parent.Definition.ToString(),Instance.Context.SkillId,Instance.Context.WeaponBinding.SlotId);
-    const auto* AdmissionRule=S->Manifest.Rules.FindByPredicate([&](const auto& R){return R.Id==Rule && R.SpawnKind==EGuLiHybridObjectKind::Field;});
+    const FString* AdmissionRule=S->FieldAdmissionRules.Find(Rule);
     if (!AdmissionRule) return {};
     const FGuid Id=Instance.State.EffectId;if (!Id.IsValid() || S->Records.Contains(Id)) return {};
     FGuLiHybridObjectKey Key;Key.Kind=EGuLiHybridObjectKind::Field;Key.StableId=Id;
     GuLiEffectState::FRecord R;R.Key=Key;R.Source=Source;R.Target=Target;R.Instance=MoveTemp(Instance);
     R.Instance.SourceLease={};R.Instance.State.SourceTeam=Parent.Team;
-    R.Admission=GuLiEffectState::Event(Key,TEXT("/admission"));R.Retirement=GuLiEffectState::Event(Key,TEXT("/retirement"));
+    R.Admission=GuLiEffectState::FixedEvent(Key,GuLiEffectState::EFixedEvent::Admission);
+    R.Retirement=GuLiEffectState::FixedEvent(Key,GuLiEffectState::EFixedEvent::Retirement);
     // FName/FString matching ignores case; the portable rule map does not.
     // Army profiles normalize names, so submit the exact hashed manifest ID.
-    FGuLiHybridObjectRequest Request;Request.Source=Source;Request.Target=Key;Request.Event=R.Admission;Request.Rule=FName(*AdmissionRule->Id);
+    FGuLiHybridObjectRequest Request;Request.Source=Source;Request.Target=Key;Request.Event=R.Admission;Request.Rule=FName(**AdmissionRule);
     Request.Operation=EGuLiHybridObjectOperation::Spawn;Request.Location=R.Instance.State.Location;
     TArray<uint8> Birth;if (!S->EncodeRecord(R,Birth)) return {};
-    GuLiNet::RuntimeEffectRecipe::Recipe Frozen{GuLiNetBridge::ToCore(Key),GuLiNetBridge::ToCore(Source),GuLiNetBridge::ToCore(R.Admission),
-        GuLiNet::Bytes(Birth.GetData(),Birth.GetData()+Birth.Num())};
-    const auto Payload=GuLiNet::RuntimeEffectRecipe::Encode(Frozen);if (Payload.empty()) return {};
+    const auto Payload=GuLiNet::RuntimeEffectRecipe::EncodeView({GuLiNetBridge::ToCore(Key),GuLiNetBridge::ToCore(Source),
+        GuLiNetBridge::ToCore(R.Admission),std::span<const uint8>(Birth.GetData(),Birth.Num())});
+    if (Payload.empty()) return {};
     Request.CapabilityPayload.Append(Payload.data(),int32(Payload.size()));
-    S->ByPresentation.Add(Id,Id);S->Records.Add(Id,R);
+    R.LocalBirth=MakeShared<TArray<uint8>>(MoveTemp(Birth));
+    S->ByPresentation.Add(Id,Id);S->Records.Add(Id,MoveTemp(R));
     if (!H->SubmitObjectOperationNative(Request,{}).IsValid()) {S->Records.Remove(Id);S->ByPresentation.Remove(Id);return {};}
     return Id;
 }
@@ -604,10 +800,10 @@ bool UGuLiCombatEffectRuntimeSubsystem::CanAdmitHybridEffects(TConstArrayView<FG
         FGuLiHybridObjectKey Source,Target;FGuLiHybridObjectState Parent;
         if (!I.State.IsWellFormed() || I.Context.MatchEpoch!=S->Epoch() || I.Context.SkillId.IsNone()
             || Ids.Contains(I.State.EffectId) || S->Records.Contains(I.State.EffectId)
-            || !H->ResolveTarget(I.Context.Source,Source) || !H->HasSimulation(Source) || !H->GetObject(Source,Parent)
+            || !H->ResolveTarget(I.Context.Source,Source) || !H->HasSimulation(Source) || !H->GetObjectView(Source,Parent)
             || Parent.Health.bDead || (I.Context.Target.IsValid() && !H->ResolveTarget(I.Context.Target,Target))) return false;
         const auto Rule=TEXT("admit/runtime/")+FGuLiHybridManifest::MakeDamageRuleId(Parent.Definition.ToString(),I.Context.SkillId,I.Context.WeaponBinding.SlotId);
-        if (!S->Manifest.Rules.ContainsByPredicate([&](const auto& R){return R.Id==Rule && R.SpawnKind==EGuLiHybridObjectKind::Field;})) return false;
+        if (!S->FieldAdmissionRules.Contains(Rule)) return false;
         Ids.Add(I.State.EffectId);
     }
     return true;
@@ -703,7 +899,7 @@ FGuid UGuLiCombatEffectRuntimeSubsystem::TransitionHybridEffect(FGuid Previous,F
     ++R->Instance.State.Sequence;
     if (R->PendingPublic.Num()>=4) {HybridEffects->Hybrid->Suspend(TEXT("Effect transition publication capacity exhausted"));return {};}
     R->PendingPublic.Add(R->Instance.State);
-    Instance.State.EffectId=GuLiEffectState::Event(R->Key,TEXT("/field"));Instance.State.SourceTeam=R->Instance.State.SourceTeam;
+    Instance.State.EffectId=GuLiEffectState::FixedEvent(R->Key,GuLiEffectState::EFixedEvent::Field);Instance.State.SourceTeam=R->Instance.State.SourceTeam;
     R->Instance=MoveTemp(Instance);Effects.Remove(Previous);HybridEffects->ByPresentation.Remove(Previous);
     const FGuid Id=R->Instance.State.EffectId;Effects.Add(Id,R->Instance);HybridEffects->ByPresentation.Add(Id,R->Key.StableId);
     R->Published=HybridEffects->Publish(*R,true);return Id;

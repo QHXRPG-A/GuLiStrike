@@ -15,8 +15,7 @@ namespace GuLiHybridPeerPayload
 inline constexpr uint32 Tag=0x47555a50,Version=1;
 inline size_t PlainLimit(GuLiNet::MessageKind Kind)
 {return (Kind==GuLiNet::MessageKind::HandoffState||Kind==GuLiNet::MessageKind::ResourceSnapshot||Kind==GuLiNet::MessageKind::ResourceSnapshotInstall)?GuLiNet::MaxPrivateStateBytes:GuLiNet::MaxMessageBytes;}
-// Owned by one client's transaction worker. Reset discards the entire previous
-// stream/dictionary while retaining zlib's fixed-size working allocation.
+// Used on a single owning thread. Each reset discards all previous packet history.
 class FDeflateContext final
 {
     z_stream Stream{};
@@ -55,8 +54,14 @@ inline bool CompressPlain(std::span<const uint8> Body,GuLiNet::Bytes& Out,FDefla
 inline GuLiNet::Bytes Dictionary(const GuLiNet::Envelope& H)
 {
     GuLiNet::Writer D(4096);
-    for (const char* S:{"object","event/","attack/","cooldown/","tasks","linear_flight","control_point",
-        "army_rules","population","relocation_body","data/unit","flight/","territory/"}) D.Text(S);
+    static const GuLiNet::Bytes Vocabulary=[]
+    {
+        GuLiNet::Writer Prefix(4096);
+        for (const char* S:{"object","event/","attack/","cooldown/","tasks","linear_flight","control_point",
+            "army_rules","population","relocation_body","data/unit","flight/","territory/"}) Prefix.Text(S);
+        return Prefix.Take();
+    }();
+    D.Raw(Vocabulary);
     for (const auto& I:{H.Match,H.Sender,H.Event,H.Object.StableId})
     {D.Text(I.ToString());D.Identity(I);}
     D.Key(H.Object);return D.Take();
@@ -88,7 +93,10 @@ inline bool ExpandDictionary(const GuLiNet::Envelope& H,std::span<const uint8> E
     const bool Good=Status==Z_STREAM_END && Z.total_out==Out.size() && Z.avail_in==0;
     inflateEnd(&Z);return Good;
 }
-inline bool Pack(const GuLiNet::Message& Message,GuLiNet::Bytes& Out,size_t* ReferenceBytes=nullptr,FDeflateContext* Context=nullptr)
+enum class ESearch { Both, BoundedDictionarySavings };
+inline size_t DictionarySavingsBudget(size_t OriginalSize) {return FMath::Min<size_t>(32,OriginalSize/16);}
+inline bool Pack(const GuLiNet::Message& Message,GuLiNet::Bytes& Out,size_t* ReferenceBytes=nullptr,
+    FDeflateContext* Context=nullptr,ESearch Search=ESearch::Both)
 {
     const auto& Body=Message.Body;
     const auto Limit=PlainLimit(Message.Header.Kind);
@@ -110,10 +118,16 @@ inline bool Pack(const GuLiNet::Message& Message,GuLiNet::Bytes& Out,size_t* Ref
             {Encoded.resize(size_t(Size));Codec=1;}
         }
         if (ReferenceBytes && Body.size()>=512 && Codec) *ReferenceBytes=Encoded.size()+17;
-        GuLiNet::Bytes Candidate;
-        if (CompressDictionary(Message,Candidate,Context) && !Candidate.empty() && Candidate.size()*64>=Body.size()
-            && Candidate.size()+32<Body.size()*9/10 && (!Codec || Candidate.size()<Encoded.size()))
-        {Encoded=std::move(Candidate);Codec=2;}
+        // The receiver rejects any encoding below ceil(plain/64). Stop only if even
+        // that best possible dictionary result could save at most the specified budget.
+        const size_t MinimumEncoded=(Body.size()+63)/64;
+        if (Search==ESearch::Both || !Codec || Encoded.size()>MinimumEncoded+DictionarySavingsBudget(Body.size()))
+        {
+            GuLiNet::Bytes Candidate;
+            if (CompressDictionary(Message,Candidate,Context) && !Candidate.empty() && Candidate.size()*64>=Body.size()
+                && Candidate.size()+32<Body.size()*9/10 && (!Codec || Candidate.size()<Encoded.size()))
+            {Encoded=std::move(Candidate);Codec=2;}
+        }
     }
     if (!Codec && !Escape) return false;
     GuLiNet::Writer Wire;Wire.U32(Tag);Wire.U32(Version);Wire.U8(Codec);Wire.U32(uint32(Body.size()));
@@ -123,11 +137,17 @@ inline bool Pack(const GuLiNet::Message& Message,GuLiNet::Bytes& Out,size_t* Ref
 inline bool Unpack(GuLiNet::Message& Message)
 {
     if (!GuLiNet::ReliableMessage(Message.Header.Kind)) return true;
-    GuLiNet::Reader Wire(Message.Body);uint32 First=0,Ver=0,Size=0;uint8 Codec=0;GuLiNet::Bytes Encoded;
+    GuLiNet::Reader Wire(Message.Body);uint32 First=0,Ver=0,Size=0;uint8 Codec=0;std::span<const uint8> Encoded;
     if (!Wire.U32(First) || First!=Tag) return true;
     if (!Wire.U32(Ver) || Ver!=Version || !Wire.U8(Codec) || Codec>2 || !Wire.U32(Size)
-        || Size>PlainLimit(Message.Header.Kind) || !Wire.Blob(Encoded) || !Wire.Done()) return false;
-    if (!Codec) {if (Encoded.size()!=Size) return false;Message.Body=std::move(Encoded);return true;}
+        || Size>PlainLimit(Message.Header.Kind) || !Wire.BlobView(Encoded) || !Wire.Done()) return false;
+    if (!Codec)
+    {
+        if (Encoded.size()!=Size) return false;
+        if (Size) FMemory::Memmove(Message.Body.data(),Encoded.data(),Size);
+        Message.Body.resize(Size);
+        return true;
+    }
     if (Size<128 || Encoded.empty() || Encoded.size()>=Size || Encoded.size()*64<Size) return false;
     GuLiNet::Bytes Decoded(Size);
     if (Codec==2 ? !ExpandDictionary(Message.Header,Encoded,Decoded)

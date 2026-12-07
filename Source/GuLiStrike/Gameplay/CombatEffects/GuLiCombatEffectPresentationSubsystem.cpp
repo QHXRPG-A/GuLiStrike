@@ -1260,9 +1260,14 @@ void UGuLiCombatEffectPresentationSubsystem::Tick(float DeltaTime)
 
 		if (Visual.State.Kind == EGuLiCombatEffectKind::Projectile)
 		{
-			UpdateGroundWarning(Visual.State, bEnabled);
 			// Expiry also retires guidance membership while visual rendering is disabled.
 			if (Now >= Visual.State.EndTime) { Expired.Add(Pair.Key); continue; }
+			// ApplyState submits the frozen ship marker and any revised parameters.
+			// Its subsystem animates it until expiry. Retry a missing marker or a visibility change.
+			const bool bFixedShipMarker = Visual.State.Source.Kind == EGuLiTargetKind::Ship
+				&& Visual.State.bFixedPoint && Visual.State.bHasWarningGroundPoint;
+			if (!bFixedShipMarker || (GroundWarnings && GroundWarnings->HasWarning(Pair.Key) != bEnabled))
+				UpdateGroundWarning(Visual.State, bEnabled);
 		}
 		if (Visual.State.Kind == EGuLiCombatEffectKind::LinearProjectile)
 		{
@@ -1332,17 +1337,18 @@ void UGuLiCombatEffectPresentationSubsystem::Tick(float DeltaTime)
 			if (Visual.Flight) { Retire(Visual.Flight, 0); Visual.Flight = nullptr; }
 			continue;
 		}
-		FBox FlightBounds;
+		const FRotator FlightRotation = FVector(Prediction.Velocity).Rotation();
+		FBox FlightBounds(ForceInit);
 		const FVector FlightScale=GuLiVfx::Scale(this,Definition->FlightVfxId);
 		const bool bKnownFlightBounds=GetSystemWorldBounds(Visual.LoadedFlightSystem,
-			FTransform(FVector(Prediction.Velocity).Rotation(),DisplayLocation,FlightScale),FlightBounds);
+			FTransform(FlightRotation,DisplayLocation,FlightScale),FlightBounds);
 		if (Visual.Flight && Visual.Flight->Bounds.GetBox().IsValid) FlightBounds+=Visual.Flight->Bounds.GetBox();
 		if (!GuLiClientPresentation::OffscreenFlightsEnabled() || !bKnownFlightBounds || IsVisibleBounds(FlightBounds))
 		{
 			if (!Visual.Flight)
 			{
 				Visual.Flight = SpawnPooled(Definition->FlightVfxId, DisplayLocation, 1.0f, 0.0f,
-					FVector(Prediction.Velocity).Rotation(), TEXT("User.VisualScale"), false);
+					FlightRotation, TEXT("User.VisualScale"), false);
 				if (Visual.Flight)
 				{
 					FGuLiStrikeVfxEffectsRow Row;
@@ -1354,13 +1360,18 @@ void UGuLiCombatEffectPresentationSubsystem::Tick(float DeltaTime)
 							Visual.Flight->SetVariableFloat(TEXT("User.Thrusters_SpawnRate"), 60.f / Row.TrailFadeSeconds);
 					}
 					Visual.Flight->SetVariableVec3(TEXT("User.Velocity"), Prediction.Velocity);
+					Visual.LastFlightSystemVelocity = Prediction.Velocity;
 					Visual.Flight->Activate(true);
 				}
 			}
-			if (Visual.Flight)
+			else
 			{
-				Visual.Flight->SetWorldLocationAndRotation(DisplayLocation, FVector(Prediction.Velocity).Rotation());
-				Visual.Flight->SetVariableVec3(TEXT("User.Velocity"), Prediction.Velocity);
+				Visual.Flight->SetWorldLocationAndRotation(DisplayLocation, FlightRotation);
+				if (Visual.LastFlightSystemVelocity != Prediction.Velocity)
+				{
+					Visual.Flight->SetVariableVec3(TEXT("User.Velocity"), Prediction.Velocity);
+					Visual.LastFlightSystemVelocity = Prediction.Velocity;
+				}
 			}
 		}
 		else if (Visual.Flight) { Retire(Visual.Flight, Definition->TrailFadeSeconds); Visual.Flight = nullptr; }

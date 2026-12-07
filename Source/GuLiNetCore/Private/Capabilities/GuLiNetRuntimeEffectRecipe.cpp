@@ -10,19 +10,26 @@ bool Family(const ObjectRecord& O)
 {return O.Grant.Object.Kind==ObjectKind::Field && O.Definition.starts_with("effect/runtime/");}
 bool Bound(const ObjectRecord& O,const CapabilityState& S)
 {
-    Recipe R;return S.Version==Version && Family(O) && Decode(S.Data,R)
+    RecipeView R;return S.Version==Version && Family(O) && DecodeView(S.Data,R)
         && R.Effect==O.Grant.Object && R.Source==O.Parent && R.Admission==O.Grant.SourceLease;
 }
 }
 Bytes Encode(const Recipe& V)
+{return EncodeView({V.Effect,V.Source,V.Admission,V.State});}
+Bytes EncodeView(const RecipeView& V)
 {Writer W(MaximumCapabilityBytes);W.U32(Version);W.Key(V.Effect);W.Key(V.Source);W.Identity(V.Admission);W.Blob(V.State);return W.Take();}
-bool Decode(std::span<const std::uint8_t> Data,Recipe& Out)
+bool DecodeView(std::span<const std::uint8_t> Data,RecipeView& Out)
 {
-    Reader R(Data);Recipe V;std::uint32_t Ver;
+    Reader R(Data);RecipeView V;std::uint32_t Ver;
     if (!R.U32(Ver) || Ver!=Version || !R.Key(V.Effect) || V.Effect.Kind!=ObjectKind::Field || !V.Effect.Valid()
         || !R.Key(V.Source) || !V.Source.Valid() || !R.Identity(V.Admission) || !V.Admission.Valid()
-        || !R.Blob(V.State,MaximumCapabilityBytes-128) || V.State.empty() || !R.Done()) return false;
-    Out=std::move(V);return true;
+        || !R.BlobView(V.State,MaximumCapabilityBytes-128) || V.State.empty() || !R.Done()) return false;
+    Out=V;return true;
+}
+bool Decode(std::span<const std::uint8_t> Data,Recipe& Out)
+{
+    RecipeView V;if (!DecodeView(Data,V)) return false;
+    Out={V.Effect,V.Source,V.Admission,Bytes(V.State.begin(),V.State.end())};return true;
 }
 namespace
 {

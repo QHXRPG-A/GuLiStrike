@@ -561,10 +561,9 @@ struct UGuLiHybridWorldSubsystem::FState
     // Epochs prevent a previous branch's timestamp from suppressing recovery.
     std::map<ObjectKey,std::tuple<Revision,Revision,GuLiNet::Tick>> PublicMotionPublished;
     FString Failure;
-    std::set<ObjectKey> RequiredDirectoryKeys;
+    std::set<ObjectKey> UnconfirmedDirectoryKeys;
     uint32 ExpectedObjects=0;
     bool DirectoryComplete=false, Ready=false,DirectoryResumePending=false;
-    bool RequiredDirectoryValidated=false;
     double NextReadySend=0,NextBirthRecovery=0;
     uint64 BirthRecoveryAnnouncements=0;
     double DirectoryStarted=0;
@@ -1356,13 +1355,16 @@ void UGuLiHybridWorldSubsystem::TryWorldReady()
         if (State->Client->Install(It->second,true)) It=State->WaitingDirectory.erase(It); else ++It;
     }
     if (!State->WaitingDirectory.empty() || State->DirectoryKeys.size()<State->ExpectedObjects) return;
-    // This client's directory retains retired records and never removes keys.
-    // New coordinator registrations invalidate the presence check below; roster
-    // acknowledgement/reconnect retries still run on every readiness attempt.
-    if (!State->RequiredDirectoryValidated)
+    // Applied identities stay in this client's directory, including retired lives.
+    // Each new registration only needs its own identity confirmed.
+    if (!State->UnconfirmedDirectoryKeys.empty())
     {
-        for (const auto& Key:State->RequiredDirectoryKeys) if (!State->Client->Objects().contains(Key)) return;
-        State->RequiredDirectoryValidated=true;
+        const auto& Applied=State->Client->Objects();
+        for (auto It=State->UnconfirmedDirectoryKeys.begin();It!=State->UnconfirmedDirectoryKeys.end();)
+        {
+            if (!Applied.contains(*It)) return;
+            It=State->UnconfirmedDirectoryKeys.erase(It);
+        }
     }
     const auto* Member=State->Session->GetMembers().FindByPredicate([&](const FGuLiHybridMember& M)
     { return M.Player==State->Session->GetLocalPlayerId() && M.bOnline; });
@@ -2295,10 +2297,9 @@ void UGuLiHybridWorldSubsystem::HandleControl(const FGuLiHybridMessage& Value)
         {Suspend(TEXT("Invalid ownership directory"));return;}
         State->DirectoryKeys.insert(Grant.Object);State->CoordinatorDirectoryKeys.insert(Grant.Object);
         State->UnregisteredRemoteBirths.erase(Grant.Object);
-        State->RequiredDirectoryValidated=false;
         if (Grant.State==Life::Destroyed)
         {
-            State->RequiredDirectoryKeys.erase(Grant.Object);
+            State->UnconfirmedDirectoryKeys.erase(Grant.Object);
             // Registration carries the stable definition, ordinal and parent
             // even when no peer retains private custody of this retired life.
             // Keep only families with target identities; retired transient
@@ -2314,7 +2315,7 @@ void UGuLiHybridWorldSubsystem::HandleControl(const FGuLiHybridMessage& Value)
                 }
             }
         }
-        else State->RequiredDirectoryKeys.insert(Grant.Object);
+        else State->UnconfirmedDirectoryKeys.insert(Grant.Object);
         const Id Local=ToCore(Session->GetLocalPlayerId());bool RecoverLocal=false;
         if (const auto Old=State->Client->Objects().find(Grant.Object);Old!=State->Client->Objects().end())
         {

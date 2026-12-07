@@ -1,0 +1,1766 @@
+{
+  "map": "/Game/Maps/LVL_CommanderMassPrototype",
+  "entry": "Xuntian HUD range, foreground standalone PIE using the production gunnery trigger, hit fields and world VFX registry",
+  "machine": {
+    "cpu": "Intel Core i9-14900KF",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "platform": "Windows"
+  },
+  "agl_m": 105,
+  "ship_location_cm": [
+    -40000.0,
+    12000.0,
+    11399.977111467157
+  ],
+  "camera_location_cm": [
+    -40000.0,
+    12000.0,
+    10199.977111467157
+  ],
+  "warmup_each_phase_seconds": 10,
+  "measurement_each_phase_seconds": 30,
+  "paired_rounds_per_tier": 3,
+  "acceptance_max_drop_fps": 5,
+  "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+  "across_rounds": "Most presented bursts in 1 s, breaking ties by lowest absolute FPS. The reference is the matching round.",
+  "raw_archive": "20261129-巡天腹炮105米实射逐帧.zip",
+  "geometry": [
+    [
+      73,
+      800.0,
+      800.0
+    ],
+    [
+      74,
+      1200.0,
+      1204.76
+    ],
+    [
+      75,
+      1600.0,
+      1603.33
+    ]
+  ],
+  "formal_table": {
+    "table": "/Game/GuLiStrike/Data/DT_GuLiStrikeVfx_Effects.DT_GuLiStrikeVfx_Effects",
+    "total_rows": 76,
+    "changed_columns": {
+      "XuntianBellyExplosion2": [
+        "MinimalResourcePath",
+        "ReducedResourcePath",
+        "ResourcePath"
+      ],
+      "XuntianBellyExplosion3": [
+        "MinimalResourcePath",
+        "ReducedResourcePath",
+        "ResourcePath"
+      ]
+    },
+    "installed": [
+      {
+        "row": "XuntianBellyExplosion2",
+        "id": 74,
+        "radius_unit_cm": 476,
+        "ResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+        "ReducedResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar.NS_XuntianBellyL2_MidFar",
+        "MinimalResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar.NS_XuntianBellyL2_MidFar"
+      },
+      {
+        "row": "XuntianBellyExplosion3",
+        "id": 75,
+        "radius_unit_cm": 894,
+        "ResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+        "ReducedResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar.NS_XuntianBellyL3_MidFar",
+        "MinimalResourcePath": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar.NS_XuntianBellyL3_MidFar"
+      }
+    ],
+    "synced_impact_assets": []
+  },
+  "versions": {
+    "original": {
+      "label": "original",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 82.836,
+          "idle_worst": {
+            "start_s": 1.9098,
+            "fps": 71.787,
+            "bursts": 0,
+            "game_ms": 13.915,
+            "render_ms": 0.001,
+            "gpu_ms": 3.663
+          },
+          "idle_game_ms": 12.214,
+          "idle_gpu_ms": 3.639,
+          "busiest": {
+            "start_s": 0.2136,
+            "fps": 70.083,
+            "bursts": 4,
+            "game_ms": 14.393,
+            "render_ms": 0.001,
+            "gpu_ms": 6.171
+          },
+          "busiest_drop_fps": 12.754,
+          "worst": {
+            "start_s": 0.6893,
+            "fps": 64.369,
+            "bursts": 3,
+            "game_ms": 15.487,
+            "render_ms": 0.001,
+            "gpu_ms": 6.541
+          },
+          "worst_drop_fps": 18.468,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 78.686,
+          "idle_worst": {
+            "start_s": 9.8378,
+            "fps": 72.531,
+            "bursts": 0,
+            "game_ms": 13.744,
+            "render_ms": 0.001,
+            "gpu_ms": 3.678
+          },
+          "idle_game_ms": 12.623,
+          "idle_gpu_ms": 3.651,
+          "busiest": {
+            "start_s": 17.7044,
+            "fps": 73.252,
+            "bursts": 2,
+            "game_ms": 13.599,
+            "render_ms": 0.001,
+            "gpu_ms": 6.162
+          },
+          "busiest_drop_fps": 5.434,
+          "worst": {
+            "start_s": 29.0116,
+            "fps": 72.719,
+            "bursts": 1,
+            "game_ms": 13.776,
+            "render_ms": 0.001,
+            "gpu_ms": 6.311
+          },
+          "worst_drop_fps": 5.967,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 74.471,
+          "idle_worst": {
+            "start_s": 9.2202,
+            "fps": 65.004,
+            "bursts": 0,
+            "game_ms": 15.343,
+            "render_ms": 0.001,
+            "gpu_ms": 3.649
+          },
+          "idle_game_ms": 13.362,
+          "idle_gpu_ms": 3.656,
+          "busiest": {
+            "start_s": 24.3999,
+            "fps": 62.956,
+            "bursts": 4,
+            "game_ms": 15.867,
+            "render_ms": 0.001,
+            "gpu_ms": 6.116
+          },
+          "busiest_drop_fps": 11.515,
+          "worst": {
+            "start_s": 24.8736,
+            "fps": 59.891,
+            "bursts": 2,
+            "game_ms": 16.668,
+            "render_ms": 0.001,
+            "gpu_ms": 6.501
+          },
+          "worst_drop_fps": 14.581,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 41,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 70.325,
+          "idle_worst": {
+            "start_s": 17.7047,
+            "fps": 62.653,
+            "bursts": 0,
+            "game_ms": 15.983,
+            "render_ms": 0.001,
+            "gpu_ms": 3.747
+          },
+          "idle_game_ms": 14.057,
+          "idle_gpu_ms": 3.715,
+          "busiest": {
+            "start_s": 0.5822,
+            "fps": 55.162,
+            "bursts": 11,
+            "game_ms": 17.969,
+            "render_ms": 0.001,
+            "gpu_ms": 14.892
+          },
+          "busiest_drop_fps": 15.163,
+          "worst": {
+            "start_s": 14.1227,
+            "fps": 43.332,
+            "bursts": 0,
+            "game_ms": 18.25,
+            "render_ms": 0.001,
+            "gpu_ms": 20.293
+          },
+          "worst_drop_fps": 26.993,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 71.296,
+          "idle_worst": {
+            "start_s": 24.8473,
+            "fps": 61.34,
+            "bursts": 0,
+            "game_ms": 16.238,
+            "render_ms": 0.001,
+            "gpu_ms": 3.96
+          },
+          "idle_game_ms": 13.966,
+          "idle_gpu_ms": 3.733,
+          "busiest": {
+            "start_s": 21.3873,
+            "fps": 50.417,
+            "bursts": 10,
+            "game_ms": 19.796,
+            "render_ms": 0.001,
+            "gpu_ms": 14.849
+          },
+          "busiest_drop_fps": 20.879,
+          "worst": {
+            "start_s": 26.149,
+            "fps": 28.654,
+            "bursts": 1,
+            "game_ms": 30.9,
+            "render_ms": 0.001,
+            "gpu_ms": 20.03
+          },
+          "worst_drop_fps": 42.642,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 14
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 65.764,
+          "idle_worst": {
+            "start_s": 7.639,
+            "fps": 35.401,
+            "bursts": 0,
+            "game_ms": 27.091,
+            "render_ms": 0.0,
+            "gpu_ms": 4.071
+          },
+          "idle_game_ms": 15.351,
+          "idle_gpu_ms": 3.767,
+          "busiest": {
+            "start_s": 25.0166,
+            "fps": 46.213,
+            "bursts": 11,
+            "game_ms": 19.369,
+            "render_ms": 0.001,
+            "gpu_ms": 14.668
+          },
+          "busiest_drop_fps": 19.551,
+          "worst": {
+            "start_s": 7.6005,
+            "fps": 31.117,
+            "bursts": 5,
+            "game_ms": 27.689,
+            "render_ms": 0.0,
+            "gpu_ms": 18.288
+          },
+          "worst_drop_fps": 34.647,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ],
+      "aggregate": {
+        "2": {
+          "densest_repeat": 3,
+          "densest_bursts": 4,
+          "densest_ref_idle_fps": 74.471,
+          "densest_fps": 62.956,
+          "densest_drop": 11.515,
+          "densest_drop_median": 11.515,
+          "worst_drop_repeat": 1,
+          "worst_drop_fps": 18.468,
+          "meets_every_round": false
+        },
+        "3": {
+          "densest_repeat": 3,
+          "densest_bursts": 11,
+          "densest_ref_idle_fps": 65.764,
+          "densest_fps": 46.213,
+          "densest_drop": 19.551,
+          "densest_drop_median": 19.551,
+          "worst_drop_repeat": 2,
+          "worst_drop_fps": 42.642,
+          "meets_every_round": false
+        }
+      },
+      "phases": [
+        {
+          "file": "L2-1-idle.csv",
+          "tier": 2,
+          "repeat": 1,
+          "phase": "idle",
+          "frames": 2456,
+          "seconds": 30.006820898503065,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-1-fire.csv",
+          "tier": 2,
+          "repeat": 1,
+          "phase": "fire",
+          "frames": 2262,
+          "seconds": 30.004023101180792,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 2,
+          "warnings_end": 2,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "file": "L2-2-idle.csv",
+          "tier": 2,
+          "repeat": 2,
+          "phase": "idle",
+          "frames": 2376,
+          "seconds": 30.002676401287317,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-2-fire.csv",
+          "tier": 2,
+          "repeat": 2,
+          "phase": "fire",
+          "frames": 2398,
+          "seconds": 30.011587001383305,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 1,
+          "warnings_end": 1,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "file": "L2-3-idle.csv",
+          "tier": 2,
+          "repeat": 3,
+          "phase": "idle",
+          "frames": 2245,
+          "seconds": 30.00959999859333,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-3-fire.csv",
+          "tier": 2,
+          "repeat": 3,
+          "phase": "fire",
+          "frames": 2156,
+          "seconds": 30.00917960330844,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 1,
+          "warnings_end": 2,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_04.NS_Explosion_04",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "file": "L3-1-idle.csv",
+          "tier": 3,
+          "repeat": 1,
+          "phase": "idle",
+          "frames": 2135,
+          "seconds": 30.018003303557634,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-1-fire.csv",
+          "tier": 3,
+          "repeat": 1,
+          "phase": "fire",
+          "frames": 1523,
+          "seconds": 30.014064598828554,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 3,
+          "warnings_end": 3,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "file": "L3-2-idle.csv",
+          "tier": 3,
+          "repeat": 2,
+          "phase": "idle",
+          "frames": 2148,
+          "seconds": 30.007538601756096,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-2-fire.csv",
+          "tier": 3,
+          "repeat": 2,
+          "phase": "fire",
+          "frames": 1477,
+          "seconds": 30.014454498887062,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 4,
+          "warnings_end": 4,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 14
+          }
+        },
+        {
+          "file": "L3-3-idle.csv",
+          "tier": 3,
+          "repeat": 3,
+          "phase": "idle",
+          "frames": 1949,
+          "seconds": 30.003208503127098,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-3-fire.csv",
+          "tier": 3,
+          "repeat": 3,
+          "phase": "fire",
+          "frames": 1463,
+          "seconds": 30.000214401632547,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 1,
+          "warnings_end": 1,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/_VFXResources/Niagara_System/NS_Explosion_07.NS_Explosion_07",
+              "height_to_hit_m": 105.0,
+              "camera_to_bounds_m": 77.0,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ],
+      "field_vs_presentation_mismatched_frames": {
+        "L2-1-idle.csv": 0,
+        "L2-1-fire.csv": 0,
+        "L2-2-idle.csv": 0,
+        "L2-2-fire.csv": 0,
+        "L2-3-idle.csv": 0,
+        "L2-3-fire.csv": 0,
+        "L3-1-idle.csv": 0,
+        "L3-1-fire.csv": 0,
+        "L3-2-idle.csv": 0,
+        "L3-2-fire.csv": 0,
+        "L3-3-idle.csv": 0,
+        "L3-3-fire.csv": 0
+      }
+    },
+    "approved": {
+      "label": "approved",
+      "viewport": [
+        1970,
+        1064
+      ],
+      "settings": {
+        "t.MaxFPS": 0.0,
+        "r.VSync": 0.0,
+        "r.ScreenPercentage": 0.0,
+        "r.DynamicRes.OperationMode": 0.0,
+        "sg.EffectsQuality": 3.0,
+        "sg.ShadowQuality": 3.0,
+        "sg.PostProcessQuality": 3.0,
+        "sg.AntiAliasingQuality": 3.0,
+        "sg.GlobalIlluminationQuality": 3.0,
+        "sg.ReflectionQuality": 3.0,
+        "sg.ViewDistanceQuality": 3.0,
+        "sg.TextureQuality": 3.0
+      },
+      "metric": "30 s idle median of nonoverlapping 1 s FPS; firing windows slide continuously for 1 s. Busiest = most presented bursts, with lowest FPS breaking ties. Worst = minimum FPS over all windows.",
+      "rounds": [
+        {
+          "tier": 2,
+          "repeat": 1,
+          "idle_fps": 68.627,
+          "idle_worst": {
+            "start_s": 14.6111,
+            "fps": 57.142,
+            "bursts": 0,
+            "game_ms": 17.549,
+            "render_ms": 0.001,
+            "gpu_ms": 3.978
+          },
+          "idle_game_ms": 14.374,
+          "idle_gpu_ms": 3.709,
+          "busiest": {
+            "start_s": 22.1345,
+            "fps": 60.105,
+            "bursts": 2,
+            "game_ms": 16.596,
+            "render_ms": 0.001,
+            "gpu_ms": 4.943
+          },
+          "busiest_drop_fps": 8.521,
+          "worst": {
+            "start_s": 7.2965,
+            "fps": 58.175,
+            "bursts": 1,
+            "game_ms": 17.16,
+            "render_ms": 0.001,
+            "gpu_ms": 4.924
+          },
+          "worst_drop_fps": 10.452,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 2,
+          "idle_fps": 73.588,
+          "idle_worst": {
+            "start_s": 11.2515,
+            "fps": 60.275,
+            "bursts": 0,
+            "game_ms": 16.525,
+            "render_ms": 0.001,
+            "gpu_ms": 3.715
+          },
+          "idle_game_ms": 13.599,
+          "idle_gpu_ms": 3.674,
+          "busiest": {
+            "start_s": 6.0946,
+            "fps": 63.017,
+            "bursts": 4,
+            "game_ms": 15.871,
+            "render_ms": 0.001,
+            "gpu_ms": 4.757
+          },
+          "busiest_drop_fps": 10.571,
+          "worst": {
+            "start_s": 7.2636,
+            "fps": 59.875,
+            "bursts": 0,
+            "game_ms": 16.658,
+            "render_ms": 0.001,
+            "gpu_ms": 4.918
+          },
+          "worst_drop_fps": 13.713,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 41,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "tier": 2,
+          "repeat": 3,
+          "idle_fps": 78.214,
+          "idle_worst": {
+            "start_s": 1.6069,
+            "fps": 68.648,
+            "bursts": 0,
+            "game_ms": 14.524,
+            "render_ms": 0.001,
+            "gpu_ms": 3.632
+          },
+          "idle_game_ms": 12.64,
+          "idle_gpu_ms": 3.651,
+          "busiest": {
+            "start_s": 0.4344,
+            "fps": 71.79,
+            "bursts": 4,
+            "game_ms": 13.932,
+            "render_ms": 0.001,
+            "gpu_ms": 4.831
+          },
+          "busiest_drop_fps": 6.424,
+          "worst": {
+            "start_s": 11.3435,
+            "fps": 66.727,
+            "bursts": 0,
+            "game_ms": 14.959,
+            "render_ms": 0.001,
+            "gpu_ms": 4.923
+          },
+          "worst_drop_fps": 11.486,
+          "fire_passed": false,
+          "displayed_bursts": 40,
+          "impact_fields": 40,
+          "launches_from_impact_and_inflight": 40,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 1,
+          "idle_fps": 79.155,
+          "idle_worst": {
+            "start_s": 14.0855,
+            "fps": 71.596,
+            "bursts": 0,
+            "game_ms": 13.971,
+            "render_ms": 0.001,
+            "gpu_ms": 3.685
+          },
+          "idle_game_ms": 12.64,
+          "idle_gpu_ms": 3.664,
+          "busiest": {
+            "start_s": 27.1307,
+            "fps": 67.385,
+            "bursts": 11,
+            "game_ms": 14.823,
+            "render_ms": 0.001,
+            "gpu_ms": 5.027
+          },
+          "busiest_drop_fps": 11.769,
+          "worst": {
+            "start_s": 10.9566,
+            "fps": 66.423,
+            "bursts": 0,
+            "game_ms": 15.029,
+            "render_ms": 0.001,
+            "gpu_ms": 5.497
+          },
+          "worst_drop_fps": 12.732,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 2,
+          "idle_fps": 78.559,
+          "idle_worst": {
+            "start_s": 27.2478,
+            "fps": 67.726,
+            "bursts": 0,
+            "game_ms": 14.693,
+            "render_ms": 0.001,
+            "gpu_ms": 3.656
+          },
+          "idle_game_ms": 12.724,
+          "idle_gpu_ms": 3.658,
+          "busiest": {
+            "start_s": 15.229,
+            "fps": 58.071,
+            "bursts": 11,
+            "game_ms": 17.313,
+            "render_ms": 0.001,
+            "gpu_ms": 4.996
+          },
+          "busiest_drop_fps": 20.488,
+          "worst": {
+            "start_s": 15.252,
+            "fps": 57.893,
+            "bursts": 10,
+            "game_ms": 17.236,
+            "render_ms": 0.001,
+            "gpu_ms": 4.992
+          },
+          "worst_drop_fps": 20.667,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 152,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "tier": 3,
+          "repeat": 3,
+          "idle_fps": 72.39,
+          "idle_worst": {
+            "start_s": 26.4461,
+            "fps": 57.533,
+            "bursts": 0,
+            "game_ms": 17.36,
+            "render_ms": 0.001,
+            "gpu_ms": 3.883
+          },
+          "idle_game_ms": 13.899,
+          "idle_gpu_ms": 3.728,
+          "busiest": {
+            "start_s": 15.2407,
+            "fps": 61.521,
+            "bursts": 11,
+            "game_ms": 16.255,
+            "render_ms": 0.001,
+            "gpu_ms": 5.08
+          },
+          "busiest_drop_fps": 10.869,
+          "worst": {
+            "start_s": 6.6346,
+            "fps": 55.22,
+            "bursts": 9,
+            "game_ms": 18.096,
+            "render_ms": 0.001,
+            "gpu_ms": 5.233
+          },
+          "worst_drop_fps": 17.17,
+          "fire_passed": false,
+          "displayed_bursts": 150,
+          "impact_fields": 150,
+          "launches_from_impact_and_inflight": 150,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ],
+      "aggregate": {
+        "2": {
+          "densest_repeat": 2,
+          "densest_bursts": 4,
+          "densest_ref_idle_fps": 73.588,
+          "densest_fps": 63.017,
+          "densest_drop": 10.571,
+          "densest_drop_median": 8.521,
+          "worst_drop_repeat": 2,
+          "worst_drop_fps": 13.713,
+          "meets_every_round": false
+        },
+        "3": {
+          "densest_repeat": 2,
+          "densest_bursts": 11,
+          "densest_ref_idle_fps": 78.559,
+          "densest_fps": 58.071,
+          "densest_drop": 20.488,
+          "densest_drop_median": 11.769,
+          "worst_drop_repeat": 2,
+          "worst_drop_fps": 20.667,
+          "meets_every_round": false
+        }
+      },
+      "phases": [
+        {
+          "file": "L2-1-idle.csv",
+          "tier": 2,
+          "repeat": 1,
+          "phase": "idle",
+          "frames": 2087,
+          "seconds": 30.0095321983099,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-1-fire.csv",
+          "tier": 2,
+          "repeat": 1,
+          "phase": "fire",
+          "frames": 2124,
+          "seconds": 30.006491400301456,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 1,
+          "warnings_end": 1,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "file": "L2-2-idle.csv",
+          "tier": 2,
+          "repeat": 2,
+          "phase": "idle",
+          "frames": 2206,
+          "seconds": 30.00876810029149,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-2-fire.csv",
+          "tier": 2,
+          "repeat": 2,
+          "phase": "fire",
+          "frames": 2098,
+          "seconds": 30.007087402045727,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 3,
+          "warnings_end": 4,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 4
+          }
+        },
+        {
+          "file": "L2-3-idle.csv",
+          "tier": 2,
+          "repeat": 3,
+          "phase": "idle",
+          "frames": 2373,
+          "seconds": 30.003635101020336,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L2-3-fire.csv",
+          "tier": 2,
+          "repeat": 3,
+          "phase": "fire",
+          "frames": 2293,
+          "seconds": 30.006977297365665,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 40,
+          "bursts": 40,
+          "warnings_start": 1,
+          "warnings_end": 1,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2"
+            ],
+            "coverage": 2,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 81.00000000000001,
+              "radius_cm": 1200.0
+            },
+            "matched_components": 5
+          }
+        },
+        {
+          "file": "L3-1-idle.csv",
+          "tier": 3,
+          "repeat": 1,
+          "phase": "idle",
+          "frames": 2373,
+          "seconds": 30.004565101116896,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-1-fire.csv",
+          "tier": 3,
+          "repeat": 1,
+          "phase": "fire",
+          "frames": 2187,
+          "seconds": 30.01333859935403,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 7,
+          "warnings_end": 7,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "file": "L3-2-idle.csv",
+          "tier": 3,
+          "repeat": 2,
+          "phase": "idle",
+          "frames": 2358,
+          "seconds": 30.013389199972153,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-2-fire.csv",
+          "tier": 3,
+          "repeat": 2,
+          "phase": "fire",
+          "frames": 1971,
+          "seconds": 30.01328720152378,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 6,
+          "warnings_end": 8,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        },
+        {
+          "file": "L3-3-idle.csv",
+          "tier": 3,
+          "repeat": 3,
+          "phase": "idle",
+          "frames": 2158,
+          "seconds": 30.004795402288437,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 0,
+          "bursts": 0,
+          "warnings_start": 0,
+          "warnings_end": 0
+        },
+        {
+          "file": "L3-3-fire.csv",
+          "tier": 3,
+          "repeat": 3,
+          "phase": "fire",
+          "frames": 1980,
+          "seconds": 30.000829700380564,
+          "skipped_engine_frames": 0,
+          "background_frames": 0,
+          "fields": 150,
+          "bursts": 150,
+          "warnings_start": 5,
+          "warnings_end": 5,
+          "witness": {
+            "agl_m": 105.0,
+            "ship": [
+              -40000.0,
+              12000.0,
+              11399.977111467157
+            ],
+            "camera": [
+              -40000.0,
+              12000.0,
+              10199.977111467157
+            ],
+            "aim": "X=-40000.000 Y=12000.000 Z=899.977",
+            "sockets": [
+              "bottom_0",
+              "bottom_2",
+              "bottom_3",
+              "bottom_4",
+              "bottom_5"
+            ],
+            "coverage": 5,
+            "asset": {
+              "path": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+              "height_to_hit_m": 105.00000000000001,
+              "camera_to_bounds_m": 77.00000000000001,
+              "radius_cm": 1600.0
+            },
+            "matched_components": 15
+          }
+        }
+      ],
+      "field_vs_presentation_mismatched_frames": {
+        "L2-1-idle.csv": 0,
+        "L2-1-fire.csv": 0,
+        "L2-2-idle.csv": 0,
+        "L2-2-fire.csv": 0,
+        "L2-3-idle.csv": 0,
+        "L2-3-fire.csv": 0,
+        "L3-1-idle.csv": 0,
+        "L3-1-fire.csv": 0,
+        "L3-2-idle.csv": 0,
+        "L3-2-fire.csv": 0,
+        "L3-3-idle.csv": 0,
+        "L3-3-fire.csv": 0
+      }
+    }
+  },
+  "lod_spot_checks": [
+    {
+      "tier": 2,
+      "target_agl_m": 105,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_Near.NS_XuntianBellyL2_Near",
+      "radius_cm": 1200.0,
+      "height_to_hit_m": 105.00000000000001,
+      "camera_to_bounds_m": 81.00000000000001,
+      "impact": [
+        -39999.99965613607,
+        11999.999970558596,
+        899.9771114671548
+      ]
+    },
+    {
+      "tier": 2,
+      "target_agl_m": 267,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar.NS_XuntianBellyL2_MidFar",
+      "radius_cm": 1200.0,
+      "height_to_hit_m": 267.00000000000006,
+      "camera_to_bounds_m": 243.00000000000003,
+      "impact": [
+        -39046.43487835303,
+        17467.367692195097,
+        899.9771114671521
+      ]
+    },
+    {
+      "tier": 2,
+      "target_agl_m": 650,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL2_MidFar.NS_XuntianBellyL2_MidFar",
+      "radius_cm": 1200.0,
+      "height_to_hit_m": 650.0,
+      "camera_to_bounds_m": 626.0,
+      "impact": [
+        -39999.999974492464,
+        22999.99999264486,
+        899.977111467163
+      ]
+    },
+    {
+      "tier": 3,
+      "target_agl_m": 105,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_Near.NS_XuntianBellyL3_Near",
+      "radius_cm": 1600.0,
+      "height_to_hit_m": 105.00000000000006,
+      "camera_to_bounds_m": 77.00000000000006,
+      "impact": [
+        -34499.99961811299,
+        12000.000002062134,
+        899.9771114671548
+      ]
+    },
+    {
+      "tier": 3,
+      "target_agl_m": 267,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar.NS_XuntianBellyL3_MidFar",
+      "radius_cm": 1600.0,
+      "height_to_hit_m": 267.0,
+      "camera_to_bounds_m": 239.0,
+      "impact": [
+        -40000.00003190966,
+        12000.000129510932,
+        899.9771114671557
+      ]
+    },
+    {
+      "tier": 3,
+      "target_agl_m": 650,
+      "system": "/Game/GuLiStrike/FX/Xuntian/Belly/Blast/NS_XuntianBellyL3_MidFar.NS_XuntianBellyL3_MidFar",
+      "radius_cm": 1600.0,
+      "height_to_hit_m": 650.0000000000001,
+      "camera_to_bounds_m": 622.0000000000001,
+      "impact": [
+        -39999.99983025104,
+        23000.0000183987,
+        899.9771114671485
+      ]
+    }
+  ],
+  "particle_scope": [
+    {
+      "tier": 2,
+      "system": "NS_XuntianBellyL2_Near",
+      "engine_stat_command": "fx.ParticlePerfStats.RunTest 200 0 1 0",
+      "avg_combined_gt_us": 274,
+      "avg_rt_us": 421,
+      "active_frames": 199,
+      "summed_instances": 996,
+      "tick_gt_us_total": 2544,
+      "tick_concurrent_us_total": 46661,
+      "finalize_us_total": 2152,
+      "end_of_frame_us_total": 3265,
+      "peak_combined_gt_us": 702
+    },
+    {
+      "tier": 3,
+      "system": "NS_XuntianBellyL3_Near",
+      "engine_stat_command": "fx.ParticlePerfStats.RunTest 200 0 1 0",
+      "avg_combined_gt_us": 1272,
+      "avg_rt_us": 1045,
+      "active_frames": 199,
+      "summed_instances": 2977,
+      "tick_gt_us_total": 6460,
+      "tick_concurrent_us_total": 235044,
+      "finalize_us_total": 4052,
+      "end_of_frame_us_total": 7600,
+      "peak_combined_gt_us": 2072
+    }
+  ],
+  "instrumentation_notes": {
+    "niagara_quality_cvar_after_test": {
+      "fx.Niagara.QualityLevel": 3
+    },
+    "unused_raw_cvar": "The initial raw status captured an unregistered r.Niagara.QualityLevel. Excluded from the compared settings.",
+    "render_timer": "The raw engine GRenderThreadTime counter was near zero in this setup and was not used for attribution. The separate Niagara render-thread statistics come from the per-system particle profiler."
+  }
+}
